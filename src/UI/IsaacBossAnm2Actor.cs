@@ -43,6 +43,9 @@ public class IsaacBossAnm2Actor : Control, IAnm2EventReceiver
 		_signals["Explosion"] = new TaskCompletionSource<object>();
 		_signals["Sound"] = new TaskCompletionSource<object>();
 		_signals["Shoot"] = new TaskCompletionSource<object>();
+		_signals["Jump"] = new TaskCompletionSource<object>();
+		_signals["Land"] = new TaskCompletionSource<object>();
+		_signals["BloodStart"] = new TaskCompletionSource<object>();
 		_signals["End"] = new TaskCompletionSource<object>();
 	}
 

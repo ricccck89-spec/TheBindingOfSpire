@@ -41,6 +41,57 @@ internal static class IsaacAttackVfx
 	private static readonly string[] AngelBlastWavs = { AudioClipIds.SFX_ANGEL_BLAST_1, AudioClipIds.SFX_ANGEL_BLAST_2 };
 	private static readonly string[] SplatterWavs = { AudioClipIds.SFX_SPLATTER_1, AudioClipIds.SFX_SPLATTER_2 };
 	private static readonly string[] BoneBreakWavs = { AudioClipIds.SFX_BONE_BREAK_1, AudioClipIds.SFX_BONE_BREAK_2 };
+	private static readonly string[] IpecacFireWavs = { AudioClipIds.SFX_IPECAC_FIRE_1, AudioClipIds.SFX_IPECAC_FIRE_2 };
+
+	// 007.002_thin red laser.anm2 (2048x64, Laser0 body 32x64 + cap 32x16)
+	private static readonly Rect2[] TechLaserBodyFrames =
+	{
+		new Rect2(0, 0, 32, 64),
+		new Rect2(32, 0, 32, 64),
+		new Rect2(64, 0, 32, 64)
+	};
+
+	private static readonly Rect2[] TechLaserCapFrames =
+	{
+		new Rect2(1024, 0, 32, 16),
+		new Rect2(1056, 0, 32, 16),
+		new Rect2(1088, 0, 32, 16)
+	};
+
+	// 1000.050_laserimpact.anm2 / effect_050_techimpact.png (128x128, 32x32 frames)
+	private static readonly Rect2[] TechImpactFrames =
+	{
+		new Rect2(0, 0, 32, 32),
+		new Rect2(32, 0, 32, 32),
+		new Rect2(64, 0, 32, 32),
+		new Rect2(96, 0, 32, 32),
+		new Rect2(0, 32, 32, 32)
+	};
+
+	// 007.001.003_dark ring.anm2 / effect_darkring.png (128x64, 4 boiling black brimstone frames 32x64)
+	private static readonly Rect2[] DarkRingFrames =
+	{
+		new Rect2(0, 0, 32, 64),
+		new Rect2(32, 0, 32, 64),
+		new Rect2(64, 0, 32, 64),
+		new Rect2(96, 0, 32, 64)
+	};
+
+	// 008.010_spirit sword.anm2 Layer 1 swing arc (96x96)
+	private static readonly Rect2[] SpiritSwordArcFrames =
+	{
+		new Rect2(128, 0, 96, 96),
+		new Rect2(224, 0, 96, 96),
+		new Rect2(320, 0, 96, 96),
+		new Rect2(416, 0, 96, 96)
+	};
+
+	// 1000.031_dr. fetus rocket.anm2 / effect_035_missile.png (64x64, 2 falling frames 32x64)
+	private static readonly Rect2[] EpicFetusMissileFrames =
+	{
+		new Rect2(0, 0, 32, 64),
+		new Rect2(32, 0, 32, 64)
+	};
 
 	// 1000.016_poof02_holymantle.anm2 (256x128, 9 frames 64x64)
 	private static readonly (Rect2 Region, float DelaySec)[] HolyMantlePoofFrames =
@@ -306,6 +357,196 @@ internal static class IsaacAttackVfx
 	// Existing VFX Methods (fixed SFX/sprites where mismatched)
 	// =========================================================================
 
+	private static void PlayTechImpactSpark(Vector2 pos, float scale = 2.4f, Color? tint = null)
+	{
+		Node? parent = GetCombatVfxParent();
+		Texture2D? impactTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_TECH_IMPACT);
+		if (parent == null || impactTex == null)
+		{
+			RelicPresentationHelper.PlayPoofSmallAtPosition(pos, tint ?? new Color(1.0f, 0.25f, 0.22f, 0.92f), 1.25f);
+			return;
+		}
+		Sprite2D spark = MakePixelSprite(impactTex, pos, 136, TechImpactFrames[0]);
+		spark.Scale = new Vector2(scale, scale);
+		Color c = tint ?? Colors.White;
+		spark.Modulate = c;
+		parent.AddChild(spark);
+		PlayFrameSequence(spark, TechImpactFrames, 0.042, fadeTail: true, c);
+	}
+
+	/// <summary>
+	/// Builds an authentic hollow Repentance ring laser (Tech X electric red ring or Maw of the Void / Lil Abaddon black brimstone ring)
+	/// by tiling animated 32x64 laser segments seamlessly around a circle.
+	/// </summary>
+	private static Node2D CreateRingLaserNode(
+		Texture2D tex,
+		Rect2[] frames,
+		Vector2 center,
+		float radiusPx,
+		float thicknessScale,
+		Color tint,
+		double frameSec = 0.042,
+		int segmentCount = 28,
+		int zIndex = 134)
+	{
+		Node2D root = new Node2D
+		{
+			Name = "IsaacAuthenticLaserRing",
+			GlobalPosition = center,
+			ZIndex = zIndex,
+			Modulate = tint
+		};
+
+		float circumference = Mathf.Tau * Math.Max(16f, radiusPx);
+		float segArc = circumference / Math.Max(8, segmentCount);
+		float scaleY = Math.Max(0.22f, (segArc * 1.22f) / 64f);
+		List<Sprite2D> segments = new List<Sprite2D>(segmentCount);
+
+		for (int i = 0; i < segmentCount; i++)
+		{
+			float angle = (Mathf.Tau * i) / segmentCount;
+			Vector2 offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radiusPx;
+			Sprite2D seg = new Sprite2D
+			{
+				Texture = tex,
+				RegionEnabled = true,
+				RegionRect = frames[i % frames.Length],
+				Centered = true,
+				Position = offset,
+				Rotation = angle,
+				Scale = new Vector2(thicknessScale, scaleY),
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
+			};
+			root.AddChild(seg);
+			segments.Add(seg);
+		}
+
+		if (frames.Length > 1)
+		{
+			int frameIdx = 0;
+			Tween anim = root.CreateTween();
+			anim.SetLoops();
+			anim.TweenCallback(Callable.From(() =>
+			{
+				if (!GodotObject.IsInstanceValid(root)) return;
+				frameIdx = (frameIdx + 1) % frames.Length;
+				for (int i = 0; i < segments.Count; i++)
+				{
+					Sprite2D s = segments[i];
+					if (GodotObject.IsInstanceValid(s))
+					{
+						s.RegionRect = frames[(frameIdx + i) % frames.Length];
+					}
+				}
+			}));
+			anim.TweenInterval(frameSec);
+		}
+
+		return root;
+	}
+
+	private static void SpawnAuthenticTechBeam(Vector2 start, Vector2 end, float widthScale, Color tint, bool extendPastEnd = true)
+	{
+		Node? parent = GetCombatVfxParent();
+		Texture2D? tex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_TECH_LASER)
+			?? EmbeddedAssetHelper.LoadTexture("vfx_technology_tear.png");
+		if (parent == null || tex == null)
+		{
+			return;
+		}
+
+		Vector2 dir = end - start;
+		if (dir.LengthSquared() < 1f) dir = Vector2.Right;
+		float angle = dir.Angle();
+		Vector2 unit = dir.Normalized();
+		float dist = extendPastEnd ? Math.Max(dir.Length() + 420f, 760f) : Math.Max(dir.Length(), 120f);
+
+		Node2D beamRoot = new Node2D
+		{
+			Name = "IsaacAuthenticTechBeam",
+			GlobalPosition = start,
+			Rotation = angle,
+			ZIndex = 133,
+			Modulate = tint
+		};
+		parent.AddChild(beamRoot);
+
+		bool isTechSheet = tex.GetWidth() >= 1120 && tex.GetHeight() >= 64;
+		float segStep = 64f * 1.35f;
+		int segCount = Math.Max(1, (int)Math.Ceiling(dist / segStep));
+		List<Sprite2D> segs = new List<Sprite2D>(segCount);
+
+		for (int i = 0; i < segCount; i++)
+		{
+			float segCenterX = (i + 0.5f) * segStep;
+			float rem = dist - i * segStep;
+			float segScaleY = rem < segStep ? Math.Max(0.2f, rem / 64f) : 1.38f;
+			if (rem < segStep) segCenterX = i * segStep + rem * 0.5f;
+
+			Sprite2D seg = new Sprite2D
+			{
+				Texture = tex,
+				RegionEnabled = isTechSheet,
+				RegionRect = isTechSheet ? TechLaserBodyFrames[i % TechLaserBodyFrames.Length] : new Rect2(0, 0, tex.GetWidth(), tex.GetHeight()),
+				Centered = true,
+				Position = new Vector2(segCenterX, 0f),
+				Rotation = -Mathf.Pi * 0.5f,
+				Scale = new Vector2(widthScale, segScaleY),
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
+			};
+			beamRoot.AddChild(seg);
+			segs.Add(seg);
+		}
+
+		Sprite2D? cap = null;
+		if (isTechSheet)
+		{
+			cap = new Sprite2D
+			{
+				Texture = tex,
+				RegionEnabled = true,
+				RegionRect = TechLaserCapFrames[0],
+				Centered = true,
+				Position = new Vector2(8f, 0f),
+				Rotation = -Mathf.Pi * 0.5f,
+				Scale = new Vector2(widthScale * 1.15f, 1.35f),
+				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
+			};
+			beamRoot.AddChild(cap);
+		}
+
+		if (isTechSheet)
+		{
+			int f = 0;
+			Tween flick = beamRoot.CreateTween();
+			flick.SetLoops(6);
+			flick.TweenCallback(Callable.From(() =>
+			{
+				if (!GodotObject.IsInstanceValid(beamRoot)) return;
+				f = (f + 1) % TechLaserBodyFrames.Length;
+				for (int i = 0; i < segs.Count; i++)
+				{
+					if (GodotObject.IsInstanceValid(segs[i]))
+					{
+						segs[i].RegionRect = TechLaserBodyFrames[(f + i) % TechLaserBodyFrames.Length];
+					}
+				}
+				if (cap != null && GodotObject.IsInstanceValid(cap))
+				{
+					cap.RegionRect = TechLaserCapFrames[f % TechLaserCapFrames.Length];
+				}
+			}));
+			flick.TweenInterval(0.038);
+		}
+
+		Tween t = beamRoot.CreateTween();
+		t.TweenProperty(beamRoot, "scale:y", 1.25f, 0.04).SetEase(Tween.EaseType.Out);
+		t.TweenInterval(0.09);
+		t.TweenProperty(beamRoot, "scale:y", 0.08f, 0.14).SetEase(Tween.EaseType.In);
+		t.Parallel().TweenProperty(beamRoot, "modulate:a", 0f, 0.14);
+		FreeLater(t, beamRoot);
+	}
+
 	public static void PlayTechnologyLaser(Creature? actor, Creature? target)
 	{
 		if (!CanPlay() || target == null)
@@ -314,40 +555,17 @@ internal static class IsaacAttackVfx
 		}
 		try
 		{
-			Node? parent = GetCombatVfxParent();
-			Texture2D? tex = EmbeddedAssetHelper.LoadTexture("vfx_brimstone_laser.png")
-				?? EmbeddedAssetHelper.LoadTexture("vfx_technology_tear.png");
-			if (parent == null || tex == null)
-			{
-				return;
-			}
-
 			Vector2 start = GetCreatureCenter(actor, new Vector2(400f, 520f));
 			Vector2 end = GetCreatureCenter(target, new Vector2(1300f, 520f));
-			Vector2 dir = end - start;
-			float angle = dir.Angle();
-			float dist = Math.Max(dir.Length() + 420f, 700f);
 
 			RelicPresentationHelper.PlayEmbeddedSfxVariant(
 				new[] { "sfx_tech_shot.wav", "sfx_tech_shot_strong.wav" },
-				0.55f,
+				0.58f,
 				1.0f + (EmbeddedAssetHelper.NextVisualInt(11) - 5) * 0.015f,
 				45);
 
-			Sprite2D beam = MakePixelSprite(tex, start + dir.Normalized() * (dist * 0.5f), 130, BrimstoneLaserVfx.LaserBodyFrames[0]);
-			beam.Rotation = angle - Mathf.Pi * 0.5f;
-			float scaleY = dist / 64f;
-			beam.Scale = new Vector2(0.55f, scaleY);
-			beam.Modulate = new Color(1.0f, 0.25f, 0.22f, 0.95f);
-			parent.AddChild(beam);
-
-			Tween t = beam.CreateTween();
-			t.TweenProperty(beam, "scale:x", 0.85f, 0.04);
-			t.TweenProperty(beam, "scale:x", 0.08f, 0.16);
-			t.Parallel().TweenProperty(beam, "modulate:a", 0f, 0.16);
-			FreeLater(t, beam);
-
-			RelicPresentationHelper.PlayPoofSmallAtPosition(end, new Color(1.0f, 0.32f, 0.25f, 0.9f), 1.35f);
+			SpawnAuthenticTechBeam(start, end, widthScale: 1.55f, new Color(1.0f, 0.92f, 0.92f, 0.98f), extendPastEnd: true);
+			PlayTechImpactSpark(end, 2.5f);
 		}
 		catch (Exception ex)
 		{
@@ -364,26 +582,26 @@ internal static class IsaacAttackVfx
 		try
 		{
 			Node? parent = GetCombatVfxParent();
-			Texture2D? ringTex = EmbeddedAssetHelper.LoadTexture("vfx_brimstone_swirl.png")
-				?? EmbeddedAssetHelper.LoadTexture("vfx_brimstone_ball.png");
-			if (parent == null || ringTex == null)
+			Texture2D? techTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_TECH_LASER);
+			if (parent == null || techTex == null)
 			{
 				return;
 			}
 
 			Vector2 center = GetCreatureCenter(target, new Vector2(1280f, 520f));
-			RelicPresentationHelper.PlayEmbeddedSfxVariant(TechXRingWavs, 0.56f, 1.04f, 60);
+			RelicPresentationHelper.PlayEmbeddedSfxVariant(TechXRingWavs, 0.58f, 1.04f, 60);
 
-			Sprite2D ring = MakePixelSprite(ringTex, center, 132);
-			ring.Scale = new Vector2(0.55f, 0.55f);
-			ring.Modulate = new Color(1.0f, 0.28f, 0.20f, 0.95f);
+			Node2D ring = CreateRingLaserNode(techTex, TechLaserBodyFrames, center, radiusPx: 118f, thicknessScale: 1.75f, new Color(1.0f, 0.92f, 0.92f, 0.98f), frameSec: 0.04, segmentCount: 36, zIndex: 134);
+			ring.Scale = new Vector2(0.38f, 0.38f);
 			parent.AddChild(ring);
 
 			Tween t = ring.CreateTween();
-			t.TweenProperty(ring, "scale", new Vector2(4.2f, 4.2f), 0.36).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-			t.Parallel().TweenProperty(ring, "rotation", 1.8f, 0.36);
-			t.Parallel().TweenProperty(ring, "modulate:a", 0f, 0.36);
+			t.TweenProperty(ring, "scale", new Vector2(1.55f, 1.55f), 0.34).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+			t.Parallel().TweenProperty(ring, "rotation", 1.2f, 0.32);
+			t.TweenProperty(ring, "modulate:a", 0f, 0.14);
 			FreeLater(t, ring);
+
+			PlayTechImpactSpark(center, 2.2f);
 		}
 		catch (Exception ex)
 		{
@@ -399,25 +617,7 @@ internal static class IsaacAttackVfx
 		}
 		try
 		{
-			Node? parent = GetCombatVfxParent();
-			Texture2D? tex = EmbeddedAssetHelper.LoadTexture("vfx_godhead_tear.png");
-			if (parent == null || tex == null)
-			{
-				return;
-			}
-
-			Vector2 center = GetCreatureCenter(target, new Vector2(1280f, 520f));
-			RelicPresentationHelper.PlayEmbeddedSfx("sfx_godhead_tears.wav", 0.45f, 1.0f, 70);
-
-			Sprite2D aura = MakePixelSprite(tex, center, 128);
-			aura.Scale = new Vector2(1.4f, 1.4f);
-			aura.Modulate = new Color(1.0f, 0.97f, 0.80f, 0.95f);
-			parent.AddChild(aura);
-
-			Tween t = aura.CreateTween();
-			t.TweenProperty(aura, "scale", new Vector2(5.2f, 5.2f), 0.38).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-			t.Parallel().TweenProperty(aura, "modulate:a", 0f, 0.38);
-			FreeLater(t, aura);
+			PlayGodheadHomingHaloShot(null, target, new[] { target });
 		}
 		catch (Exception ex)
 		{
@@ -666,9 +866,9 @@ internal static class IsaacAttackVfx
 	// v2.5.1 New Authentic Isaac VFX & SFX Players
 	// =========================================================================
 
-	public static void PlayMawOfTheVoidRing(Creature? actor)
+	public static void PlayBlackBrimstoneRingAt(Vector2 center, float baseRadius = 115f, float maxScale = 2.65f, float thicknessScale = 1.95f, float holdSec = 0.24f, bool shake = true)
 	{
-		if (!CanPlay() || actor == null)
+		if (!CanPlay())
 		{
 			return;
 		}
@@ -676,42 +876,69 @@ internal static class IsaacAttackVfx
 		{
 			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_MAW_OF_THE_VOID, 0.72f, 1.0f, 90);
 			Node? parent = GetCombatVfxParent();
-			Texture2D? tex = EmbeddedAssetHelper.LoadTexture("vfx_brimstone_swirl.png")
-				?? EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_LIGHT_RING);
-			if (parent == null || tex == null)
+			Texture2D? darkTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_DARK_RING);
+			if (parent == null || darkTex == null)
 			{
 				return;
 			}
 
-			Vector2 center = GetCreatureCenter(actor, new Vector2(560f, 520f));
-			Sprite2D outer = MakePixelSprite(tex, center, 132);
-			outer.Scale = new Vector2(1.0f, 1.0f);
-			outer.Modulate = new Color(0.18f, 0.04f, 0.28f, 0.96f);
-			parent.AddChild(outer);
+			Node2D ring = CreateRingLaserNode(
+				darkTex,
+				DarkRingFrames,
+				center,
+				radiusPx: baseRadius,
+				thicknessScale: thicknessScale,
+				tint: new Color(1.0f, 1.0f, 1.0f, 0.98f),
+				frameSec: 0.044,
+				segmentCount: 30,
+				zIndex: 135);
+			ring.Scale = new Vector2(0.32f, 0.32f);
+			parent.AddChild(ring);
 
-			Sprite2D inner = MakePixelSprite(tex, center, 133);
-			inner.Scale = new Vector2(0.85f, 0.85f);
-			inner.Modulate = new Color(0.75f, 0.15f, 0.95f, 0.80f);
-			parent.AddChild(inner);
+			CpuParticles2D smoke = new CpuParticles2D
+			{
+				Position = Vector2.Zero,
+				Amount = 22,
+				Lifetime = 0.45,
+				OneShot = true,
+				Explosiveness = 0.85f,
+				Spread = 180f,
+				InitialVelocityMin = 120f,
+				InitialVelocityMax = 340f,
+				ScaleAmountMin = 5f,
+				ScaleAmountMax = 11f,
+				Color = new Color(0.08f, 0.04f, 0.10f, 0.90f),
+				Emitting = true
+			};
+			ring.AddChild(smoke);
 
-			Tween t1 = outer.CreateTween();
-			t1.TweenProperty(outer, "scale", new Vector2(7.6f, 7.6f), 0.44).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-			t1.Parallel().TweenProperty(outer, "rotation", -2.2f, 0.44);
-			t1.Parallel().TweenProperty(outer, "modulate:a", 0f, 0.44);
-			FreeLater(t1, outer);
+			Tween t = ring.CreateTween();
+			t.TweenProperty(ring, "scale", new Vector2(maxScale, maxScale), 0.20).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+			t.Parallel().TweenProperty(ring, "rotation", -0.75f, 0.20 + holdSec);
+			t.TweenInterval(holdSec);
+			t.TweenProperty(ring, "scale", new Vector2(maxScale * 1.15f, maxScale * 1.15f), 0.16).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+			t.Parallel().TweenProperty(ring, "modulate:a", 0f, 0.16);
+			FreeLater(t, ring);
 
-			Tween t2 = inner.CreateTween();
-			t2.TweenProperty(inner, "scale", new Vector2(6.5f, 6.5f), 0.38).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
-			t2.Parallel().TweenProperty(inner, "rotation", 2.8f, 0.38);
-			t2.Parallel().TweenProperty(inner, "modulate:a", 0f, 0.38);
-			FreeLater(t2, inner);
-
-			NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
+			if (shake)
+			{
+				NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
+			}
 		}
 		catch (Exception ex)
 		{
-			Log.Warn($"[IsaacPlugin] PlayMawOfTheVoidRing failed: {ex.Message}");
+			Log.Warn($"[IsaacPlugin] PlayBlackBrimstoneRingAt failed: {ex.Message}");
 		}
+	}
+
+	public static void PlayMawOfTheVoidRing(Creature? actor)
+	{
+		if (!CanPlay() || actor == null)
+		{
+			return;
+		}
+		Vector2 center = GetCreatureCenter(actor, new Vector2(560f, 520f));
+		PlayBlackBrimstoneRingAt(center, baseRadius: 120f, maxScale: 3.1f, thicknessScale: 2.1f, holdSec: 0.26f, shake: true);
 	}
 
 	public static void PlayOcularRiftVortex(Creature? target)
@@ -1189,6 +1416,16 @@ internal static class IsaacAttackVfx
 					PlayFamiliarOriginBeam(actor, target, familiarNodeName, tint, thickness: 0.62f, isTech: false, playSfx: playSfx);
 					return;
 
+				case FamiliarVfxStyle.DarkBrimstoneRing:
+				{
+					BindingOfTheSpire.UI.CharacterCostumeOverlay.PulseFamiliar(actor?.Player, familiarNodeName, 1.45f, new Color(0.25f, 0.12f, 0.30f, 1f), 0.32f);
+					Vector2 fallbackOrigin = GetCreatureCenter(actor, new Vector2(460f, 520f));
+					Vector2 famOrigin = BindingOfTheSpire.UI.CharacterCostumeOverlay.GetFamiliarGlobalPosition(actor?.Player, familiarNodeName)
+						?? (fallbackOrigin + new Vector2(24f, -24f));
+					PlayBlackBrimstoneRingAt(famOrigin, baseRadius: 105f, maxScale: 2.55f, thicknessScale: 1.85f, holdSec: 0.22f, shake: false);
+					return;
+				}
+
 				case FamiliarVfxStyle.IceTear:
 					PlayFamiliarCustomTear(actor, target, familiarNodeName, "vfx_isaac_ice_tear.png", new Rect2(0, 0, 32, 32), tint, 1.85f, playSfx, AudioClipIds.SFX_FREEZE);
 					PlayIceFreezeShatter(target);
@@ -1552,7 +1789,7 @@ internal static class IsaacAttackVfx
 		}
 		try
 		{
-			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_VOMIT, 0.55f, 1.05f, 80);
+			RelicPresentationHelper.PlayEmbeddedSfxVariant(IpecacFireWavs, 0.62f, 0.92f + (EmbeddedAssetHelper.NextVisualInt(9) - 4) * 0.02f, 60);
 			Node? parent = GetCombatVfxParent();
 			Texture2D? atlas = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_BULLET_ATLAS);
 			if (parent == null || atlas == null)
@@ -1821,7 +2058,7 @@ internal static class IsaacAttackVfx
 		}
 		try
 		{
-			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.PILL_FART_MEGA, 0.60f, 0.95f, 90);
+			RelicPresentationHelper.PlayShortFartSfx(0.36f, 0.96f);
 			Node? parent = GetCombatVfxParent();
 			Texture2D? tex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_FART_RING);
 			if (parent == null || tex == null)
@@ -2445,61 +2682,77 @@ internal static class IsaacAttackVfx
 		try
 		{
 			Node? parent = GetCombatVfxParent();
-			Texture2D? coreTex = EmbeddedAssetHelper.LoadTexture("vfx_godhead_tear.png");
-			Texture2D? ringTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_LIGHT_RING) ?? coreTex;
-			if (parent == null || coreTex == null)
+			Texture2D? iconTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_GODHEAD_ICON);
+			Texture2D? haloTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_GODHEAD_HALO)
+				?? EmbeddedAssetHelper.LoadTexture("vfx_godhead_tear.png");
+			if (parent == null || (iconTex == null && haloTex == null))
 			{
 				return;
 			}
 
-			Vector2 start = GetCreatureCenter(actor, new Vector2(440f, 520f));
-			Vector2 end = GetCreatureCenter(target, new Vector2(1280f, 520f));
-			Vector2 ctrl = (start + end) * 0.5f + new Vector2(0f, -95f);
+			Vector2 targetCenter = GetCreatureCenter(target, new Vector2(1280f, 520f));
+			RelicPresentationHelper.PlayEmbeddedSfx("sfx_godhead_tears.wav", 0.56f, 1.0f, 60);
 
-			RelicPresentationHelper.PlayEmbeddedSfx("sfx_godhead_tears.wav", 0.52f, 1.0f, 60);
-
-			Node2D group = new Node2D { Name = "IsaacGodheadHomingHalo", GlobalPosition = start, ZIndex = 132 };
-			parent.AddChild(group);
-
-			// Wide translucent pulsing golden aura ring (authentic Godhead aura)
-			Sprite2D halo = new Sprite2D
+			// 1. Original three-eyed Godhead emblem hovering above the enemy's head
+			if (iconTex != null)
 			{
-				Texture = ringTex,
-				Centered = true,
-				Scale = new Vector2(1.4f, 1.4f),
-				Modulate = new Color(1.0f, 0.94f, 0.55f, 0.52f),
-				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
-			};
-			group.AddChild(halo);
+				Vector2 headPos = targetCenter + new Vector2(0f, -118f);
+				Sprite2D eyeEmblem = MakePixelSprite(iconTex, headPos + new Vector2(0f, 18f), 137);
+				eyeEmblem.Scale = new Vector2(0.4f, 0.4f);
+				eyeEmblem.Modulate = new Color(1.0f, 0.98f, 0.85f, 0.0f);
+				parent.AddChild(eyeEmblem);
 
-			// Inner radiant tear core
-			Sprite2D core = new Sprite2D
-			{
-				Texture = coreTex,
-				Centered = true,
-				Scale = new Vector2(1.9f, 1.9f),
-				Modulate = new Color(1.0f, 0.99f, 0.88f, 0.98f),
-				TextureFilter = CanvasItem.TextureFilterEnum.Nearest
-			};
-			group.AddChild(core);
+				Tween et = eyeEmblem.CreateTween();
+				et.TweenProperty(eyeEmblem, "scale", new Vector2(3.1f, 3.1f), 0.16).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+				et.Parallel().TweenProperty(eyeEmblem, "global_position:y", headPos.Y, 0.16).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+				et.Parallel().TweenProperty(eyeEmblem, "modulate:a", 1.0f, 0.12);
+				et.TweenInterval(0.32);
+				et.TweenProperty(eyeEmblem, "global_position:y", headPos.Y - 18f, 0.22);
+				et.Parallel().TweenProperty(eyeEmblem, "modulate:a", 0f, 0.22);
+				FreeLater(et, eyeEmblem);
+			}
 
-			Tween move = group.CreateTween();
-			move.TweenProperty(group, "global_position", ctrl, 0.14).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
-			move.TweenProperty(group, "global_position", end, 0.16).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.In);
-			move.TweenCallback(Callable.From(() =>
+			// 2. Original Isaac golden-yellow Godhead aura ring enveloping affected enemies
+			if (haloTex != null)
 			{
-				foreach (Creature e in auraTargets)
+				HashSet<Creature> uniqueTargets = new HashSet<Creature> { target };
+				if (auraTargets != null)
 				{
-					Vector2 ep = GetCreatureCenter(e, end);
-					RelicPresentationHelper.PlayPoofSmallAtPosition(ep, new Color(1.0f, 0.95f, 0.60f, 0.88f), 1.35f);
+					foreach (Creature e in auraTargets)
+					{
+						if (e != null && e.IsAlive) uniqueTargets.Add(e);
+					}
 				}
-			}));
-			move.TweenProperty(halo, "scale", new Vector2(6.4f, 6.4f), 0.34).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-			move.Parallel().TweenProperty(halo, "rotation", 1.25f, 0.34);
-			move.Parallel().TweenProperty(halo, "modulate:a", 0f, 0.34);
-			move.Parallel().TweenProperty(core, "scale", new Vector2(3.6f, 3.6f), 0.28);
-			move.Parallel().TweenProperty(core, "modulate:a", 0f, 0.28);
-			FreeLater(move, group);
+
+				foreach (Creature e in uniqueTargets)
+				{
+					Vector2 ep = GetCreatureCenter(e, targetCenter);
+					float targetScale = e == target ? 6.2f : 5.0f;
+
+					Sprite2D outerHalo = MakePixelSprite(haloTex, ep, 134);
+					outerHalo.Scale = new Vector2(1.2f, 1.2f);
+					outerHalo.Modulate = new Color(1.0f, 0.94f, 0.46f, 0.78f);
+					parent.AddChild(outerHalo);
+
+					Sprite2D innerGlow = MakePixelSprite(haloTex, ep, 135);
+					innerGlow.Scale = new Vector2(0.9f, 0.9f);
+					innerGlow.Modulate = new Color(1.0f, 0.99f, 0.78f, 0.55f);
+					parent.AddChild(innerGlow);
+
+					Tween ht = outerHalo.CreateTween();
+					ht.TweenProperty(outerHalo, "scale", new Vector2(targetScale, targetScale), 0.18).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+					ht.TweenProperty(outerHalo, "scale", new Vector2(targetScale * 1.08f, targetScale * 1.08f), 0.24).SetTrans(Tween.TransitionType.Sine);
+					ht.TweenProperty(outerHalo, "scale", new Vector2(targetScale * 1.22f, targetScale * 1.22f), 0.22);
+					ht.Parallel().TweenProperty(outerHalo, "modulate:a", 0f, 0.22);
+					FreeLater(ht, outerHalo);
+
+					Tween it = innerGlow.CreateTween();
+					it.TweenProperty(innerGlow, "scale", new Vector2(targetScale * 0.72f, targetScale * 0.72f), 0.18).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+					it.TweenInterval(0.22);
+					it.TweenProperty(innerGlow, "modulate:a", 0f, 0.20);
+					FreeLater(it, innerGlow);
+				}
+			}
 		}
 		catch (Exception ex)
 		{
@@ -2524,7 +2777,7 @@ internal static class IsaacAttackVfx
 			Vector2 start = GetCreatureCenter(actor, new Vector2(440f, 520f));
 			Vector2 end = GetCreatureCenter(target, new Vector2(1280f, 520f));
 			int count = Math.Clamp(shotCount, 1, 4);
-			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_VOMIT, 0.56f, 0.95f, 50);
+			RelicPresentationHelper.PlayEmbeddedSfxVariant(IpecacFireWavs, 0.64f, 0.90f + (EmbeddedAssetHelper.NextVisualInt(9) - 4) * 0.02f, 50);
 
 			for (int i = 0; i < count; i++)
 			{
@@ -2647,12 +2900,40 @@ internal static class IsaacAttackVfx
 		}
 		try
 		{
-			PlayTechnologyLaser(actor, target);
-			foreach (Creature other in piercedOthers)
+			Vector2 start = GetCreatureCenter(actor, new Vector2(400f, 520f));
+			Vector2 end = GetCreatureCenter(target, new Vector2(1300f, 520f));
+			int count = Math.Clamp(shotCount, 1, 4);
+
+			RelicPresentationHelper.PlayEmbeddedSfxVariant(
+				new[] { "sfx_tech_shot.wav", "sfx_tech_shot_strong.wav" },
+				0.64f,
+				1.0f + (EmbeddedAssetHelper.NextVisualInt(9) - 4) * 0.015f,
+				40);
+
+			for (int i = 0; i < count; i++)
 			{
-				PlayTechnologyLaser(target, other);
+				float offY = (i - (count - 1) * 0.5f) * 24f;
+				SpawnAuthenticTechBeam(
+					start + new Vector2(0f, offY),
+					end + new Vector2(0f, offY),
+					widthScale: count > 1 ? 1.35f : 1.75f,
+					new Color(1.0f, 0.94f, 0.94f, 0.98f),
+					extendPastEnd: true);
 			}
-			await Task.Delay(170);
+
+			PlayTechImpactSpark(end, 2.7f);
+			if (piercedOthers != null)
+			{
+				foreach (Creature other in piercedOthers)
+				{
+					if (other != null && other.IsAlive)
+					{
+						Vector2 op = GetCreatureCenter(other, end);
+						PlayTechImpactSpark(op, 2.2f);
+					}
+				}
+			}
+			await Task.Delay(180);
 		}
 		catch (Exception ex)
 		{
@@ -2669,45 +2950,63 @@ internal static class IsaacAttackVfx
 		try
 		{
 			Node? parent = GetCombatVfxParent();
-			Texture2D? ringTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_LIGHT_RING)
-				?? EmbeddedAssetHelper.LoadTexture("vfx_brimstone_swirl.png");
-			if (parent == null || ringTex == null)
+			Texture2D? techTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_TECH_LASER);
+			if (parent == null || techTex == null)
 			{
 				return;
 			}
 			Vector2 start = GetCreatureCenter(actor, new Vector2(440f, 520f));
 			float maxX = start.X + 980f;
-			float avgY = start.Y;
+			float sumY = 0f;
+			List<Vector2> enemyPositions = new List<Vector2>(enemies.Count);
 			foreach (Creature e in enemies)
 			{
 				Vector2 ep = GetCreatureCenter(e, new Vector2(1280f, 520f));
-				if (ep.X > maxX)
+				enemyPositions.Add(ep);
+				if (ep.X + 160f > maxX)
 				{
-					maxX = ep.X + 120f;
+					maxX = ep.X + 160f;
 				}
-				avgY = ep.Y;
+				sumY += ep.Y;
 			}
+			float avgY = enemyPositions.Count > 0 ? sumY / enemyPositions.Count : start.Y;
 			Vector2 end = new Vector2(maxX, avgY);
 
-			RelicPresentationHelper.PlayEmbeddedSfxVariant(TechXRingWavs, 0.64f, charged ? 0.88f : 1.04f, 45);
+			RelicPresentationHelper.PlayEmbeddedSfxVariant(TechXRingWavs, 0.66f, charged ? 0.88f : 1.02f, 45);
 			int count = Math.Clamp(shotCount, 1, 3);
-			float baseScale = charged ? 4.4f : 3.4f;
+			float ringRadius = charged ? 175f : 132f;
+			float thickness = charged ? 2.15f : 1.72f;
+			Color ringTint = charged ? new Color(1.0f, 0.88f, 0.88f, 0.99f) : new Color(1.0f, 0.95f, 0.95f, 0.98f);
+
 			for (int i = 0; i < count; i++)
 			{
-				float offY = (i - (count - 1) * 0.5f) * 65f;
-				Sprite2D ring = MakePixelSprite(ringTex, start + new Vector2(0f, offY), 134);
-				ring.Scale = new Vector2(0.9f, 0.9f);
-				ring.Modulate = charged ? new Color(1.0f, 0.35f, 0.35f, 0.96f) : new Color(0.55f, 0.92f, 1.0f, 0.96f);
+				float offY = (i - (count - 1) * 0.5f) * 90f;
+				Node2D ring = CreateRingLaserNode(
+					techTex,
+					TechLaserBodyFrames,
+					start + new Vector2(40f, offY),
+					radiusPx: ringRadius,
+					thicknessScale: thickness,
+					tint: ringTint,
+					frameSec: 0.04,
+					segmentCount: charged ? 42 : 36,
+					zIndex: 135);
+				ring.Scale = new Vector2(0.35f, 0.35f);
 				parent.AddChild(ring);
 
 				Tween t = ring.CreateTween();
-				t.TweenProperty(ring, "scale", new Vector2(baseScale, baseScale), 0.14).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-				t.Parallel().TweenProperty(ring, "global_position", end + new Vector2(0f, offY), 0.42).SetTrans(Tween.TransitionType.Linear);
-				t.Parallel().TweenProperty(ring, "rotation", 3.6f, 0.42);
+				t.TweenProperty(ring, "scale", Vector2.One, 0.12).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.Out);
+				t.Parallel().TweenProperty(ring, "global_position", end + new Vector2(0f, offY), 0.48).SetTrans(Tween.TransitionType.Linear);
 				t.TweenProperty(ring, "modulate:a", 0f, 0.12);
 				FreeLater(t, ring);
 			}
-			await Task.Delay(320);
+
+			await Task.Delay(210);
+			foreach (Vector2 ep in enemyPositions)
+			{
+				PlayTechImpactSpark(ep, charged ? 2.8f : 2.3f);
+			}
+			await Task.Delay(170);
 		}
 		catch (Exception ex)
 		{
@@ -2721,37 +3020,158 @@ internal static class IsaacAttackVfx
 		{
 			return;
 		}
+		NCreature? playerNode = actor != null ? NCombatRoom.Instance?.GetCreatureNode(actor) : null;
+		bool canMovePlayer = playerNode != null && GodotObject.IsInstanceValid(playerNode);
+		Vector2 origPlayerPos = canMovePlayer ? playerNode!.GlobalPosition : Vector2.Zero;
+		Node2D? heldRig = null;
+
 		try
 		{
+			Node? parent = GetCombatVfxParent();
+			Texture2D? swordTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_SPIRIT_SWORD);
+			Vector2 actorCenter = GetCreatureCenter(actor, new Vector2(440f, 520f));
+			Vector2 targetCenter = GetCreatureCenter(target, new Vector2(1280f, 520f));
+
+			Vector2 meleePlayerPos = origPlayerPos;
+			Vector2 meleeActorCenter = new Vector2(targetCenter.X - 145f, targetCenter.Y);
+			if (canMovePlayer)
+			{
+				Vector2 centerOffset = actorCenter - origPlayerPos;
+				meleePlayerPos = meleeActorCenter - centerOffset;
+			}
+
+			// Create handheld Spirit Sword rig attached to player's position
+			Sprite2D? blade = null;
+			if (parent != null && swordTex != null)
+			{
+				heldRig = new Node2D
+				{
+					Name = "IsaacHandheldSpiritSword",
+					GlobalPosition = actorCenter + new Vector2(36f, -8f),
+					ZIndex = 136
+				};
+				parent.AddChild(heldRig);
+
+				blade = new Sprite2D
+				{
+					Texture = swordTex,
+					RegionEnabled = true,
+					RegionRect = SpiritSwordFrames[1],
+					Centered = false,
+					Offset = new Vector2(-10f, -16f),
+					Scale = new Vector2(2.8f, 2.8f),
+					Rotation = -0.85f,
+					TextureFilter = CanvasItem.TextureFilterEnum.Nearest
+				};
+				heldRig.AddChild(blade);
+			}
+
+			// Step 1: Dash player holding Spirit Sword right up to the enemy
+			if (canMovePlayer)
+			{
+				Tween dash = playerNode!.CreateTween();
+				dash.TweenProperty(playerNode, "global_position", meleePlayerPos, 0.14).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+			}
+			if (heldRig != null && GodotObject.IsInstanceValid(heldRig))
+			{
+				Tween rigDash = heldRig.CreateTween();
+				rigDash.TweenProperty(heldRig, "global_position", meleeActorCenter + new Vector2(38f, -6f), 0.14).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+			}
+			await Task.Delay(145);
+
+			// Step 2: Execute 3 handheld sword slashes in melee range (downward, upward, horizontal)
+			float[] startAngles = { -1.35f, 1.15f, -0.95f };
+			float[] endAngles = { 1.10f, -1.25f, 0.95f };
+
 			for (int i = 0; i < 3; i++)
 			{
-				PlaySpiritSwordSlash(actor, target);
-				await Task.Delay(95);
-			}
-			if (spinWave)
-			{
-				Node? parent = GetCombatVfxParent();
-				Texture2D? ringTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_LIGHT_RING);
-				if (parent != null && ringTex != null)
-				{
-					Vector2 c = GetCreatureCenter(target, new Vector2(1280f, 520f));
-					Sprite2D spin = MakePixelSprite(ringTex, c, 134);
-					spin.Scale = new Vector2(1.1f, 1.1f);
-					spin.Modulate = new Color(1.0f, 0.92f, 0.42f, 0.95f);
-					parent.AddChild(spin);
+				RelicPresentationHelper.PlayEmbeddedSfxVariant(SpiritSwordWavs, 0.70f, 0.96f + i * 0.06f, 45);
 
-					Tween t = spin.CreateTween();
-					t.TweenProperty(spin, "scale", new Vector2(5.5f, 5.5f), 0.28).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-					t.Parallel().TweenProperty(spin, "rotation", 4.5f, 0.28);
-					t.Parallel().TweenProperty(spin, "modulate:a", 0f, 0.28);
-					FreeLater(t, spin);
+				if (canMovePlayer && GodotObject.IsInstanceValid(playerNode))
+				{
+					Tween lunge = playerNode!.CreateTween();
+					lunge.TweenProperty(playerNode, "global_position:x", meleePlayerPos.X + 28f, 0.055).SetEase(Tween.EaseType.Out);
+					lunge.TweenProperty(playerNode, "global_position:x", meleePlayerPos.X, 0.065).SetEase(Tween.EaseType.In);
+				}
+
+				if (heldRig != null && GodotObject.IsInstanceValid(heldRig) && blade != null && GodotObject.IsInstanceValid(blade))
+				{
+					heldRig.GlobalPosition = meleeActorCenter + new Vector2(46f, -6f);
+					blade.Rotation = startAngles[i];
+					blade.RegionRect = SpiritSwordFrames[Math.Min(i + 1, SpiritSwordFrames.Length - 1)];
+					Tween swing = blade.CreateTween();
+					swing.TweenProperty(blade, "rotation", endAngles[i], 0.095).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+				}
+
+				if (parent != null && swordTex != null)
+				{
+					Sprite2D arc = MakePixelSprite(swordTex, targetCenter + new Vector2(-18f, 0f), 137, SpiritSwordArcFrames[0]);
+					arc.Scale = new Vector2(2.6f, i == 1 ? -2.6f : 2.6f);
+					arc.Rotation = (i - 1) * 0.28f;
+					arc.Modulate = new Color(0.88f, 0.97f, 1.0f, 0.96f);
+					parent.AddChild(arc);
+					PlayFrameSequence(arc, SpiritSwordArcFrames, 0.028, fadeTail: true, new Color(0.88f, 0.97f, 1.0f, 0.96f));
+				}
+
+				RelicPresentationHelper.PlayPoofSmallAtPosition(targetCenter, new Color(0.85f, 0.95f, 1.0f, 0.85f), 1.1f);
+				await Task.Delay(115);
+			}
+
+			// Step 3: Optional charged 360-degree spin slash around the player in melee range
+			if (spinWave && parent != null && swordTex != null)
+			{
+				RelicPresentationHelper.PlayEmbeddedSfxVariant(SpiritSwordWavs, 0.82f, 0.85f, 35);
+				if (blade != null && GodotObject.IsInstanceValid(blade))
+				{
+					Tween spinBlade = blade.CreateTween();
+					spinBlade.TweenProperty(blade, "rotation", blade.Rotation + Mathf.Tau * 1.5f, 0.24).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+				}
+
+				for (int q = 0; q < 2; q++)
+				{
+					Sprite2D spinArc = MakePixelSprite(swordTex, meleeActorCenter + new Vector2(36f, 0f), 137, SpiritSwordArcFrames[0]);
+					spinArc.Scale = new Vector2(3.6f, 3.6f);
+					spinArc.Rotation = q * Mathf.Pi;
+					spinArc.Modulate = new Color(1.0f, 0.94f, 0.48f, 0.96f);
+					parent.AddChild(spinArc);
+
+					Tween st = spinArc.CreateTween();
+					st.TweenProperty(spinArc, "rotation", q * Mathf.Pi + Mathf.Tau, 0.26).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+					PlayFrameSequence(spinArc, SpiritSwordArcFrames, 0.06, fadeTail: true, new Color(1.0f, 0.94f, 0.48f, 0.96f));
 				}
 				try { NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short); } catch { }
+				await Task.Delay(210);
+			}
+
+			// Step 4: Return player smoothly to original position
+			if (heldRig != null && GodotObject.IsInstanceValid(heldRig))
+			{
+				Tween fadeRig = heldRig.CreateTween();
+				fadeRig.TweenProperty(heldRig, "modulate:a", 0f, 0.12);
+				FreeLater(fadeRig, heldRig);
+				heldRig = null;
+			}
+			if (canMovePlayer && GodotObject.IsInstanceValid(playerNode))
+			{
+				Tween ret = playerNode!.CreateTween();
+				ret.TweenProperty(playerNode, "global_position", origPlayerPos, 0.16).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
+				await Task.Delay(165);
 			}
 		}
 		catch (Exception ex)
 		{
 			Log.Warn($"[IsaacPlugin] PlaySpiritSwordComboAsync failed: {ex.Message}");
+		}
+		finally
+		{
+			if (canMovePlayer && GodotObject.IsInstanceValid(playerNode))
+			{
+				playerNode!.GlobalPosition = origPlayerPos;
+			}
+			if (heldRig != null && GodotObject.IsInstanceValid(heldRig))
+			{
+				heldRig.QueueFree();
+			}
 		}
 	}
 
@@ -3046,7 +3466,7 @@ internal static class IsaacAttackVfx
 			Vector2 center = GetCreatureCenter(centerEnemy ?? enemies[0], new Vector2(1280f, 520f));
 			if (playSfx)
 			{
-				RelicPresentationHelper.PlayEmbeddedSfx("pill_fart_mega.wav", 0.45f, 1.0f, 1500);
+				RelicPresentationHelper.PlayShortFartSfx(0.36f, 1.0f);
 			}
 			Texture2D? ringTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_FART_RING)
 				?? EmbeddedAssetHelper.LoadTexture("vfx_isaac_fart.png");
@@ -3208,44 +3628,114 @@ internal static class IsaacAttackVfx
 		}
 	}
 
-	public static async Task PlayEpicFetusStrikeAsync(Creature? target, IReadOnlyList<Creature> enemies)
+	public static async Task PlayEpicFetusStrikeAsync(Creature? target, IReadOnlyList<Creature> enemies, int shotCount = 1)
 	{
 		if (!CanPlay() || target == null) return;
+		Sprite2D? crosshair = null;
+		Sprite2D? shadow = null;
 		try
 		{
 			Node? parent = GetCombatVfxParent();
-			Vector2 dest = GetCreatureCenter(target, new Vector2(1280f, 520f));
-			Texture2D? targetTex = EmbeddedAssetHelper.LoadTexture("vfx_isaac_target.png");
-			Texture2D? missileTex = EmbeddedAssetHelper.LoadTexture("vfx_isaac_missile.png");
+			Vector2 feet = GetCreatureFeet(target, GetCreatureCenter(target, new Vector2(1280f, 520f)) + new Vector2(0f, 75f));
+			Vector2 markPos = feet + new Vector2(0f, -10f);
+			Texture2D? targetTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_TARGET);
+			Texture2D? missileTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_MISSILE);
+			Texture2D? shadowTex = EmbeddedAssetHelper.LoadTexture(AudioClipIds.VFX_ISAAC_SHADOW);
 
-			RelicPresentationHelper.PlayEmbeddedSfx("relic_drsremote_warning.wav", 0.68f, 1.0f, 30);
+			// Phase 1: Spawn authentic Isaac red X crosshair under the enemy's feet & aim/lock on (~1.35s)
+			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.RELIC_DRSREMOTE_WARNING, 0.70f, 1.0f, 30);
+
+			if (parent != null && shadowTex != null)
+			{
+				shadow = MakePixelSprite(shadowTex, markPos, 128);
+				shadow.Scale = new Vector2(0.4f, 0.25f);
+				shadow.Modulate = new Color(0f, 0f, 0f, 0.15f);
+				parent.AddChild(shadow);
+				Tween st = shadow.CreateTween();
+				st.TweenProperty(shadow, "scale", new Vector2(2.6f, 1.4f), 1.35).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
+				st.Parallel().TweenProperty(shadow, "modulate:a", 0.65f, 1.35);
+			}
+
 			if (parent != null && targetTex != null)
 			{
-				Sprite2D crosshair = MakePixelSprite(targetTex, dest, 132);
-				crosshair.Scale = new Vector2(3.2f, 3.2f);
+				crosshair = MakePixelSprite(targetTex, markPos, 134);
+				crosshair.Scale = new Vector2(3.8f, 3.8f);
+				crosshair.Modulate = new Color(1.0f, 0.22f, 0.22f, 1.0f);
 				parent.AddChild(crosshair);
+
+				// Classic Isaac Epic Fetus target lock-on blink & tightening sequence
 				Tween ct = crosshair.CreateTween();
-				ct.TweenProperty(crosshair, "scale", new Vector2(2.2f, 2.2f), 0.28);
-				ct.Parallel().TweenProperty(crosshair, "modulate", new Color(2.0f, 0.45f, 0.45f, 1f), 0.28);
-				FreeLater(ct, crosshair);
+				ct.TweenProperty(crosshair, "scale", new Vector2(2.9f, 2.9f), 0.35).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+				for (int blink = 0; blink < 6; blink++)
+				{
+					double halfBlink = blink < 3 ? 0.10 : 0.065;
+					ct.TweenProperty(crosshair, "modulate", new Color(2.4f, 0.95f, 0.95f, 1.0f), halfBlink);
+					ct.TweenProperty(crosshair, "modulate", new Color(1.0f, 0.15f, 0.15f, 1.0f), halfBlink);
+				}
 			}
+
+			await Task.Delay(520);
+			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_REMOTE_BEEP, 0.56f, 1.05f, 25);
+			await Task.Delay(480);
+			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_REMOTE_BEEP, 0.62f, 1.25f, 25);
+			await Task.Delay(340);
+
+			// Phase 2: Missile drops straight from the sky onto the red X mark
+			int count = Math.Clamp(shotCount, 1, 3);
+			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_ROCKET_LAUNCH, 0.72f, 0.92f, 30);
+
 			if (parent != null && missileTex != null)
 			{
-				Sprite2D missile = MakePixelSprite(missileTex, dest + new Vector2(0f, -540f), 137);
-				missile.Scale = new Vector2(3.0f, 3.0f);
-				parent.AddChild(missile);
-				Tween mt = missile.CreateTween();
-				mt.TweenProperty(missile, "global_position", dest, 0.30).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.In);
-				FreeLater(mt, missile);
+				for (int i = 0; i < count; i++)
+				{
+					float offX = (i - (count - 1) * 0.5f) * 58f;
+					Vector2 dropStart = markPos + new Vector2(offX, -760f);
+					Vector2 dropEnd = markPos + new Vector2(offX, -18f);
+					Sprite2D missile = MakePixelSprite(missileTex, dropStart, 138, EpicFetusMissileFrames[0]);
+					missile.Scale = new Vector2(3.4f, 3.4f);
+					parent.AddChild(missile);
+
+					int f = 0;
+					Tween flame = missile.CreateTween();
+					flame.SetLoops(8);
+					flame.TweenCallback(Callable.From(() =>
+					{
+						if (GodotObject.IsInstanceValid(missile))
+						{
+							f = 1 - f;
+							missile.RegionRect = EpicFetusMissileFrames[f];
+						}
+					}));
+					flame.TweenInterval(0.035);
+
+					Tween mt = missile.CreateTween();
+					if (i > 0) mt.TweenInterval(i * 0.06);
+					mt.TweenProperty(missile, "global_position", dropEnd, 0.24).SetTrans(Tween.TransitionType.Expo).SetEase(Tween.EaseType.In);
+					FreeLater(mt, missile);
+				}
 			}
-			await Task.Delay(310);
-			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_ROCKET_EXPLODE, 0.85f, 0.90f, 30);
-			RelicPresentationHelper.PlayExplosionVfx(target, 3.8f);
+
+			await Task.Delay(245 + (count - 1) * 60);
+
+			if (crosshair != null && GodotObject.IsInstanceValid(crosshair))
+			{
+				crosshair.QueueFree();
+				crosshair = null;
+			}
+			if (shadow != null && GodotObject.IsInstanceValid(shadow))
+			{
+				shadow.QueueFree();
+				shadow = null;
+			}
+
+			// Phase 3: Detonation!
+			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_ROCKET_EXPLODE, 0.88f, 0.88f, 30);
+			RelicPresentationHelper.PlayExplosionVfx(target, 4.2f);
 			foreach (Creature e in enemies)
 			{
 				if (e.IsAlive && e != target)
 				{
-					RelicPresentationHelper.PlayExplosionVfx(e, 2.4f);
+					RelicPresentationHelper.PlayExplosionVfx(e, 2.5f);
 				}
 			}
 			try { NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short); } catch { }
@@ -3253,6 +3743,11 @@ internal static class IsaacAttackVfx
 		catch (Exception ex)
 		{
 			Log.Warn($"[IsaacPlugin] PlayEpicFetusStrikeAsync failed: {ex.Message}");
+		}
+		finally
+		{
+			if (crosshair != null && GodotObject.IsInstanceValid(crosshair)) crosshair.QueueFree();
+			if (shadow != null && GodotObject.IsInstanceValid(shadow)) shadow.QueueFree();
 		}
 	}
 }

@@ -127,6 +127,25 @@ internal static class RelicPresentationHelper
 		return true;
 	}
 
+	private const int FartPoopGlobalCooldownMs = 8000;
+
+	private static bool IsFartOrPoopSfx(string key)
+	{
+		if (string.IsNullOrEmpty(key)) return false;
+		return key.Contains("fart", StringComparison.OrdinalIgnoreCase)
+			|| key.Contains("poop", StringComparison.OrdinalIgnoreCase)
+			|| key.Contains("vomit", StringComparison.OrdinalIgnoreCase);
+	}
+
+	private static readonly string[] ShortFartPckKeys = new string[]
+	{
+		AudioClipIds.FART_1,
+		AudioClipIds.FART_2,
+		AudioClipIds.FART_3,
+		AudioClipIds.FART_4,
+		AudioClipIds.FART_5
+	};
+
 	public static void PlayEmbeddedSfx(string fileName, float volume = 0.72f, float pitch = 1.0f, int dedupMs = 60)
 	{
 		if (!CanPlayVisualOrAudio() || string.IsNullOrEmpty(fileName))
@@ -135,7 +154,15 @@ internal static class RelicPresentationHelper
 		}
 		try
 		{
-			if (!TryAcquireDebounce("emb:" + fileName, dedupMs))
+			if (IsFartOrPoopSfx(fileName))
+			{
+				if (!TryAcquireDebounce("global:fart_poop_sfx", Math.Max(dedupMs, FartPoopGlobalCooldownMs)))
+				{
+					return;
+				}
+				volume = Math.Min(volume, 0.40f);
+			}
+			else if (!TryAcquireDebounce("emb:" + fileName, dedupMs))
 			{
 				return;
 			}
@@ -155,10 +182,21 @@ internal static class RelicPresentationHelper
 		}
 		try
 		{
-			string groupKey = "embgrp:" + fileNames[0];
-			if (!TryAcquireDebounce(groupKey, dedupMs))
+			if (IsFartOrPoopSfx(fileNames[0]))
 			{
-				return;
+				if (!TryAcquireDebounce("global:fart_poop_sfx", Math.Max(dedupMs, FartPoopGlobalCooldownMs)))
+				{
+					return;
+				}
+				volume = Math.Min(volume, 0.40f);
+			}
+			else
+			{
+				string groupKey = "embgrp:" + fileNames[0];
+				if (!TryAcquireDebounce(groupKey, dedupMs))
+				{
+					return;
+				}
 			}
 			string picked = fileNames[EmbeddedAssetHelper.NextVisualInt(fileNames.Length)];
 			EmbeddedAssetHelper.PlayEmbeddedWav(picked, linearVolume: volume, pitchScale: pitch);
@@ -177,7 +215,15 @@ internal static class RelicPresentationHelper
 		}
 		try
 		{
-			if (!TryAcquireDebounce("pck:" + soundKey, dedupMs))
+			if (IsFartOrPoopSfx(soundKey))
+			{
+				if (!TryAcquireDebounce("global:fart_poop_sfx", Math.Max(dedupMs, FartPoopGlobalCooldownMs)))
+				{
+					return;
+				}
+				volume = Math.Min(volume, 0.40f);
+			}
+			else if (!TryAcquireDebounce("pck:" + soundKey, dedupMs))
 			{
 				return;
 			}
@@ -197,10 +243,21 @@ internal static class RelicPresentationHelper
 		}
 		try
 		{
-			string groupKey = "pckgrp:" + soundKeys[0];
-			if (!TryAcquireDebounce(groupKey, dedupMs))
+			if (IsFartOrPoopSfx(soundKeys[0]))
 			{
-				return;
+				if (!TryAcquireDebounce("global:fart_poop_sfx", Math.Max(dedupMs, FartPoopGlobalCooldownMs)))
+				{
+					return;
+				}
+				volume = Math.Min(volume, 0.40f);
+			}
+			else
+			{
+				string groupKey = "pckgrp:" + soundKeys[0];
+				if (!TryAcquireDebounce(groupKey, dedupMs))
+				{
+					return;
+				}
 			}
 			string picked = soundKeys[EmbeddedAssetHelper.NextVisualInt(soundKeys.Length)];
 			AudioPlaybackService.Instance?.PlaySound(picked, volume, pitch);
@@ -209,6 +266,11 @@ internal static class RelicPresentationHelper
 		{
 			Log.Warn($"[IsaacPlugin] PlayPckSfxVariant failed: {ex.Message}");
 		}
+	}
+
+	public static void PlayShortFartSfx(float volume = 0.38f, float pitch = 1.0f)
+	{
+		PlayPckSfxVariant(ShortFartPckKeys, volume, pitch, FartPoopGlobalCooldownMs);
 	}
 
 	/// <summary>

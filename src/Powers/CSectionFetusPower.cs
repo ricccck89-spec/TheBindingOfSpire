@@ -23,7 +23,7 @@ public class CSectionFetusPower : PowerModel
 {
 	public int FetusCount { get; set; } = 1;
 
-	public decimal FetusDamage { get; set; } = 6m;
+	public decimal FetusDamage { get; set; } = 10m;
 
 	public Player? SourcePlayer { get; set; }
 
@@ -35,7 +35,7 @@ public class CSectionFetusPower : PowerModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
 	{
-		new DamageVar(6m, ValueProp.Unpowered)
+		new DamageVar(10m, ValueProp.Unblockable | ValueProp.Unpowered)
 	};
 
 	public override Task AfterApplied(Creature? applier, CardModel? cardSource)
@@ -66,7 +66,7 @@ public class CSectionFetusPower : PowerModel
 				break;
 			}
 			IsaacAttackVfx.PulseOrbitingFetusAttack(base.Owner);
-			await CreatureCmd.Damage(choiceContext, base.Owner, FetusDamage, ValueProp.Unpowered, null);
+			await CreatureCmd.Damage(choiceContext, base.Owner, FetusDamage, ValueProp.Unblockable | ValueProp.Unpowered, null);
 		}
 
 		if (base.Owner.IsAlive)
@@ -117,6 +117,15 @@ public class CSectionFetusPower : PowerModel
 			transferred.FetusDamage = FetusDamage;
 			transferred.SourcePlayer = SourcePlayer;
 			await PowerCmd.Apply(choiceContext, transferred, nextEnemy, base.Amount, SourcePlayer?.Creature, null);
+		}
+		if (nextEnemy.IsAlive)
+		{
+			IsaacAttackVfx.PulseOrbitingFetusAttack(nextEnemy);
+			await CreatureCmd.Damage(choiceContext, nextEnemy, FetusDamage, ValueProp.Unblockable | ValueProp.Unpowered, null);
+		}
+		if (CombatManager.Instance.IsInProgress)
+		{
+			await CombatManager.Instance.CheckWinCondition();
 		}
 	}
 

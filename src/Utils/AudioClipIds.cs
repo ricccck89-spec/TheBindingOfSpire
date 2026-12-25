@@ -374,8 +374,15 @@ public interface AudioClipIds
 	const string SFX_ROCKET_LAUNCH = "sfx_rocket_launch.wav";
 	const string SFX_ROCKET_EXPLODE = "sfx_rocket_explode.wav";
 	const string SFX_REMOTE_BEEP = "sfx_remote_beep.wav";
+	const string SFX_IPECAC_FIRE_1 = "sfx_ipecac_fire_1.wav";
+	const string SFX_IPECAC_FIRE_2 = "sfx_ipecac_fire_2.wav";
 	const string VFX_ISAAC_GHOST = "vfx_isaac_ghost.png";
 	const string VFX_ISAAC_BOBS_BRAIN = "vfx_isaac_bobs_brain.png";
+	const string VFX_ISAAC_TECH_LASER = "vfx_isaac_tech_laser.png";
+	const string VFX_ISAAC_TECH_IMPACT = "vfx_isaac_tech_impact.png";
+	const string VFX_ISAAC_DARK_RING = "vfx_isaac_dark_ring.png";
+	const string VFX_GODHEAD_ICON = "vfx_godhead_icon.png";
+	const string VFX_GODHEAD_HALO = "vfx_godhead_halo.png";
 
 	// --- v2.5.1 Embedded Repentance+ Giantbook PNGs ---
 

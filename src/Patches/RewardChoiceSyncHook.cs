@@ -52,6 +52,45 @@ public class RewardChoiceSyncHook
 
 			TrinketDropService.TryAddTrinketReward(__instance);
 			TryAddBombReward(__instance);
+
+			if (__instance.Room is CombatRoom { RoomType: RoomType.Boss }
+				&& player.Relics != null
+				&& player.Relics.OfType<VanishingTwin>().FirstOrDefault(r => r.PendingDoubleReward) is { } vanishingTwin)
+			{
+				DoubleBossRewards(__instance, player, vanishingTwin);
+			}
+		}
+
+		private static void DoubleBossRewards(RewardsSet rewardsSet, Player player, VanishingTwin twin)
+		{
+			twin.MarkConsumed();
+			twin.Flash();
+			RelicPresentationHelper.PlayEmbeddedSfx(AudioClipIds.SFX_GOLD_CHEST_OPEN, 0.65f, 1.05f, 100);
+
+			List<Reward> snapshot = rewardsSet.Rewards.ToList();
+			foreach (Reward reward in snapshot)
+			{
+				Reward? extra = reward switch
+				{
+					GoldReward gold => new GoldReward(gold.Amount, player),
+					RelicReward => new RelicReward(player),
+					PotionReward => new PotionReward(player),
+					CardReward card => new CardReward(
+						card.Cards.Select(c => (MegaCrit.Sts2.Core.Models.CardModel)c.ClonePreservingMutability()).ToList(),
+						card.Options.Source,
+						player,
+						card.RerollOptions),
+					BombReward bomb => new BombReward(bomb.Amount, player),
+					SoulShieldDrop soul => new SoulShieldDrop(soul.Amount, player),
+					TrinketReward trinket => new TrinketReward(trinket.TrinketId, player),
+					_ => null
+				};
+
+				if (extra != null)
+				{
+					rewardsSet.Rewards.Add(extra);
+				}
+			}
 		}
 
 		private static void TryAddBombReward(RewardsSet rewardsSet)

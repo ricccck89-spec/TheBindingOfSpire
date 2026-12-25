@@ -88,6 +88,7 @@ void fragment() {
 		[typeof(CSectionCard)] = new(new Color(0.95f, 0.38f, 0.45f), new Color(1.0f, 0.86f, 0.76f), 1.35f, 0.18f, 0.82f),
 		[typeof(IpecacCard)] = new(new Color(0.42f, 0.95f, 0.32f), new Color(0.86f, 1.0f, 0.60f), 1.7f, 0.21f, 0.88f),
 		[typeof(DrFetusCard)] = new(new Color(1.0f, 0.58f, 0.18f), new Color(1.0f, 0.92f, 0.64f), 1.6f, 0.23f, 0.88f),
+		[typeof(EpicFetusCard)] = new(new Color(1.0f, 0.26f, 0.20f), new Color(1.0f, 0.86f, 0.52f), 1.9f, 0.25f, 0.92f),
 		[typeof(TechnologyCard)] = new(new Color(1.0f, 0.24f, 0.28f), new Color(1.0f, 0.84f, 0.82f), 2.1f, 0.30f, 0.90f),
 		[typeof(TechXCard)] = new(new Color(0.28f, 0.82f, 1.0f), new Color(0.88f, 0.98f, 1.0f), 2.2f, 0.26f, 0.95f),
 		[typeof(SpiritSwordCard)] = new(new Color(0.95f, 0.78f, 0.32f), new Color(1.0f, 0.98f, 0.84f), 1.45f, 0.24f, 0.90f),

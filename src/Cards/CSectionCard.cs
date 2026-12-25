@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -27,9 +28,9 @@ public class CSectionCard : CardModel
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
 	{
-		new DamageVar(6m, ValueProp.Move),
-		new IntVar("Turns", 3m),
-		new IntVar("TickDamage", 6m)
+		new DamageVar(12m, ValueProp.Move),
+		new IntVar("Turns", 4m),
+		new IntVar("TickDamage", 10m)
 	};
 
 	protected override IEnumerable<IHoverTip> ExtraHoverTips => new IHoverTip[]
@@ -85,10 +86,11 @@ public class CSectionCard : CardModel
 
 		int turns = base.DynamicVars["Turns"].IntValue;
 		decimal tickDmg = base.DynamicVars["TickDamage"].BaseValue;
+		int addedFetuses = Math.Max(1, shotCount);
 		CSectionFetusPower? existing = attachHost.GetPower<CSectionFetusPower>();
 		if (existing != null)
 		{
-			existing.FetusCount += 1;
+			existing.FetusCount += addedFetuses;
 			if (tickDmg > existing.FetusDamage)
 			{
 				existing.FetusDamage = tickDmg;
@@ -99,7 +101,7 @@ public class CSectionCard : CardModel
 		else
 		{
 			CSectionFetusPower fetusPower = (CSectionFetusPower)ModelDb.Power<CSectionFetusPower>().ToMutable();
-			fetusPower.FetusCount = 1;
+			fetusPower.FetusCount = addedFetuses;
 			fetusPower.FetusDamage = tickDmg;
 			fetusPower.SourcePlayer = base.Owner;
 			await PowerCmd.Apply(choiceContext, fetusPower, attachHost, turns, base.Owner.Creature, this);
@@ -109,6 +111,7 @@ public class CSectionCard : CardModel
 	protected override void OnUpgrade()
 	{
 		EnergyCost.UpgradeBy(-1);
-		base.DynamicVars["TickDamage"].UpgradeValueBy(3m);
+		base.DynamicVars.Damage.UpgradeValueBy(4m);
+		base.DynamicVars["TickDamage"].UpgradeValueBy(4m);
 	}
 }

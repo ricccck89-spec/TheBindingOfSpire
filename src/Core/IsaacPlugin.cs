@@ -747,6 +747,7 @@ public class IsaacPlugin
 		ModHelper.AddModelToPool<EventCardPool, CSectionCard>();
 		ModHelper.AddModelToPool<EventCardPool, IpecacCard>();
 		ModHelper.AddModelToPool<EventCardPool, DrFetusCard>();
+		ModHelper.AddModelToPool<EventCardPool, EpicFetusCard>();
 		ModHelper.AddModelToPool<EventCardPool, TechnologyCard>();
 		ModHelper.AddModelToPool<EventCardPool, TechXCard>();
 		ModHelper.AddModelToPool<EventCardPool, SpiritSwordCard>();

@@ -41,7 +41,7 @@ public class BabyPlum : MonsterModel
 	{
 		try
 		{
-			int bonus = CombatState.Players.Sum(p => p.Creature.GetPower<FranticPower>()?.Amount ?? 0);
+			int bonus = Creature?.GetPower<BarrageBlockadePower>()?.BonusHits ?? 0;
 			return RicochetBaseHits + bonus;
 		}
 		catch (InvalidOperationException)
@@ -66,7 +66,6 @@ public class BabyPlum : MonsterModel
 	public override async Task AfterAddedToRoom()
 	{
 		var ctx = new ThrowingPlayerChoiceContext();
-		await PowerCmd.Apply<BarrageBlockadePower>(ctx, Creature, 1m, Creature, null);
 		await PowerCmd.Apply<PlayTimePower>(ctx, Creature, 1m, Creature, null);
 		Creature.Died += HandlePlumDefeat;
 	}
@@ -97,14 +96,37 @@ public class BabyPlum : MonsterModel
 		await actor.WaitUntilSpecificEventTriggered("Shoot");
 		await DamageCmd.Attack(SlamDmg).FromMonster(this).WithNoAttackerAnim().Execute(null);
 		await PowerCmd.Apply<FrailPower>(new ThrowingPlayerChoiceContext(), targets, SlamFrail, Creature, null);
+		if (Creature.IsAlive)
+		{
+			await PowerCmd.Apply<BarrageBlockadePower>(
+				new ThrowingPlayerChoiceContext(),
+				Creature,
+				BarrageBlockadePower.DefaultRetaliateDamage,
+				Creature,
+				null);
+		}
 	}
 
 	private async Task ExecuteRicochetBarrageAsync(IReadOnlyList<Creature> _)
 	{
+		BarrageBlockadePower? blockade = Creature.GetPower<BarrageBlockadePower>();
+		int hits = ComputeRicochetCount();
+		bool provoked = (blockade?.BonusHits ?? 0) > 0;
+		int vulnAmount = blockade?.VulnerableAmount ?? BarrageBlockadePower.DefaultVulnerableAmount;
+
 		PlumSpriteActor actor = ResolveActor();
 		actor.ResetCompletionSource();
 		actor.AnimationPlayer.Play("Attack3");
 		await actor.WaitUntilSpecificEventTriggered("Shoot");
-		await DamageCmd.Attack(RicochetDmg).WithHitCount(ComputeRicochetCount()).FromMonster(this).WithNoAttackerAnim().Execute(null);
+		await DamageCmd.Attack(RicochetDmg).WithHitCount(hits).FromMonster(this).WithNoAttackerAnim().Execute(null);
+
+		if (blockade != null)
+		{
+			await PowerCmd.Remove(blockade);
+			if (!provoked && Creature.IsAlive)
+			{
+				await PowerCmd.Apply<VulnerablePower>(new ThrowingPlayerChoiceContext(), Creature, vulnAmount, Creature, null);
+			}
+		}
 	}
 }

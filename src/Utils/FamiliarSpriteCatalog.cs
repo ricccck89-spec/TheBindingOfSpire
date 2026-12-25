@@ -11,6 +11,7 @@ public enum FamiliarVfxStyle
 	MultiTearVolley,
 	TechLaser,
 	BrimstoneBeam,
+	DarkBrimstoneRing,
 	IceTear,
 	PoisonSpit,
 	FartCloud,
@@ -558,7 +559,8 @@ internal static class FamiliarSpriteCatalog
 		return name switch
 		{
 			"RoboBaby20" or "Finger" => FamiliarVfxStyle.TechLaser,
-			"LilAbaddon" or "Shade" or "MyShadow" or "VanishingTwin" => FamiliarVfxStyle.BrimstoneBeam,
+			"LilAbaddon" => FamiliarVfxStyle.DarkBrimstoneRing,
+			"Shade" or "MyShadow" or "VanishingTwin" => FamiliarVfxStyle.BrimstoneBeam,
 			"BBF" => FamiliarVfxStyle.BombBlast,
 			"FartingBaby" or "LilDumpy" or "LilGurdy" => FamiliarVfxStyle.FartCloud,
 			"FreezerBaby" or "CubeBaby" or "HolyWater" or "Depression" => FamiliarVfxStyle.IceTear,

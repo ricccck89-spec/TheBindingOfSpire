@@ -33,6 +33,7 @@ public static class MultiShotAttackPatch
 				&& __instance.ModelSource is not CSectionCard
 				&& __instance.ModelSource is not IpecacCard
 				&& __instance.ModelSource is not DrFetusCard
+				&& __instance.ModelSource is not EpicFetusCard
 				&& __instance.ModelSource is not TechnologyCard
 				&& __instance.ModelSource is not TechXCard
 				&& __instance.ModelSource is not SpiritSwordCard

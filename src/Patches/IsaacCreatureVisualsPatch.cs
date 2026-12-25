@@ -44,6 +44,21 @@ internal static class IsaacCreatureVisualsPatch
 				case HereticCultist:
 					__result = BuildHereticCultistVisuals();
 					return false;
+				case Monstro:
+					__result = BuildMonstroVisuals();
+					return false;
+				case DukeOfFlies:
+					__result = BuildDukeOfFliesVisuals();
+					return false;
+				case DukeAttackFly:
+					__result = BuildDukeAttackFlyVisuals();
+					return false;
+				case GeminiContusion:
+					__result = BuildGeminiContusionVisuals();
+					return false;
+				case GeminiSuture:
+					__result = BuildGeminiSutureVisuals();
+					return false;
 				case BloodPuppyPet:
 					__result = BuildBloodPuppyVisuals();
 					return false;
@@ -177,6 +192,61 @@ internal static class IsaacCreatureVisualsPatch
 		visuals.Owner = root;
 		visuals.UniqueNameInOwner = true;
 		AttachStandardAnchors(root, new Vector2(160f, 190f), -110f, -215f);
+		return root;
+	}
+
+	private static NCreatureVisuals BuildMonstroVisuals()
+	{
+		NCreatureVisuals root = new NCreatureVisuals { Name = "MonstroCreatureVisuals" };
+		MonstroVisualNode visuals = new MonstroVisualNode();
+		root.AddChild(visuals);
+		visuals.Owner = root;
+		visuals.UniqueNameInOwner = true;
+		AttachStandardAnchors(root, new Vector2(380f, 390f), -180f, -420f);
+		return root;
+	}
+
+	private static NCreatureVisuals BuildDukeOfFliesVisuals()
+	{
+		NCreatureVisuals root = new NCreatureVisuals { Name = "DukeOfFliesCreatureVisuals" };
+		DukeOfFliesVisualNode visuals = new DukeOfFliesVisualNode();
+		root.AddChild(visuals);
+		visuals.Owner = root;
+		visuals.UniqueNameInOwner = true;
+		AttachStandardAnchors(root, new Vector2(360f, 380f), -185f, -410f);
+		return root;
+	}
+
+	private static NCreatureVisuals BuildDukeAttackFlyVisuals()
+	{
+		NCreatureVisuals root = new NCreatureVisuals { Name = "DukeAttackFlyCreatureVisuals" };
+		DukeAttackFlyVisualNode visuals = new DukeAttackFlyVisualNode();
+		root.AddChild(visuals);
+		visuals.Owner = root;
+		visuals.UniqueNameInOwner = true;
+		AttachStandardAnchors(root, new Vector2(150f, 150f), -75f, -175f);
+		return root;
+	}
+
+	private static NCreatureVisuals BuildGeminiContusionVisuals()
+	{
+		NCreatureVisuals root = new NCreatureVisuals { Name = "GeminiContusionCreatureVisuals" };
+		GeminiContusionVisualNode visuals = new GeminiContusionVisualNode();
+		root.AddChild(visuals);
+		visuals.Owner = root;
+		visuals.UniqueNameInOwner = true;
+		AttachStandardAnchors(root, new Vector2(300f, 340f), -165f, -370f);
+		return root;
+	}
+
+	private static NCreatureVisuals BuildGeminiSutureVisuals()
+	{
+		NCreatureVisuals root = new NCreatureVisuals { Name = "GeminiSutureCreatureVisuals" };
+		GeminiSutureVisualNode visuals = new GeminiSutureVisualNode();
+		root.AddChild(visuals);
+		visuals.Owner = root;
+		visuals.UniqueNameInOwner = true;
+		AttachStandardAnchors(root, new Vector2(200f, 220f), -105f, -245f);
 		return root;
 	}
 

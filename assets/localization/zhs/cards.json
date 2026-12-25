@@ -1,7 +1,7 @@
 {
   "BRIMSTONE_CARD.title": "硫磺火",
   "BRIMSTONE_CARD.description": "对所有敌人造成{Damage:diff()}点伤害{Repeat}次。",
-  "MOMS_KNIFE_CARD.title": "妈妈的刀",
+  "MOMS_KNIFE_CARD.title": "妈妈的菜刀",
   "MOMS_KNIFE_CARD.description": "贯穿目标及其前方所有敌人，造成{Damage:diff()}点伤害[blue]{Repeat}[/blue]次。\n回合结束时若此牌仍在手牌中，近身切割最前排敌人造成[blue]{MeleeDamage}[/blue]点伤害并叠加[blue]1[/blue]层[gold]刃势蓄力[/gold]（当前[blue]{BladeCharge}/3[/blue]，每层使命中段数[blue]+1[/blue]）。\n蓄力达[blue]2[/blue]层及以上掷出时，对命中目标施加[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]，且下回合自动从弃牌堆飞回手牌。",
   "REVERSED_JUDGEMENT.title": "逆位审判",
   "REVERSED_JUDGEMENT.description": "如果目标的生命值大于其最大生命值的{Threshold:diff()}%，将其生命值变为最大生命值的{Threshold:diff()}%。",
@@ -54,15 +54,17 @@
   "DOGMA_STATIC_CARD.title": "雪花噪点",
   "DOGMA_STATIC_CARD.description": "失去{SelfHpLoss}点生命。\n如果回合结束时这张牌仍在你的[gold]手牌[/gold]中，受到{ShockDamage}点电击伤害。",
   "C_SECTION_CARD.title": "剖腹产",
-  "C_SECTION_CARD.description": "立即发射追踪胎儿造成{Damage:diff()}点伤害，并使其附着盘旋在目标周围{Turns}回合（每回合结束咬击造成{TickDamage}点伤害，目标死亡自动转火）。",
-  "IPECAC_CARD.title": "吐根",
+  "C_SECTION_CARD.description": "立即发射追踪胎儿造成{Damage:diff()}点伤害，并使其附着盘旋在目标周围{Turns}回合（每回合结束咬击造成{TickDamage}点无视[gold]格挡[/gold]伤害，目标死亡自动转火并立即追咬）。",
+  "IPECAC_CARD.title": "吐根酊",
   "IPECAC_CARD.description": "对目标造成{Damage:diff()}点伤害并施加{PoisonPower}层[gold]中毒[/gold]，溅射所有其他敌人{SplashDamage}点伤害。\n失去[red]{SelfDamage}[/red]点生命（持有[gold]纵火狂[/gold]时改为回复）。",
   "DR_FETUS_CARD.title": "胎儿博士",
   "DR_FETUS_CARD.description": "投掷炸弹对所有敌人造成{Damage:diff()}点伤害。\n联动：[gold]纵火专家[/gold]+4伤害，[gold]热炸弹[/gold]额外施加3层[gold]中毒[/gold]。",
   "TECHNOLOGY_CARD.title": "科技",
   "TECHNOLOGY_CARD.description": "发射穿透红激光，对目标造成{Damage:diff()}点无视[gold]格挡[/gold]伤害，穿透其余敌人造成50%伤害。\n抽{Cards:diff()}张牌。",
-  "TECH_X_CARD.title": "科技 X",
+  "TECH_X_CARD.title": "科技X",
   "TECH_X_CARD.description": "发射贯穿敌阵的电环，对所有敌人造成{Damage:diff()}点无视[gold]格挡[/gold]伤害{Repeat}次。\n回合结束留在手牌中时，追加+1段命中（最多+2）。",
-  "SPIRIT_SWORD_CARD.title": "圣灵之剑",
-  "SPIRIT_SWORD_CARD.description": "连续挥砍目标造成{Damage:diff()}点伤害{Repeat}次。\n若从上回合[gold]保留[/gold]下来，额外释放旋风斩对其他所有敌人造成{SpinDamage}点伤害。"
+  "SPIRIT_SWORD_CARD.title": "英灵剑",
+  "SPIRIT_SWORD_CARD.description": "连续挥砍目标造成{Damage:diff()}点伤害{Repeat}次。\n若从上回合[gold]保留[/gold]下来，额外释放旋风斩对其他所有敌人造成{SpinDamage}点伤害。",
+  "EPIC_FETUS_CARD.title": "史诗胎儿博士",
+  "EPIC_FETUS_CARD.description": "在目标脚下生成红色准星并召唤天降导弹，造成{Damage:diff()}点伤害（对其他敌人造成50%溅射伤害），同时触发炸弹联动。"
 }

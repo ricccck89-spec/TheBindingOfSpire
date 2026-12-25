@@ -1,71 +1,97 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Commands.Builders;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BindingOfTheSpire.Powers;
 
 public class BarrageBlockadePower : PowerModel
 {
+	public const int DefaultRetaliateDamage = 4;
+	public const int DefaultVulnerableAmount = 1;
+
 	public override PowerType Type => PowerType.Buff;
 
 	public override PowerStackType StackType => PowerStackType.Counter;
 
-	protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+	public override bool ShouldScaleInMultiplayer => false;
+
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		HoverTipFactory.FromPower<FranticPower>()
+		new IntVar("BonusHits", 0m),
+		new IntVar("VulnerableAmount", DefaultVulnerableAmount)
 	];
 
-	public override async Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
+	public int BonusHits => DynamicVars["BonusHits"].IntValue;
+
+	public int VulnerableAmount => DynamicVars["VulnerableAmount"].IntValue;
+
+	protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+	[
+		HoverTipFactory.FromPower<VulnerablePower>()
+	];
+
+	public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
 	{
-		if (command.Attacker != Owner || command.TargetSide == Owner.Side || !command.DamageProps.IsPoweredAttack())
+		if (side == CombatSide.Player && Owner?.Monster?.NextMove?.Id != "BOUNCE_MOVE")
+		{
+			await PowerCmd.Remove(this);
+		}
+	}
+
+	public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	{
+		if (Owner == null || !Owner.IsAlive || Owner.Monster?.NextMove?.Id != "BOUNCE_MOVE")
 		{
 			return;
 		}
 
-		List<DamageResult> allResults = command.Results.SelectMany(hitResults => hitResults).ToList();
-		if (!allResults.Any(result => result.UnblockedDamage > 0))
+		if (cardPlay?.Card?.Type != CardType.Attack)
 		{
 			return;
 		}
 
-		Dictionary<Creature, List<DamageResult>> resultsByPlayer = [];
-		foreach (DamageResult result in allResults.Where(result => result.Receiver.IsPlayer))
+		Creature? attacker = cardPlay.Card.Owner?.Creature;
+		if (attacker == null || attacker.Side != CombatSide.Player || !attacker.IsAlive)
 		{
-			if (!resultsByPlayer.TryGetValue(result.Receiver, out List<DamageResult>? playerResults))
-			{
-				playerResults = [];
-				resultsByPlayer.Add(result.Receiver, playerResults);
-			}
-			playerResults.Add(result);
+			return;
 		}
 
-		bool anyFranticApplied = false;
-		foreach ((Creature targetPlayer, List<DamageResult> playerResults) in resultsByPlayer)
+		if (cardPlay.Target != null && cardPlay.Target != Owner)
 		{
-			int unblockedHits = playerResults.Count(result => result.UnblockedDamage > 0);
-			if (unblockedHits > 0)
-			{
-				anyFranticApplied = true;
-			}
-			await PowerCmd.Apply<FranticPower>(
-				new ThrowingPlayerChoiceContext(),
-				targetPlayer,
-				unblockedHits * Amount,
-				Owner,
-				null);
+			return;
 		}
 
-		if (anyFranticApplied)
+		DynamicVars["BonusHits"].BaseValue += 1m;
+		Flash();
+
+		NCreature? creatureNode = NCombatRoom.Instance?.GetCreatureNode(Owner);
+		if (creatureNode != null && GodotObject.IsInstanceValid(creatureNode))
 		{
-			Flash();
+			await creatureNode.UpdateIntent(Owner.CombatState.Players.Select(p => p.Creature));
+		}
+
+		await CreatureCmd.Damage(choiceContext, attacker, Amount, ValueProp.Unpowered, Owner);
+	}
+
+	public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+	{
+		if (side == CombatSide.Enemy && Owner != null && Owner.IsAlive)
+		{
+			await PowerCmd.Remove(this);
 		}
 	}
 }

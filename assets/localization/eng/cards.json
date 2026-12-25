@@ -54,7 +54,7 @@
   "DOGMA_STATIC_CARD.title": "Static",
   "DOGMA_STATIC_CARD.description": "Lose {SelfHpLoss} HP.\nAt the end of your turn, if this is in your [gold]Hand[/gold], take {ShockDamage} damage.",
   "C_SECTION_CARD.title": "C Section",
-  "C_SECTION_CARD.description": "Launch a homing fetus dealing {Damage:diff()} damage that orbits the target for {Turns} turns (bites for {TickDamage} damage each turn end; retargets on death).",
+  "C_SECTION_CARD.description": "Launch a homing fetus dealing {Damage:diff()} damage that orbits the target for {Turns} turns (bites for {TickDamage} unblockable damage each turn end; retargets and bites on death).",
   "IPECAC_CARD.title": "Ipecac",
   "IPECAC_CARD.description": "Deal {Damage:diff()} damage and apply {PoisonPower} [gold]Poison[/gold] to the target. Splash {SplashDamage} damage to other enemies.\nLose [red]{SelfDamage}[/red] HP (heals instead with [gold]Pyromaniac[/gold]).",
   "DR_FETUS_CARD.title": "Dr. Fetus",
@@ -64,5 +64,7 @@
   "TECH_X_CARD.title": "Tech X",
   "TECH_X_CARD.description": "Launch a gliding laser ring dealing {Damage:diff()} unblockable damage to ALL enemies {Repeat} times.\nWhile retained in Hand at turn end, gain +1 hit (max +2).",
   "SPIRIT_SWORD_CARD.title": "Spirit Sword",
-  "SPIRIT_SWORD_CARD.description": "Slash the target for {Damage:diff()} damage {Repeat} times.\nIf [gold]Retained[/gold] from last turn, unleash a spin wave dealing {SpinDamage} damage to all other enemies."
+  "SPIRIT_SWORD_CARD.description": "Slash the target for {Damage:diff()} damage {Repeat} times.\nIf [gold]Retained[/gold] from last turn, unleash a spin wave dealing {SpinDamage} damage to all other enemies.",
+  "EPIC_FETUS_CARD.title": "Epic Fetus",
+  "EPIC_FETUS_CARD.description": "Mark the target's feet with a crosshair and call down a missile dealing {Damage:diff()} damage (50% splash to other enemies) and triggering bomb synergies."
 }

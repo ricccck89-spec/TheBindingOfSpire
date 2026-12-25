@@ -133,6 +133,10 @@ public abstract class FamiliarShooterRelic : RelicModel
 			{
 				IsaacAttackVfx.PlayFamiliarAuraPulse(base.Owner.Creature, FamiliarNodeName, new Color(TearColor.R, TearColor.G, TearColor.B, 0.72f), maxScale: 2.6f, duration: 0.40f, AudioClipIds.SFX_BLOOD_FIRE, 0.45f);
 			}
+			else if (vfxStyle == FamiliarVfxStyle.DarkBrimstoneRing)
+			{
+				IsaacAttackVfx.PlayFamiliarAttackByStyle(base.Owner.Creature, enemies[0], FamiliarNodeName, vfxStyle, TearColor, shotIndex: 0, totalShots: 1);
+			}
 			else
 			{
 				for (int idx = 0; idx < enemies.Count; idx++)

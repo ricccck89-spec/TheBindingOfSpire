@@ -12,5 +12,5 @@ public class LilAbaddon : FamiliarShooterRelic
 	public override int TurnInterval => 2;
 	public override bool AoeAll => true;
 	public override bool Unblockable => true;
-	public override Color TearColor => new Color(0.75f, 0.15f, 0.25f, 0.98f);
+	public override Color TearColor => new Color(0.14f, 0.05f, 0.12f, 0.98f);
 }

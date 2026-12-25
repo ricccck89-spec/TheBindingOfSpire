@@ -15,7 +15,7 @@ public class ButtBombs : RelicModel
 	public override Task AfterObtained()
 	{
 		Flash();
-		RelicPresentationHelper.PlayEmbeddedSfx("pill_fart_mega.wav", 0.58f);
+		RelicPresentationHelper.PlayShortFartSfx(0.38f);
 		BombCmd.AddBombs(base.Owner, 5);
 		return Task.CompletedTask;
 	}
