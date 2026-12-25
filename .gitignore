@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+backup/
+*.pck
+*.dll
+*.pdb
+__pycache__/
+*.pyc

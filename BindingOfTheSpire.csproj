@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <AssemblyName>BindingOfTheSpire</AssemblyName>
+    <RootNamespace>BindingOfTheSpire</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Sts2GameDir Condition="'$(Sts2GameDir)' == '' and Exists('E:\Application\steam\steamapps\common\Slay the Spire 2')">E:\Application\steam\steamapps\common\Slay the Spire 2</Sts2GameDir>
+    <Sts2GameDir Condition="'$(Sts2GameDir)' == ''">E:\steam\steamapps\common\Slay the Spire 2</Sts2GameDir>
+    <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">$(Sts2GameDir)\data_sts2_windows_x86_64</Sts2DataDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="GodotSharp">
+      <HintPath>$(Sts2DataDir)\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Steamworks.NET">
+      <HintPath>$(Sts2DataDir)\Steamworks.NET.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="assets\embedded\*" LogicalName="BindingOfTheSpire.assets.embedded.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\images\consumables\tarot\*.png" LogicalName="BindingOfTheSpire.assets.consumables.tarot.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\images\consumables\pills\*.png" LogicalName="BindingOfTheSpire.assets.consumables.pills.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\images\consumables\runes\*.png" LogicalName="BindingOfTheSpire.assets.consumables.runes.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\images\consumables\souls\*.png" LogicalName="BindingOfTheSpire.assets.consumables.souls.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\images\consumables\special\*.png" LogicalName="BindingOfTheSpire.assets.consumables.special.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="assets\images\consumables\cards\*.png" LogicalName="BindingOfTheSpire.assets.consumables.cards.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

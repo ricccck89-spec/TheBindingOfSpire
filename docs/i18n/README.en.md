@@ -1,0 +1,154 @@
+<div align="center">
+
+<img src="../../assets/embedded/hud_devil_chance.png" width="48" alt="Devil" />&nbsp;
+<img src="../../assets/images/map/bumbino_boss_icon.png" width="52" alt="Bumbino" />&nbsp;
+<img src="../../assets/images/map/heretic_boss_icon.png" width="52" alt="Heretic" />&nbsp;
+<img src="../../assets/images/relics/rock_bottom.png" width="52" alt="Rock Bottom" />&nbsp;
+<img src="../../assets/embedded/dogma_icon.png" width="56" alt="Dogma" />&nbsp;
+<img src="../../assets/images/map/baby_plum_boss_icon.png" width="48" alt="Baby Plum" />&nbsp;
+<img src="../../assets/images/map/siren_boss_icon.png" width="48" alt="Siren" />&nbsp;
+<img src="../../assets/embedded/hud_angel_chance.png" width="48" alt="Angel" />
+
+# Binding of the Spire
+
+**The Binding of Isaac comes to Slay the Spire 2! A content-rich mod bringing Isaac's iconic items, trinkets, consumables, and mechanics into the Spire.**
+
+🌐 [简体中文](../../README.md) | **English** | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Русский](README.ru.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português](README.pt-BR.md)
+
+[![Version](https://img.shields.io/badge/Version-v1.0.0-e63946?style=flat-square)](#overview)
+[![Game](https://img.shields.io/badge/Game-Slay%20the%20Spire%202-1d3557?style=flat-square)](#overview)
+[![Relics](https://img.shields.io/badge/Relics-385-f4a261?style=flat-square)](#relics)
+[![Bosses](https://img.shields.io/badge/Bosses-5%20(Act%201%E2%80%933)-6d597a?style=flat-square)](#boss-and-events)
+[![Trinkets](https://img.shields.io/badge/Trinkets-14-2a9d8f?style=flat-square)](#trinkets)
+[![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
+[![Native Assets](https://img.shields.io/badge/Native%20Assets-250%2B-9b5de5?style=flat-square)](#visual-gallery)
+
+[Overview](#overview) • [Visual Gallery](#visual-gallery) • [Relics (385)](#relics) • [Trinkets (14)](#trinkets) • [Consumables (125)](#consumables) • [Bosses & Events](#boss-and-events) • [Build & Install](#build-and-install)
+
+</div>
+
+---
+
+<a id="overview"></a>
+## Mod Overview
+
+**Binding of the Spire** brings *The Binding of Isaac: Repentance* into *Slay the Spire 2*, featuring faithful mechanics, native `.anm2` animations, sound effects, rooms, bosses, and multiplayer support:
+
+| Module | Scale | Key Highlights |
+| :--- | :---: | :--- |
+| **Isaac Relics** | **385** | Classic items, Devil Pool (40), Angel Pool (31), Planetarium (11), 24 bomb-synergy relics, and ~100 familiar/baby relics |
+| **Bosses Across Acts 1–3** | **5** | **Act 1**: Baby Plum, Bumbino ｜ **Act 2**: Siren, Heretic ｜ **Act 3**: Dogma (2 phases) — faithful wiki mechanics, `.anm2` animations, and VFX/SFX |
+| **Burn & Ancient Cards** | **Burn + Dynamic Shaders** | `BurnPower` status with orange-gold HP bar preview; 8 signature cards with `598×842` artwork and real-time dynamic shaders |
+| **Native Assets** | **250+** | Original *Repentance* `.wav` audio, Giantbook overlays, ANM2 VFX, familiar and boss spritesheets |
+| **Transformations & Familiars** | **4 Sets + 9 Slots** | Guppy, Bookworm, Seraphim, and Leviathan sets; wings, Holy Mantle aura, orbiting familiars, `Pluto` shrink, and 9 non-overlapping familiar slots |
+| **Independent Trinket System** | **14** | Dedicated slot right of the top-bar potion tray, room-tier drop rates, in-place swapping, Golden Trinkets, `Gulp!` absorption, and deterministic multiplayer sync |
+| **Complete Consumables** | **125** | 44 Upright/Reversed Tarot cards + 11 Runes + 17 Soul Stones + 3 Special + 22 Playing/Special cards + 28 Pill appearances / 50 effects |
+| **Original Rooms & HUD** | **Devil / Angel / Planetarium / Special** | Devil/Angel Rooms with live probability HUD, 11-planet Planetarium, `Darv` ancient event, `Neow` optional Keeper's Gift, The Stairway, Member Card, Red Room, and Beggar events |
+
+> 📋 **Full Relic Reference**: [ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md) ｜ 🎨 **Asset & Animation Catalog**: [RelicPresentationCatalog.md](../../RelicPresentationCatalog.md) ｜ 🧪 **125-Item Consumables Guide**: [ISAAC_CONSUMABLES_PROGRESS.md](../../ISAAC_CONSUMABLES_PROGRESS.md)
+
+---
+
+<a id="visual-gallery"></a>
+## Original Visuals & Scene Gallery
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../../assets/images/ui/devil_room.png" alt="Devil Room" width="100%" /><br/>
+      <b>Original Devil Room</b><br/>
+      <sub>Closed-eye Satan statue presiding over 2–3 Devil relics on stone floor with original red-heart pricing</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../../assets/images/ui/angel_room.png" alt="Angel Room" width="100%" /><br/>
+      <b>Original Angel Room</b><br/>
+      <sub>Angel statue with 1–3 free pedestal relics; taking 1 clears the rest automatically</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="../../assets/images/backgrounds/dogma_home_bg.png" alt="Dogma Phase 1 Living Room" width="100%" /><br/>
+      <b>Act 3 Boss Dogma · Phase 1 (Isaac's Living Room)</b><br/>
+      <sub>Vintage TV + catenary cables tethering a 360°-orbiting fetus with CRT glitch/tear effects</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="../../assets/images/backgrounds/dogma_phase2_bg.png" alt="Dogma Phase 2 Void" width="100%" /><br/>
+      <b>Act 3 Boss Dogma · Phase 2 (Shattered Plank Dark Void)</b><br/>
+      <sub>Shattering the TV transitions into Angel form with Spin Dash, Feather Barrage, and Holy Light Charge</sub>
+    </td>
+  </tr>
+</table>
+
+- ***Repentance* Audio-Visual Fidelity (`IsaacAttackVfx.cs`)**: 25+ frame-accurate `.anm2` VFX animations, 5 Giantbook overlays, light-beam teleportation, Mom's foot shadow telegraph, pill identification banners, and 60 lossless `.wav` sound effects.
+- **Single-Attack Multi-Projectile & Synergies**: The Inner Eye (3 shots) / Mutant Spider (4 shots) / stacked (5 shots) fire multiple projectiles simultaneously, synergizing with **Brimstone** and **Mom's Knife** via `MultiShotHelper` (guaranteed minimum `1` damage per hit).
+
+---
+
+<a id="relics"></a>
+## Relics (385 Total)
+
+All **385** *Repentance* items include authentic pixel icons, frame-accurate `.anm2` VFX, and original `.wav` SFX (see **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** and **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**).
+
+- **Active Relics**: Implemented as full `IClickableRelic` / `IChargeableRelic` right-click active relics with native charge, sound, and animation support.
+- **Planetarium Pool (11 Planets)**: Automatically filters owned planets with `Circlet` fallback, including Uranus, Pluto (`0.72×` shrink), Mars, Jupiter, and Saturnus ring mechanics.
+- **Death Certificate & Genesis**: Searchable 6-pool selection overlay (`RelicChooseOverlay`) across all unowned relics.
+- **Special Rooms & Pool Synergies**: `TheStairway`, `MemberCard`, `ActOfContrition`, `SacredOrb`, `TheresOptions`, `MoreOptions`, `StarterDeck`, `LittleBaggy`, and `BingeEater`.
+
+---
+
+<a id="trinkets"></a>
+## Independent Trinket System (14)
+
+- **Dedicated Top-Bar Slot**: Right of the potion tray with hover tooltips, pulse feedback, save persistence, and multiplayer sync.
+- **Room-Tier Drop Rates**: Normal **5%** / Elite **10%** / Boss **20%** / Treasure **20%**.
+- **In-Place Swapping & Golden Trinkets**: Swapping returns the previous trinket to the reward slot; Golden Trinkets double stats; `Gulp!` permanently absorbs trinket effects.
+
+---
+
+<a id="consumables"></a>
+## Complete Consumables System (125)
+
+Built on STS2's native potion tray (`SharedPotionPool`), Isaac consumables represent an exact **25%** share of the potion pool (**75%** vanilla), paired with original pixel icons and voiceovers. See **[ISAAC_CONSUMABLES_PROGRESS.md](../../ISAAC_CONSUMABLES_PROGRESS.md)** for the full catalog.
+
+| Category | Count | Highlights |
+| :--- | :---: | :--- |
+| **Runes** | **11** | `Hagalaz`, `Jera`, `Ehwaz`, `Dagaz`, `Ansuz`, `Perthro`, `Berkano`, `Algiz`, `Blank Rune`, `Black Rune`, `Rune Shard` |
+| **Soul Stones** | **17** | `Soul of Isaac` through `Soul of Jacob & Esau` |
+| **Upright & Reversed Tarot** | **44** | All 22 Upright + 22 Reversed Tarot cards (`0 - The Fool` to `XXI - The World`) |
+| **Playing & Special Cards** | **22 + 3** | Suit cards, Aces, `Joker`, `Chaos Card`, `Credit Card`, `Dice Shard`, `Emergency Contact`, `Cracked Key`, etc. |
+| **Pills** | **28 / 50 effects** | Randomized per run across 13 colors, including `Horse Pill` upgrades and identification banners |
+
+---
+
+<a id="boss-and-events"></a>
+## Bosses (5) & Event Rooms
+
+| Boss | Act | HP (Normal / High) | Highlights |
+| :--- | :---: | :---: | :--- |
+| **Baby Plum** (`baby_plum_boss`) | Act 1 | — | Faithful `.anm2` animations and bubble/stomp attacks |
+| **Bumbino** (`bumbino_boss`) | Act 1 | `258` / `285` | Steals Gold to gain Strength; at `12` Gold stolen, refunds everything, drops a relic, and departs peacefully |
+| **Siren** (`siren_boss`) | Act 2 | — | Faithful summon and song-based mechanics |
+| **Heretic** (`heretic_boss`) | Act 2 | `420` / `460` | Summons 3 cultists with intangible phase-1 shield; phase 2 features 7-fireball volley, divebomb, chained purple Brimstone, and shadow charges |
+| **Dogma** (`dogma_boss`) | Act 3 | `260`→`380` / `290`→`420` | Two-phase TV/Fetus → Angel boss granting `DogmaRelic` on transition |
+
+Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 relics), **Planetarium** (11 planets), **Red Room**, **Beggar**, `Darv`, and optional `Neow` Keeper's Gift.
+
+---
+
+<a id="build-and-install"></a>
+## Build & Installation
+
+- **Mod Dependencies**: **None** (includes built-in Godot 4 `IsaacAnm2Loader`).
+- **Requirements**: `.NET 9 SDK`, Python 3 (or PowerShell), and a local *Slay the Spire 2* installation.
+- **Build & Deploy to `mods/BindingOfTheSpire/`**:
+  ```powershell
+  .\deploy.ps1
+  ```
+- **Pack Standalone PCK**:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File tools\build_pck.ps1 -Output bin\Release\BindingOfTheSpire.pck
+  ```
+- **Debug Console Commands**: `fight bumbino_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight baby_plum_boss`, `fight siren_boss`, `trinket ...`, `consumable ...`, `pill ...`.
+
+> [!IMPORTANT]
+> For multiplayer, share the entire `mods/BindingOfTheSpire/` folder so all players run identical files. Save files are `sts2_isaac_current_run.save` and `sts2_isaac_metadata.save`.

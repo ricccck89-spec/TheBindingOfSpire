@@ -1,0 +1,11 @@
+{
+  "id": "BindingOfTheSpire",
+  "name": "Binding of the Spire",
+  "author": "ricccck89, yangziang2003",
+  "description": "The Binding of Isaac comes to Slay the Spire 2! A content-rich mod bringing Isaac's iconic items, trinkets, consumables, and mechanics into the Spire.",
+  "version": "1.0.0",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": [],
+  "affectsGameplay": true
+}
