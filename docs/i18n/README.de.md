@@ -98,7 +98,7 @@ Umfassen **25%** des `SharedPotionPool`. Details siehe **[ISAAC_CONSUMABLES_PROG
 | **Bumbino** (`bumbino_boss`) | Akt 1 | `258` / `285` | Stiehlt Gold für Stärke; ab 12 Gold gibt er alles zurück, droppt ein Relikt und geht |
 | **Siren** (`siren_boss`) | Akt 2 | `666` | Übernimmt Begleiter oder beschwört Helfer, Notensalven, Unantastbarkeit und Banshee-Schrei |
 | **Heretic** (`heretic_boss`) | Akt 2 | `420` / `460` | 3 Kultisten als Schild, violette Feuerbälle und verkettetes Schwefelfeuer |
-| **Dogma** (`dogma_boss`) | Akt 3 | `260`→`380` / `290`→`420` | Zweiphasiger Boss mit `DogmaRelic`-Belohnung |
+| **Dogma** (`dogma_boss`) | Akt 3 | `320`→`480` / `360`→`540` | Zweiphasiger Boss, entfernt alle Debuffs & gewährt `DogmaRelic` beim Phasenwechsel |
 
 ### Akt-1-Eliten (3)
 

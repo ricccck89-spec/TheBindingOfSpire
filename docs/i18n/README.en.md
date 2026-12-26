@@ -133,7 +133,7 @@ Built on STS2's native potion tray (`SharedPotionPool`), Isaac consumables repre
 | **Bumbino** (`bumbino_boss`) | Act 1 | `258` / `285` | Steals Gold to gain Strength; at `12` Gold stolen, refunds everything, drops a relic, and departs peacefully |
 | **Siren** (`siren_boss`) | Act 2 | `666` | Captures player familiars or summons `SirenHelper` escorts; note volleys, intangible sludge veil, and Banshee Wail |
 | **Heretic** (`heretic_boss`) | Act 2 | `420` / `460` | Summons 3 cultists with intangible phase-1 shield; phase 2 features 7-fireball volley, divebomb, chained purple Brimstone, and shadow charges |
-| **Dogma** (`dogma_boss`) | Act 3 | `260`→`380` / `290`→`420` | Two-phase TV/Fetus → Angel boss granting `DogmaRelic` on transition |
+| **Dogma** (`dogma_boss`) | Act 3 | `320`→`480` / `360`→`540` | Two-phase TV/Fetus → Angel boss; cleanses all debuffs & grants `DogmaRelic` on transition |
 
 ### Act 1 Elites (3)
 

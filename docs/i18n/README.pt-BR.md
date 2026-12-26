@@ -98,7 +98,7 @@ Representam **25%** do `SharedPotionPool`. Veja **[ISAAC_CONSUMABLES_PROGRESS.md
 | **Bumbino** (`bumbino_boss`) | Ato 1 | `258` / `285` | Rouba ouro para ganhar Força; com 12 devolve tudo, solta uma relíquia e sai |
 | **Siren** (`siren_boss`) | Ato 2 | `666` | Captura familiares ou invoca assistentes, rajadas musicais, intangibilidade e grito de banshee |
 | **Heretic** (`heretic_boss`) | Ato 2 | `420` / `460` | 3 cultistas protetores, bolas de fogo roxas e Enxofre em cadeia |
-| **Dogma** (`dogma_boss`) | Ato 3 | `260`→`380` / `290`→`420` | Chefe de 2 fases que concede `DogmaRelic` |
+| **Dogma** (`dogma_boss`) | Ato 3 | `320`→`480` / `360`→`540` | Chefe de 2 fases, limpa todos os debuffs e concede `DogmaRelic` na transição |
 
 ### Elites do Ato 1 (3)
 

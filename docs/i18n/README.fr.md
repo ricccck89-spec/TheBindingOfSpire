@@ -98,7 +98,7 @@ Représentent **25%** du pool de potions (`SharedPotionPool`). Voir **[ISAAC_CON
 | **Bumbino** (`bumbino_boss`) | Acte 1 | `258` / `285` | Vole de l'or pour gagner en Force ; à 12 or, rembourse, donne une relique et part |
 | **Siren** (`siren_boss`) | Acte 2 | `666` | Capture les familiers ou invoque des assistants, salves de notes, intangibilité et cri de banshee |
 | **Heretic** (`heretic_boss`) | Acte 2 | `420` / `460` | 3 cultistes protecteurs, boules de feu violettes et Soufre en chaîne |
-| **Dogma** (`dogma_boss`) | Acte 3 | `260`→`380` / `290`→`420` | Boss en 2 phases offrant `DogmaRelic` |
+| **Dogma** (`dogma_boss`) | Acte 3 | `320`→`480` / `360`→`540` | Boss en 2 phases, dissipe tous ses debuffs et offre `DogmaRelic` lors de la transition |
 
 ### Élites d'Acte 1 (3)
 
