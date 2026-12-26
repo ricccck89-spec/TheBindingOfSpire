@@ -5,8 +5,8 @@
 <img src="assets/images/map/heretic_boss_icon.png" width="52" alt="Heretic" />&nbsp;
 <img src="assets/images/relics/rock_bottom.png" width="52" alt="Rock Bottom" />&nbsp;
 <img src="assets/embedded/dogma_icon.png" width="56" alt="Dogma" />&nbsp;
-<img src="assets/images/map/baby_plum_boss_icon.png" width="48" alt="Baby Plum" />&nbsp;
-<img src="assets/images/map/siren_boss_icon.png" width="48" alt="Siren" />&nbsp;
+<img src="assets/images/relics/brimstone_relic.png" width="50" alt="Brimstone" />&nbsp;
+<img src="assets/images/relics/sacred_heart.png" width="50" alt="Sacred Heart" />&nbsp;
 <img src="assets/embedded/hud_angel_chance.png" width="48" alt="Angel" />
 
 # Binding of the Spire
@@ -24,7 +24,7 @@
 [![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
 [![Native Assets](https://img.shields.io/badge/Native%20Assets-250%2B-9b5de5?style=flat-square)](#visual-gallery)
 
-[内容总览](#overview) • [视觉图廊](#visual-gallery) • [遗物图鉴 (375)](#relics) • [独立饰品 (12)](#trinkets) • [消耗品系统 (125)](#consumables) • [Boss、精英与事件](#boss-and-events) • [构建与安装](#build-and-install)
+[内容总览](#overview) • [更新日志](#changelog) • [视觉图廊](#visual-gallery) • [遗物图鉴 (375)](#relics) • [独立饰品 (12)](#trinkets) • [消耗品系统 (125)](#consumables) • [Boss、精英与事件](#boss-and-events) • [构建与安装](#build-and-install)
 
 </div>
 
@@ -279,6 +279,20 @@
 | 🪐 | **星象房** (`IsaacPlanetarium`) | 收录完整 **11** 颗星球遗物（`RelicRarity.Event`），自动过滤已持有并支持 `Circlet` 兜底 |
 | 📜 / 🎁 / 🪜 / 💳 | **`Darv` / `Neow` 古代事件 & 特殊商店** | `Darv` 注册 `RKey` / `DeathCertificate`；`Neow` 可选开局项「店长的礼物盒（`KeepersGift`）」；`TheStairway` 开启阶梯天使店、`MemberCard` 开启地下 VIP 商店 |
 | 🔴 / 🪙 | **红房间** (`IsaacRedRoom`) & **乞丐商人** (`IsaacBeggarEvent`) | 由 `Cracked Key` 与 `XX - Judgement` 触发，统一由 `SubEventStack` 管理进退与联机同步 |
+
+---
+
+<a id="changelog"></a>
+## 更新日志
+
+### v1.1.0（最新）
+- **新增 3 组 Act 1 原版精英怪**（同步注入 `Overgrowth` 与 `Underdocks` 精英池，配套完整 `.anm2` 动画、原版 `.wav` 音效与 Power 图标）：
+  - **萌死戳（Monstro）**：小跳扑击、散射血泪、高空滞空（减伤 50%）及追踪落点重砸到玩家身上。
+  - **苍蝇公爵（The Duke of Flies）**：护卫攻击苍蝇召唤、苍蝇护盾与吹散蝇群动态 AI。
+  - **双子（Gemini：大双子·挫伤 + 小双子·缝合）**：双轨骨骼动画、实时动态脐带连线、大双子冲锋气喘易伤窗口，以及先杀大双子触发小双子断脐红温暴走 + 受击加速的击杀顺序博弈。
+
+### v1.0.0
+- 首个正式版本发布。
 
 ---
 

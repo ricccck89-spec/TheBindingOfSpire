@@ -5,8 +5,8 @@
 <img src="../../assets/images/map/heretic_boss_icon.png" width="52" alt="Heretic" />&nbsp;
 <img src="../../assets/images/relics/rock_bottom.png" width="52" alt="Rock Bottom" />&nbsp;
 <img src="../../assets/embedded/dogma_icon.png" width="56" alt="Dogma" />&nbsp;
-<img src="../../assets/images/map/baby_plum_boss_icon.png" width="48" alt="Baby Plum" />&nbsp;
-<img src="../../assets/images/map/siren_boss_icon.png" width="48" alt="Siren" />&nbsp;
+<img src="../../assets/images/relics/brimstone_relic.png" width="50" alt="Brimstone" />&nbsp;
+<img src="../../assets/images/relics/sacred_heart.png" width="50" alt="Sacred Heart" />&nbsp;
 <img src="../../assets/embedded/hud_angel_chance.png" width="48" alt="Angel" />
 
 # Binding of the Spire
@@ -24,7 +24,7 @@
 [![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
 [![Native Assets](https://img.shields.io/badge/Native%20Assets-250%2B-9b5de5?style=flat-square)](#visual-gallery)
 
-[Overview](#overview) • [Visual Gallery](#visual-gallery) • [Relics (375)](#relics) • [Trinkets (12)](#trinkets) • [Consumables (125)](#consumables) • [Bosses, Elites & Events](#boss-and-events) • [Build & Install](#build-and-install)
+[Overview](#overview) • [Changelog](#changelog) • [Visual Gallery](#visual-gallery) • [Relics (375)](#relics) • [Trinkets (12)](#trinkets) • [Consumables (125)](#consumables) • [Bosses, Elites & Events](#boss-and-events) • [Build & Install](#build-and-install)
 
 </div>
 
@@ -144,6 +144,20 @@ Built on STS2's native potion tray (`SharedPotionPool`), Isaac consumables repre
 | **Gemini** (`gemini_elite`) | **Contusion** (`82` / `90`) + **Suture** (`50` / `56`) | Connected by a live umbilical cord (`GeminiCordPower`): Contusion cycles Chase → Charge → **Pant (stun window)**; Suture shields Contusion until Contusion dies, snapping the cord for `+3` Strength & **Severed Frenzy** (`5×3`/`6×3`) |
 
 Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 relics), **Planetarium** (11 planets), **Red Room**, **Beggar**, `Darv`, and optional `Neow` Keeper's Gift.
+
+---
+
+<a id="changelog"></a>
+## Changelog
+
+### v1.1.0 (Latest)
+- **3 New Act 1 Elites** (`Overgrowth` & `Underdocks` elite pool):
+  - **Monstro** (`monstro_elite`): Small hop, blood volley, high leap with Airborne damage reduction, and tracking crush slam directly onto the player.
+  - **The Duke of Flies** (`duke_of_flies_elite`): Summons Attack Flies, gains end-of-turn Block per living fly via Fly Shield, and dynamically coughs flies or blows the swarm.
+  - **Gemini** (`gemini_elite` — Contusion & Suture): Dual-track `.anm2` rendering, live umbilical cord tether, Contusion's chase/charge/pant Vulnerable window, and kill-order mechanics where slaying Contusion first severs the cord and sends Suture into a glowing red frenzy.
+
+### v1.0.0
+- Initial release.
 
 ---
 

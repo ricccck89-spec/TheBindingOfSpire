@@ -5,8 +5,8 @@
 <img src="../../assets/images/map/heretic_boss_icon.png" width="52" alt="Heretic" />&nbsp;
 <img src="../../assets/images/relics/rock_bottom.png" width="52" alt="Rock Bottom" />&nbsp;
 <img src="../../assets/embedded/dogma_icon.png" width="56" alt="Dogma" />&nbsp;
-<img src="../../assets/images/map/baby_plum_boss_icon.png" width="48" alt="Baby Plum" />&nbsp;
-<img src="../../assets/images/map/siren_boss_icon.png" width="48" alt="Siren" />&nbsp;
+<img src="../../assets/images/relics/brimstone_relic.png" width="50" alt="Brimstone" />&nbsp;
+<img src="../../assets/images/relics/sacred_heart.png" width="50" alt="Sacred Heart" />&nbsp;
 <img src="../../assets/embedded/hud_angel_chance.png" width="48" alt="Angel" />
 
 # Binding of the Spire
