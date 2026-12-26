@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using BindingOfTheSpire.Patches;
 using BindingOfTheSpire.Relics;
 using BindingOfTheSpire.Suits;
 using BindingOfTheSpire.Utils;
@@ -259,7 +260,7 @@ internal static class CharacterCostumeOverlay
 			// 4. Succubus: roaming & bouncing across the combat arena with a damaging/buffing aura
 			if (player.Relics != null)
 			{
-				if (player.Relics.Any((RelicModel r) => r is TwistedPair))
+				if (player.Relics.Any((RelicModel r) => r is TwistedPair && !SirenCharmTracker.IsCharmed(r)))
 				{
 					AddBobbingSpriteSlot(root, bodyAnchor + new Vector2(-108f, -18f), AudioClipIds.VFX_FAMILIAR_TWISTED_1, new Rect2(64, 0, 32, 32), "TwistedPairL", scale: 2.35f, zIndex: 18, bobAmp: 4f, period: 0.72);
 					AddBobbingSpriteSlot(root, bodyAnchor + new Vector2(108f, -18f), AudioClipIds.VFX_FAMILIAR_TWISTED_1, new Rect2(64, 32, 32, 32), "TwistedPairR", scale: 2.35f, zIndex: 18, bobAmp: 4f, period: 0.78);
@@ -281,6 +282,10 @@ internal static class CharacterCostumeOverlay
 				var seenTrail = new System.Collections.Generic.HashSet<string>();
 				foreach (RelicModel r in player.Relics)
 				{
+					if (SirenCharmTracker.IsCharmed(r))
+					{
+						continue;
+					}
 					switch (r)
 					{
 						case Incubus when seenTrail.Add("IncubusFamiliar"):
@@ -336,6 +341,10 @@ internal static class CharacterCostumeOverlay
 				var seenOrb = new System.Collections.Generic.HashSet<string>();
 				foreach (RelicModel r in player.Relics)
 				{
+					if (SirenCharmTracker.IsCharmed(r))
+					{
+						continue;
+					}
 					if (r is GuardianAngel && seenOrb.Add("GuardianAngelFamiliar"))
 						orbitals.Add(("GuardianAngelFamiliar", AudioClipIds.VFX_FAMILIAR_GUARDIAN_ANGEL, 2.70f, false, null));
 					else if (r is SwornProtector && seenOrb.Add("SwornProtectorFamiliar"))
@@ -357,7 +366,7 @@ internal static class CharacterCostumeOverlay
 				}
 
 				// Succubus: independent arena-roaming familiar that bounces off screen edges
-				if (player.Relics.Any((RelicModel r) => r is Succubus))
+				if (player.Relics.Any((RelicModel r) => r is Succubus && !SirenCharmTracker.IsCharmed(r)))
 				{
 					EnsureSuccubusRoamer(player);
 				}

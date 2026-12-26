@@ -12,7 +12,7 @@ namespace BindingOfTheSpire.UI;
 
 /// <summary>
 /// Authentic Repentance VFX suite for The Siren boss, using official spritesheets and embedded textures
-/// (siren_fx.png music notes, dark smoke clouds, crimson scream rings, blood tears, and blood burst explosions).
+/// (siren_fx.png music notes, cropped dark smoke clouds, crimson sonic rings, dark matter tears, and blood burst explosions).
 /// </summary>
 internal static class SirenVfxHelper
 {
@@ -26,6 +26,41 @@ internal static class SirenVfxHelper
 		new Rect2(886f, 198f, 38f, 34f)
 	];
 
+	// vfx_isaac_light_ring.png (448x64, 7 frames 64x64)
+	private static readonly Rect2[] LightRingFrames =
+	[
+		new Rect2(0, 0, 64, 64), new Rect2(64, 0, 64, 64), new Rect2(128, 0, 64, 64),
+		new Rect2(192, 0, 64, 64), new Rect2(256, 0, 64, 64), new Rect2(320, 0, 64, 64),
+		new Rect2(384, 0, 64, 64)
+	];
+
+	// vfx_isaac_dark_ring.png (128x64, 2 frames 64x64)
+	private static readonly Rect2[] DarkRingFrames =
+	[
+		new Rect2(0, 0, 64, 64), new Rect2(64, 0, 64, 64)
+	];
+
+	// 002.006_dark matter tear.anm2 (256x128, MoveVert 64x64)
+	private static readonly Rect2[] DarkMatterFrames =
+	[
+		new Rect2(0, 0, 64, 64), new Rect2(64, 0, 64, 64),
+		new Rect2(128, 0, 64, 64), new Rect2(192, 0, 64, 64)
+	];
+
+	// 1000.141_smoke cloud.anm2 (432x72, 6 frames 72x72)
+	private static readonly Rect2[] SmokeCloudFrames =
+	[
+		new Rect2(0, 0, 72, 72), new Rect2(72, 0, 72, 72), new Rect2(144, 0, 72, 72),
+		new Rect2(216, 0, 72, 72), new Rect2(288, 0, 72, 72), new Rect2(360, 0, 72, 72)
+	];
+
+	// 1000.002_blood explosion.anm2 Poof (1024x512, 8 frames 64x64)
+	private static readonly Rect2[] BloodExplosionFrames =
+	[
+		new Rect2(320, 0, 64, 64), new Rect2(384, 0, 64, 64), new Rect2(448, 0, 64, 64), new Rect2(512, 0, 64, 64),
+		new Rect2(320, 64, 64, 64), new Rect2(384, 64, 64, 64), new Rect2(448, 64, 64, 64), new Rect2(512, 64, 64, 64)
+	];
+
 	private static bool CanRender =>
 		!TestMode.IsOn && !NonInteractiveMode.IsActive && NCombatRoom.Instance != null && GodotObject.IsInstanceValid(NCombatRoom.Instance);
 
@@ -36,6 +71,52 @@ internal static class SirenVfxHelper
 		ResourceLoader.Exists(SirenFxPath)
 			? ResourceLoader.Load<Texture2D>(SirenFxPath, null, ResourceLoader.CacheMode.Reuse)
 			: null;
+
+	private static void PlayFrameSequence(Sprite2D sprite, Rect2[] frames, double frameSec, bool fadeTail = false, double delaySec = 0.0, bool autoFree = true)
+	{
+		Tween tw = sprite.CreateTween();
+		if (delaySec > 0.0)
+		{
+			sprite.Visible = false;
+			tw.TweenInterval(delaySec);
+			tw.TweenCallback(Callable.From(() =>
+			{
+				if (GodotObject.IsInstanceValid(sprite))
+				{
+					sprite.Visible = true;
+				}
+			}));
+		}
+
+		for (int i = 0; i < frames.Length; i++)
+		{
+			Rect2 rect = frames[i];
+			tw.TweenCallback(Callable.From(() =>
+			{
+				if (GodotObject.IsInstanceValid(sprite))
+				{
+					sprite.RegionEnabled = true;
+					sprite.RegionRect = rect;
+				}
+			}));
+			tw.TweenInterval(frameSec);
+		}
+
+		if (fadeTail)
+		{
+			tw.TweenProperty(sprite, "modulate:a", 0f, 0.12);
+		}
+		if (autoFree)
+		{
+			tw.TweenCallback(Callable.From(() =>
+			{
+				if (GodotObject.IsInstanceValid(sprite))
+				{
+					sprite.QueueFree();
+				}
+			}));
+		}
+	}
 
 	public static Vector2 GetCreatureCenter(Creature? creature, Vector2 fallback)
 	{
@@ -133,8 +214,11 @@ internal static class SirenVfxHelper
 			return;
 		}
 
-		Texture2D? ringTex = EmbeddedAssetHelper.LoadTexture("vfx_isaac_light_ring.png")
-			?? EmbeddedAssetHelper.LoadTexture("vfx_isaac_dark_ring.png");
+		Texture2D? lightRingTex = EmbeddedAssetHelper.LoadTexture("vfx_isaac_light_ring.png");
+		Texture2D? darkRingTex = lightRingTex == null ? EmbeddedAssetHelper.LoadTexture("vfx_isaac_dark_ring.png") : null;
+		Texture2D? ringTex = lightRingTex ?? darkRingTex;
+		Rect2[] ringFrames = lightRingTex != null ? LightRingFrames : DarkRingFrames;
+
 		if (ringTex != null)
 		{
 			for (int wave = 0; wave < 3; wave++)
@@ -143,23 +227,28 @@ internal static class SirenVfxHelper
 				{
 					Texture = ringTex,
 					TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+					RegionEnabled = true,
+					RegionRect = ringFrames[0],
 					GlobalPosition = origin,
-					Scale = new Vector2(0.45f, 0.45f),
+					Scale = new Vector2(1.1f, 1.1f),
 					Modulate = wave % 2 == 0
-						? new Color(1.0f, 0.20f, 0.36f, 0.92f)
-						: new Color(0.85f, 0.12f, 0.55f, 0.85f),
+						? new Color(1.0f, 0.22f, 0.38f, 0.92f)
+						: new Color(0.88f, 0.16f, 0.58f, 0.85f),
 					ZIndex = 90
 				};
 				root.AddChild(ring);
 
+				double delay = wave * 0.14;
+				PlayFrameSequence(ring, ringFrames, 0.06, fadeTail: false, delaySec: delay, autoFree: false);
+
 				Tween tw = ring.CreateTween();
-				if (wave > 0)
+				if (delay > 0.0)
 				{
-					tw.TweenInterval(wave * 0.14f);
+					tw.TweenInterval(delay);
 				}
-				tw.TweenProperty(ring, "scale", new Vector2(6.5f + wave * 1.4f, 6.5f + wave * 1.4f), 0.48f)
+				tw.TweenProperty(ring, "scale", new Vector2(5.4f + wave * 1.1f, 5.4f + wave * 1.1f), 0.46f)
 					.SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
-				tw.Parallel().TweenProperty(ring, "modulate:a", 0f, 0.48f);
+				tw.Parallel().TweenProperty(ring, "modulate:a", 0f, 0.46f);
 				tw.TweenCallback(Callable.From(() => { if (GodotObject.IsInstanceValid(ring)) ring.QueueFree(); }));
 			}
 		}
@@ -177,8 +266,9 @@ internal static class SirenVfxHelper
 			return;
 		}
 		Node? root = GetVfxRoot();
-		Texture2D? tearTex = EmbeddedAssetHelper.LoadTexture("vfx_isaac_dark_matter_tear.png")
-			?? EmbeddedAssetHelper.LoadTexture("vfx_godhead_tear.png");
+		Texture2D? darkTearTex = EmbeddedAssetHelper.LoadTexture("vfx_isaac_dark_matter_tear.png");
+		Texture2D? fallbackTex = darkTearTex == null ? EmbeddedAssetHelper.LoadTexture("vfx_godhead_tear.png") : null;
+		Texture2D? tearTex = darkTearTex ?? fallbackTex;
 		if (root == null || tearTex == null)
 		{
 			return;
@@ -195,16 +285,30 @@ internal static class SirenVfxHelper
 				Texture = tearTex,
 				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
 				GlobalPosition = origin,
-				Scale = new Vector2(1.85f, 1.85f),
+				Scale = new Vector2(1.45f, 1.45f),
 				Modulate = crimsonTint
 					? new Color(1.0f, 0.18f, 0.30f, 0.96f)
 					: new Color(0.92f, 0.15f, 0.28f, 0.96f),
 				ZIndex = 93
 			};
+			if (darkTearTex != null)
+			{
+				tear.RegionEnabled = true;
+				tear.RegionRect = DarkMatterFrames[i % DarkMatterFrames.Length];
+			}
 			root.AddChild(tear);
 
+			double delay = i * 0.045;
+			if (darkTearTex != null)
+			{
+				PlayFrameSequence(tear, DarkMatterFrames, 0.065, fadeTail: false, delaySec: delay, autoFree: false);
+			}
+
 			Tween tw = tear.CreateTween();
-			tw.TweenInterval(i * 0.045f);
+			if (delay > 0.0)
+			{
+				tw.TweenInterval(delay);
+			}
 			tw.TweenProperty(tear, "global_position", dest, 0.28f)
 				.SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
 			tw.TweenProperty(tear, "modulate:a", 0f, 0.10f);
@@ -222,8 +326,7 @@ internal static class SirenVfxHelper
 			return;
 		}
 		Node? root = GetVfxRoot();
-		Texture2D? smokeTex = EmbeddedAssetHelper.LoadTexture("vfx_heretic_smoke_cloud.png")
-			?? EmbeddedAssetHelper.LoadTexture("vfx_heretic_dark_smoke.png");
+		Texture2D? smokeTex = EmbeddedAssetHelper.LoadTexture("vfx_heretic_smoke_cloud.png");
 		if (root == null || smokeTex == null)
 		{
 			return;
@@ -232,30 +335,34 @@ internal static class SirenVfxHelper
 		for (int i = 0; i < puffs; i++)
 		{
 			float angle = (float)(i * Math.PI * 2.0 / puffs);
-			Vector2 offset = new Vector2(Mathf.Cos(angle) * 78f, Mathf.Sin(angle) * 48f);
+			Vector2 offset = new Vector2(Mathf.Cos(angle) * 86f, Mathf.Sin(angle) * 54f);
 
 			Sprite2D puff = new Sprite2D
 			{
 				Texture = smokeTex,
 				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+				RegionEnabled = true,
+				RegionRect = SmokeCloudFrames[0],
 				GlobalPosition = origin + offset * 0.25f,
-				Scale = new Vector2(1.4f, 1.4f),
-				Modulate = new Color(0.18f, 0.12f, 0.22f, 0.88f),
+				Scale = new Vector2(1.8f, 1.8f),
+				Modulate = new Color(0.24f, 0.14f, 0.30f, 0.88f),
 				ZIndex = 88
 			};
 			root.AddChild(puff);
 
+			PlayFrameSequence(puff, SmokeCloudFrames, 0.06, fadeTail: false, delaySec: 0.0, autoFree: false);
+
 			Tween tw = puff.CreateTween();
-			tw.TweenProperty(puff, "global_position", origin + offset, 0.42f)
+			tw.TweenProperty(puff, "global_position", origin + offset, 0.40f)
 				.SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
-			tw.Parallel().TweenProperty(puff, "scale", new Vector2(2.6f, 2.6f), 0.42f);
-			tw.Parallel().TweenProperty(puff, "modulate:a", 0f, 0.42f);
+			tw.Parallel().TweenProperty(puff, "scale", new Vector2(2.6f, 2.6f), 0.40f);
+			tw.Parallel().TweenProperty(puff, "modulate:a", 0f, 0.40f);
 			tw.TweenCallback(Callable.From(() => { if (GodotObject.IsInstanceValid(puff)) puff.QueueFree(); }));
 		}
 	}
 
 	/// <summary>
-	/// Cluster Swipe impact: blood explosion + radial tear splatter when hurled helpers crash into the player.
+	/// Cluster Swipe impact: cropped blood explosion animation + black smoke when hurled helpers crash into the player.
 	/// </summary>
 	public static void PlayHelperCrashBurst(Vector2 impactPos)
 	{
@@ -276,18 +383,16 @@ internal static class SirenVfxHelper
 			{
 				Texture = burstTex,
 				TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+				RegionEnabled = true,
+				RegionRect = BloodExplosionFrames[0],
 				GlobalPosition = impactPos,
-				Scale = new Vector2(1.2f, 1.2f),
-				Modulate = new Color(1.0f, 0.25f, 0.35f, 0.95f),
+				Scale = new Vector2(3.2f, 3.2f),
+				Modulate = new Color(1.0f, 0.32f, 0.40f, 0.95f),
 				ZIndex = 95
 			};
 			root.AddChild(burst);
 
-			Tween tw = burst.CreateTween();
-			tw.TweenProperty(burst, "scale", new Vector2(2.8f, 2.8f), 0.32f)
-				.SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Cubic);
-			tw.Parallel().TweenProperty(burst, "modulate:a", 0f, 0.32f);
-			tw.TweenCallback(Callable.From(() => { if (GodotObject.IsInstanceValid(burst)) burst.QueueFree(); }));
+			PlayFrameSequence(burst, BloodExplosionFrames, 0.045, fadeTail: true, delaySec: 0.0, autoFree: true);
 		}
 
 		PlayBlackSmokeBurst(impactPos, puffs: 5);

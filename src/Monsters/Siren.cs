@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using BindingOfTheSpire.Commands;
 using BindingOfTheSpire.Consumables;
+using BindingOfTheSpire.Patches;
 using BindingOfTheSpire.Pets;
 using BindingOfTheSpire.Powers;
 using BindingOfTheSpire.UI;
@@ -12,6 +13,7 @@ using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -49,7 +51,9 @@ public class Siren : MonsterModel
 	{
 		public Creature? Host { get; set; }
 		public int SlotIndex { get; init; }
-		public Dictionary<Player, Creature> BoundCompanions { get; } = new();
+		public Dictionary<Player, (Creature Companion, int SavedHp, int SavedMaxHp)> BoundCompanions { get; } = new();
+		public Dictionary<Player, RelicModel> BoundRelicFamiliars { get; } = new();
+		public bool HasAnyBound => BoundCompanions.Count > 0 || BoundRelicFamiliars.Count > 0;
 	}
 
 	public const int BaseHp = 420;
@@ -181,11 +185,13 @@ public class Siren : MonsterModel
 		{
 			Creature.Died -= HandleBossDefeated;
 		}
+		SirenCharmTracker.ClearAll();
 	}
 
 	private void HandleBossDefeated(Creature _)
 	{
 		Creature.Died -= HandleBossDefeated;
+		SirenCharmTracker.ClearAll();
 		TaskHelper.RunSafely(HandleDeathSequenceAsync());
 	}
 
@@ -198,11 +204,12 @@ public class Siren : MonsterModel
 			// Return any remaining charmed familiars immediately on Siren's death
 			foreach (MinionBinding binding in _bindings.ToList())
 			{
-				if (binding.BoundCompanions.Count > 0)
+				if (binding.HasAnyBound)
 				{
 					await ReturnCompanionsAsync(binding);
 				}
 			}
+			SirenCharmTracker.ClearAll();
 
 			// Trigger Siren's Skull death reveal
 			if (_bodyActor != null && GodotObject.IsInstanceValid(_bodyActor))
@@ -272,9 +279,24 @@ public class Siren : MonsterModel
 		}
 	}
 
-	private bool PartyHasCharmablePet() =>
+	/// <summary>
+	/// Used when rolling Turn 1 / cycle opener intent: returns true if any player currently has a living combat Pet,
+	/// carries a pet-spawning relic (since BeforeCombatStart runs after Turn 1 intent roll), or carries an uncharmed Isaac familiar relic.
+	/// </summary>
+	private bool PartyHasCharmableTarget() =>
 		CombatState?.Players.Any(p =>
-			p?.PlayerCombatState?.Pets.Any(pet => pet is { IsAlive: true, Monster: not null }) == true) == true;
+			p != null
+			&& (p.PlayerCombatState?.Pets.Any(pet => pet is { IsAlive: true, Monster: not null }) == true
+				|| p.Relics?.Any(r => SirenCharmTracker.IsPetSpawningRelic(r) || SirenCharmTracker.IsCharmableFamiliarRelic(r)) == true)) == true;
+
+	/// <summary>
+	/// Checked at move execution time so Siren always charms if the player currently has any live combat Pet or uncharmed Isaac familiar relic.
+	/// </summary>
+	private bool PartyHasCharmableTargetNow() =>
+		CombatState?.Players.Any(p =>
+			p != null
+			&& (p.PlayerCombatState?.Pets.Any(pet => pet is { IsAlive: true, Monster: not null }) == true
+				|| p.Relics?.Any(SirenCharmTracker.IsCharmableFamiliarRelic) == true)) == true;
 
 	private bool HasLivingEscort() => _bindings.Any(b => b.Host is { IsAlive: true });
 
@@ -327,7 +349,7 @@ public class Siren : MonsterModel
 			new MultiAttackIntent(LungeSlashHitDamage, SlashHits));
 
 		ConditionalBranchState opener = new("SIREN_STEP_1");
-		opener.AddState(singCharm, PartyHasCharmablePet);
+		opener.AddState(singCharm, PartyHasCharmableTarget);
 		opener.AddState(recallSummon, () => true);
 
 		ConditionalBranchState turn3Branch = new("SIREN_STEP_3");
@@ -358,6 +380,14 @@ public class Siren : MonsterModel
 
 	private async Task ExecuteRecallSummonAsync(IReadOnlyList<Creature> targets)
 	{
+		// Safety net: if a player summoned a Pet or holds a charmable familiar relic by execution time,
+		// automatically sing & charm instead of skipping the charm mechanic.
+		if (PartyHasCharmableTargetNow())
+		{
+			await ExecuteChorusCharmAsync(targets);
+			return;
+		}
+
 		if (_bodyActor != null && GodotObject.IsInstanceValid(_bodyActor))
 		{
 			_bodyActor.ResetCompletionSource();
@@ -709,7 +739,9 @@ public class Siren : MonsterModel
 			return;
 		}
 
-		Dictionary<Player, List<Creature>> perPlayerPool = new();
+		Dictionary<Player, List<Creature>> perPlayerPetPool = new();
+		Dictionary<Player, List<RelicModel>> perPlayerRelicPool = new();
+		bool charmedAnyGlobal = false;
 
 		foreach (MinionBinding slot in _bindings)
 		{
@@ -722,44 +754,196 @@ public class Siren : MonsterModel
 			slot.Host = host;
 			PositionHelperImmediate(host, slot.SlotIndex);
 
-			bool charmedAny = false;
+			Creature? localCharmedPet = null;
+			RelicModel? localCharmedRelic = null;
+			bool charmedInSlot = false;
+
 			if (charmPlayerPets)
 			{
 				foreach (Player p in CombatState.Players)
 				{
-					if (p?.PlayerCombatState == null)
+					if (p == null)
 					{
 						continue;
 					}
 
-					if (!perPlayerPool.TryGetValue(p, out List<Creature>? pool))
+					// Priority 1: Steal real combat Pets (Osty, Blood Puppy, TankFamiliarPet, Rotten Baby, Hairball, Punching Bag, Flies, etc.)
+					if (p.PlayerCombatState != null)
 					{
-						// Prefer higher-value familiars over Blue Flies, deterministically ordered
-						pool = p.PlayerCombatState.Pets
-							.Where(pet => pet is { IsAlive: true, Monster: not null })
-							.OrderBy(pet => pet.Monster is Fly ? 1 : 0)
-							.ThenBy(pet => pet.ModelId.ToString(), StringComparer.Ordinal)
-							.ToList();
-						perPlayerPool[p] = pool;
+						if (!perPlayerPetPool.TryGetValue(p, out List<Creature>? petPool))
+						{
+							petPool = p.PlayerCombatState.Pets
+								.Where(pet => pet is { IsAlive: true, Monster: not null })
+								.OrderBy(pet => pet.Monster is Fly ? 1 : 0)
+								.ThenBy(pet => pet.ModelId.ToString(), StringComparer.Ordinal)
+								.ToList();
+							perPlayerPetPool[p] = petPool;
+						}
+
+						if (petPool.Count > 0)
+						{
+							Creature stolen = petPool[0];
+							petPool.RemoveAt(0);
+							slot.BoundCompanions[p] = (stolen, stolen.CurrentHp, stolen.MaxHp);
+							DetachCharmedCompanion(p, stolen);
+							Log.Info($"[Siren] Charmed combat pet '{stolen.ModelId}' from player {p.NetId} into slot {slot.SlotIndex}.");
+							if (LocalContext.IsMe(p))
+							{
+								localCharmedPet = stolen;
+							}
+							charmedInSlot = true;
+							charmedAnyGlobal = true;
+							continue;
+						}
 					}
 
-					if (pool.Count > 0)
+					// Priority 2: Steal Isaac familiar relics (Brother Bobby, Sister Maggy, Incubus, Lil Brimstone, Seraphim, Twisted Pair, FamiliarShooterRelics, etc.)
+					if (p.Relics != null)
 					{
-						Creature stolen = pool[0];
-						pool.RemoveAt(0);
-						slot.BoundCompanions[p] = stolen;
-						DetachCharmedCompanion(p, stolen);
-						charmedAny = true;
+						if (!perPlayerRelicPool.TryGetValue(p, out List<RelicModel>? relicPool))
+						{
+							relicPool = p.Relics
+								.Where(SirenCharmTracker.IsCharmableFamiliarRelic)
+								.OrderBy(r => r.Id.ToString(), StringComparer.Ordinal)
+								.ToList();
+							perPlayerRelicPool[p] = relicPool;
+						}
+
+						if (relicPool.Count > 0)
+						{
+							RelicModel stolenRelic = relicPool[0];
+							relicPool.RemoveAt(0);
+							slot.BoundRelicFamiliars[p] = stolenRelic;
+							SirenCharmTracker.Charm(p, stolenRelic);
+							Log.Info($"[Siren] Charmed familiar relic '{stolenRelic.Id}' from player {p.NetId} into slot {slot.SlotIndex}.");
+							if (LocalContext.IsMe(p))
+							{
+								localCharmedRelic = stolenRelic;
+							}
+							charmedInSlot = true;
+							charmedAnyGlobal = true;
+						}
 					}
 				}
 			}
 
-			if (charmedAny)
+			if (localCharmedPet != null)
+			{
+				SwapEscortToCharmedPetVisual(host, localCharmedPet);
+			}
+			else if (localCharmedRelic != null)
+			{
+				SwapEscortToCharmedRelicVisual(host, localCharmedRelic);
+			}
+			else if (charmedInSlot)
 			{
 				TintCharmedHelper(host);
 			}
 
 			host.Died += _ => HandleEscortDied(slot);
+		}
+
+		if (charmedAnyGlobal)
+		{
+			Vector2 sirenCenter = SirenVfxHelper.GetCreatureCenter(Creature, new Vector2(1300f, 520f));
+			foreach (Player p in CombatState.Players)
+			{
+				if (p?.Creature != null && p.Creature.IsAlive)
+				{
+					Vector2 playerCenter = SirenVfxHelper.GetCreatureCenter(p.Creature, new Vector2(480f, 520f));
+					SirenVfxHelper.PlayMusicNotesVolley(playerCenter, [sirenCenter], notesPerTarget: 3);
+				}
+			}
+		}
+	}
+
+	private static void SwapEscortToCharmedPetVisual(Creature escort, Creature sourceCompanion)
+	{
+		if (TestMode.IsOn || NonInteractiveMode.IsActive || NCombatRoom.Instance == null || sourceCompanion.Monster == null)
+		{
+			return;
+		}
+		try
+		{
+			NCreature? hostNode = NCombatRoom.Instance.GetCreatureNode(escort);
+			if (hostNode == null || !GodotObject.IsInstanceValid(hostNode))
+			{
+				return;
+			}
+
+			// TankFamiliarPet carries an embedded texture (Cube of Meat, Psy Fly, etc.); apply it directly to the helper's sprite
+			if (sourceCompanion.Monster is TankFamiliarPet tankPet && !string.IsNullOrEmpty(tankPet.EmbeddedTextureFile))
+			{
+				Texture2D? tex = EmbeddedAssetHelper.LoadTexture(tankPet.EmbeddedTextureFile);
+				Sprite2D? sprite = hostNode.Visuals?.GetNodeOrNull<Sprite2D>("%Visuals");
+				if (tex != null && sprite != null && GodotObject.IsInstanceValid(sprite))
+				{
+					FamiliarSpriteCatalog.ApplyToSprite(sprite, tex, tankPet.EmbeddedTextureFile, sizeMultiplier: 1.15f);
+					sprite.FlipH = true;
+					sprite.Modulate = new Color(1.0f, 0.72f, 1.0f, 1.0f);
+					return;
+				}
+			}
+
+			NCreatureVisuals? cloned = sourceCompanion.Monster.CreateVisuals();
+			if (cloned == null)
+			{
+				TintCharmedHelper(escort);
+				return;
+			}
+
+			if (hostNode.Visuals is { } previous && GodotObject.IsInstanceValid(previous))
+			{
+				hostNode.RemoveChild(previous);
+				previous.QueueFree();
+			}
+
+			cloned.Modulate = new Color(1.0f, 0.72f, 1.0f, 1.0f);
+			AccessTools.PropertySetter(typeof(NCreature), "Visuals")?.Invoke(hostNode, [cloned]);
+			hostNode.AddChild(cloned, forceReadableName: false, Node.InternalMode.Disabled);
+			hostNode.MoveChild(cloned, 0);
+			cloned.Position = Vector2.Zero;
+		}
+		catch (Exception ex)
+		{
+			Log.Warn($"[Siren] SwapEscortToCharmedPetVisual failed: {ex.Message}");
+			TintCharmedHelper(escort);
+		}
+	}
+
+	private static void SwapEscortToCharmedRelicVisual(Creature escort, RelicModel sourceRelic)
+	{
+		if (TestMode.IsOn || NonInteractiveMode.IsActive || NCombatRoom.Instance == null)
+		{
+			return;
+		}
+		try
+		{
+			if (!SirenCharmTracker.TryGetFamiliarRelicVisual(sourceRelic, out string texFile, out Rect2 region, out float scale))
+			{
+				TintCharmedHelper(escort);
+				return;
+			}
+			Texture2D? tex = EmbeddedAssetHelper.LoadTexture(texFile);
+			NCreature? hostNode = NCombatRoom.Instance.GetCreatureNode(escort);
+			Sprite2D? sprite = hostNode?.Visuals?.GetNodeOrNull<Sprite2D>("%Visuals");
+			if (tex == null || sprite == null || !GodotObject.IsInstanceValid(sprite))
+			{
+				TintCharmedHelper(escort);
+				return;
+			}
+
+			sprite.Texture = tex;
+			sprite.RegionEnabled = true;
+			sprite.RegionRect = region;
+			sprite.Scale = new Vector2(scale, scale);
+			sprite.FlipH = true;
+			sprite.Modulate = new Color(1.0f, 0.72f, 1.0f, 1.0f);
+		}
+		catch (Exception ex)
+		{
+			Log.Warn($"[Siren] SwapEscortToCharmedRelicVisual failed: {ex.Message}");
+			TintCharmedHelper(escort);
 		}
 	}
 
@@ -841,7 +1025,7 @@ public class Siren : MonsterModel
 
 	private async Task OnEscortClearedAsync(MinionBinding binding)
 	{
-		if (binding.BoundCompanions.Count > 0)
+		if (binding.HasAnyBound)
 		{
 			await ReturnCompanionsAsync(binding);
 		}
@@ -850,16 +1034,24 @@ public class Siren : MonsterModel
 
 	private async Task ReturnCompanionsAsync(MinionBinding slot)
 	{
-		if (CombatState == null)
+		List<KeyValuePair<Player, RelicModel>> relicsToRelease = slot.BoundRelicFamiliars.ToList();
+		slot.BoundRelicFamiliars.Clear();
+		foreach ((Player owner, RelicModel relic) in relicsToRelease)
+		{
+			SirenCharmTracker.Release(relic);
+			Log.Info($"[Siren] Returned charmed familiar relic '{relic.Id}' to player {owner.NetId}.");
+		}
+
+		if (CombatState == null || !CombatManager.Instance.IsInProgress)
 		{
 			slot.BoundCompanions.Clear();
 			return;
 		}
 
-		List<KeyValuePair<Player, Creature>> toRestore = slot.BoundCompanions.ToList();
+		List<KeyValuePair<Player, (Creature Companion, int SavedHp, int SavedMaxHp)>> toRestore = slot.BoundCompanions.ToList();
 		slot.BoundCompanions.Clear();
 
-		foreach ((Player owner, Creature companion) in toRestore)
+		foreach ((Player owner, (Creature companion, int savedHp, int savedMaxHp)) in toRestore)
 		{
 			try
 			{
@@ -873,11 +1065,20 @@ public class Siren : MonsterModel
 				AccessTools.Field(typeof(MonsterModel), "_moveStateMachine")?.SetValue(model, null);
 
 				Creature restored = CombatState.CreateCreature(model, CombatSide.Player, null);
+				int restoredMaxHp = Math.Max(1, savedMaxHp);
+				int restoredHp = Math.Clamp(savedHp, 1, restoredMaxHp);
+				restored.SetMaxHpInternal(restoredMaxHp);
+				restored.SetCurrentHpInternal(restoredHp);
+
 				await PlayerCmd.AddPet(restored, owner);
 				if (restored.Monster != null)
 				{
 					await restored.Monster.AfterAddedToRoom();
+					// Preserve original HP/MaxHp after AfterAddedToRoom (e.g., TankFamiliarPet resets to HpAmount)
+					restored.SetMaxHpInternal(restoredMaxHp);
+					restored.SetCurrentHpInternal(restoredHp);
 				}
+				Log.Info($"[Siren] Returned charmed combat pet '{restored.ModelId}' ({restoredHp}/{restoredMaxHp} HP) to player {owner.NetId}.");
 			}
 			catch (Exception ex)
 			{
