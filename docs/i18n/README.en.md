@@ -151,10 +151,9 @@ Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 
 ## Changelog
 
 ### v1.1.0 (Latest)
-- **12 Classic Isaac Transformations Overhaul**:
-  - Reworked and expanded the original 4 sets (**Guppy, Bookworm, Seraphim, Leviathan**), adding full combat effects to Seraphim and Leviathan and replacing Bookworm's legacy patch with deterministic piercing follow-ups.
-  - Added 8 new classic transformations (**Conjoined, Beelzebub, Spider Baby, Fun Guy, Super Bum, Bob, Spun, Yes Mother?**) for **12 total sets** (3 pieces each).
-  - Every transformation piece relic now automatically displays a live Set HoverTip (showing progress such as `2/3` or `Active!` and full set bonus), triggers original transformation streak banners & audio on activation, and persists across save/load and multiplayer.
+- **Added 12 Classic Isaac Transformations**:
+  - Includes **Guppy, Bookworm, Seraphim, Leviathan, Conjoined, Beelzebub, Spider Baby, Fun Guy, Super Bum, Bob, Spun, and Yes Mother?** (**12 sets**, collect any 3 matching pieces to activate).
+  - Every transformation piece relic automatically displays a live Set HoverTip (showing progress such as `2/3` or `Active!` and full set bonus), triggers original transformation streak banners & audio on activation, and persists across save/load and multiplayer.
 - **Active Relic Recharge Rebalance & Charge HoverTips**:
   - Rebalanced combat recharge by room type: **`+1` Normal, `+2` Elite, `+3` Boss** (with flash feedback on Elite/Boss recharge), and reduced former 5–6 charge relics (`D100`, `D20`, `MamaMega`, `SatanicBible`, `D6`) to **`4` charge**.
   - Fixed `YumHeart` missing post-combat recharge and added an automatic in-game **Charge** rule HoverTip to all combat-recharging active relics.
