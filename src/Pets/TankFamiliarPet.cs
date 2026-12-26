@@ -45,11 +45,6 @@ public class TankFamiliarPet : AbstractPet
 		TurnAttackDamage += Math.Max(0, extraAttack);
 		TurnAttackUnblockable |= unblockable;
 		DeathAoeDamage += Math.Max(0, extraDeathAoe);
-		if (Creature != null)
-		{
-			Creature.SetMaxHpInternal(Math.Max(1, HpAmount));
-			Creature.SetCurrentHpInternal(Math.Max(1, HpAmount));
-		}
 	}
 
 	public override async Task AfterAddedToRoom()

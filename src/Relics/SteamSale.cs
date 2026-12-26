@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Godot;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -22,6 +23,8 @@ public class SteamSale : RelicModel
 	private int _purchasesInCurrentShop;
 	private int _freeItemsClaimedInCurrentShop;
 	private uint? _flashSaleEntryId;
+	private MerchantRoom? _activeShopRoom;
+	private bool _ignoreNextSelfPurchase;
 
 	public override RelicRarity Rarity => RelicRarity.Shop;
 
@@ -36,17 +39,19 @@ public class SteamSale : RelicModel
 
 	public override Task AfterObtained()
 	{
-		if (Owner?.RunState?.CurrentRoom is MerchantRoom)
+		if (Owner?.RunState?.CurrentRoom is MerchantRoom merchantRoom)
 		{
 			ResetShopState();
-			AssignFlashSaleAndRefresh();
+			_activeShopRoom = merchantRoom;
+			_ignoreNextSelfPurchase = true;
+			AssignFlashSaleAndRefresh(excludeSelfRelic: true);
 		}
 		return Task.CompletedTask;
 	}
 
 	public override Task BeforeRoomEntered(AbstractRoom room)
 	{
-		if (Owner?.RunState == null || Owner.RunState.CurrentRoomCount <= 1)
+		if (room is not MerchantRoom || !ReferenceEquals(room, _activeShopRoom))
 		{
 			ResetShopState();
 		}
@@ -56,15 +61,18 @@ public class SteamSale : RelicModel
 	public override async Task AfterRoomEntered(AbstractRoom room)
 	{
 		await base.AfterRoomEntered(room);
-		if (Owner?.RunState == null || Owner.RunState.CurrentRoomCount > 1)
+		if (room is MerchantRoom merchantRoom)
 		{
-			return;
+			if (!ReferenceEquals(merchantRoom, _activeShopRoom))
+			{
+				ResetShopState();
+				_activeShopRoom = merchantRoom;
+				AssignFlashSaleAndRefresh(excludeSelfRelic: false);
+			}
 		}
-
-		ResetShopState();
-		if (room is MerchantRoom)
+		else
 		{
-			AssignFlashSaleAndRefresh();
+			ResetShopState();
 		}
 	}
 
@@ -76,6 +84,16 @@ public class SteamSale : RelicModel
 		{
 			return Task.CompletedTask;
 		}
+
+		// Buying SteamSale itself triggers AfterObtained() immediately before AfterItemPurchased().
+		// Do not count the self-purchase as item #1 of the progressive discount.
+		if (_ignoreNextSelfPurchase && itemPurchased is MerchantRelicEntry)
+		{
+			_ignoreNextSelfPurchase = false;
+			RefreshOwnerShopPrices();
+			return Task.CompletedTask;
+		}
+		_ignoreNextSelfPurchase = false;
 
 		int freeThresholdIndex = DynamicVars["FreeThreshold"].IntValue - 1;
 		int maxFreeItems = DynamicVars["MaxFreeItems"].IntValue;
@@ -123,7 +141,7 @@ public class SteamSale : RelicModel
 		}
 
 		decimal factor = (100m - effectiveDiscount) / 100m;
-		return Math.Floor(originalPrice * factor);
+		return Math.Max(0m, Math.Floor(originalPrice * factor));
 	}
 
 	private void ResetShopState()
@@ -131,9 +149,11 @@ public class SteamSale : RelicModel
 		_purchasesInCurrentShop = 0;
 		_freeItemsClaimedInCurrentShop = 0;
 		_flashSaleEntryId = null;
+		_activeShopRoom = null;
+		_ignoreNextSelfPurchase = false;
 	}
 
-	private void AssignFlashSaleAndRefresh()
+	private void AssignFlashSaleAndRefresh(bool excludeSelfRelic)
 	{
 		MerchantInventory? inventory = GetOwnerInventory();
 		if (inventory == null)
@@ -142,7 +162,10 @@ public class SteamSale : RelicModel
 		}
 
 		List<MerchantEntry> candidates = inventory.AllEntries
-			.Where(entry => entry.IsStocked && entry.Id.HasValue)
+			.Where(entry => entry.IsStocked
+				&& entry.Id.HasValue
+				&& entry is not PactRelicOffer
+				&& (!excludeSelfRelic || entry is not MerchantRelicEntry relicEntry || !ReferenceEquals(relicEntry.Model, this)))
 			.ToList();
 
 		if (candidates.Count > 0)
@@ -152,7 +175,7 @@ public class SteamSale : RelicModel
 			Flash();
 		}
 
-		RefreshOwnerShopPrices(inventory);
+		RefreshOwnerShopPrices();
 	}
 
 	private MerchantInventory? GetOwnerInventory()
@@ -166,21 +189,16 @@ public class SteamSale : RelicModel
 			?? (LocalContext.IsMe(Owner) ? NMerchantRoom.Instance?.Inventory?.Inventory : null);
 	}
 
-	private void RefreshOwnerShopPrices(MerchantInventory? inventory = null)
+	private void RefreshOwnerShopPrices()
 	{
-		inventory ??= GetOwnerInventory();
-		if (inventory != null)
-		{
-			foreach (MerchantEntry entry in inventory.AllEntries)
-			{
-				entry.CalcCost();
-				entry.OnMerchantInventoryUpdated();
-			}
-		}
-
+		// Never call entry.CalcCost() here: CalcCost() re-rolls base prices with RNG and throws
+		// NullReferenceException on sold-out slots (where Model / CreationResult is null).
+		// MerchantEntry.Cost dynamically invokes Hook.ModifyMerchantPrice on every read;
+		// refreshing UI slot visuals is sufficient and safe.
 		if (Owner != null && LocalContext.IsMe(Owner))
 		{
 			ConsumableManager.RefreshCurrentMerchantPrices();
+			Callable.From(ConsumableManager.RefreshCurrentMerchantPrices).CallDeferred();
 		}
 	}
 }

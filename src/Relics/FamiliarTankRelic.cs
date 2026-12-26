@@ -41,6 +41,10 @@ public abstract class FamiliarTankRelic : RelicModel
 		if (existingCreature?.Monster is TankFamiliarPet existingPet)
 		{
 			existingPet.MergeStats(totalHp, ThornsAmount, TurnAttackDamage, TurnAttackUnblockable, DeathAoeDamage);
+			if (totalHp > 0)
+			{
+				await CreatureCmd.GainMaxHp(existingCreature, totalHp);
+			}
 			if (ThornsAmount > 0)
 			{
 				await PowerCmd.Apply<ThornsPower>(new ThrowingPlayerChoiceContext(), existingCreature, ThornsAmount, existingCreature, null);
@@ -58,10 +62,9 @@ public abstract class FamiliarTankRelic : RelicModel
 		pet.DeathAoeDamage = DeathAoeDamage;
 		pet.RunRng = base.Owner.RunState.Rng;
 
-		var petCreature = new Creature(pet, CombatSide.Player, null);
+		Creature petCreature = base.Owner.Creature.CombatState.CreateCreature(pet, CombatSide.Player, null);
 		petCreature.SetMaxHpInternal(totalHp);
 		petCreature.SetCurrentHpInternal(totalHp);
-		petCreature.CombatState = base.Owner.Creature.CombatState;
 
 		await PlayerCmd.AddPet(petCreature, base.Owner);
 		await pet.AfterAddedToRoom();

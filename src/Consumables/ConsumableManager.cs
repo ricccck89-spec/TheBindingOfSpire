@@ -598,23 +598,20 @@ public static class ConsumableManager
 		try
 		{
 			NMerchantInventory? nInv = NMerchantRoom.Instance?.Inventory;
-			MerchantInventory? inv = nInv?.Inventory;
-			if (nInv == null || inv == null)
+			if (nInv == null || !GodotObject.IsInstanceValid(nInv) || nInv.Inventory == null)
 			{
 				return;
-			}
-			foreach (MerchantEntry entry in inv.AllEntries)
-			{
-				entry.CalcCost();
-				entry.OnMerchantInventoryUpdated();
 			}
 			var slotUpdate = AccessTools.Method(typeof(NMerchantSlot), "UpdateVisual");
 			foreach (NMerchantSlot slot in nInv.GetAllSlots())
 			{
-				slotUpdate?.Invoke(slot, Array.Empty<object>());
+				if (slot != null && GodotObject.IsInstanceValid(slot))
+				{
+					slotUpdate?.Invoke(slot, Array.Empty<object>());
+				}
 			}
 			NMerchantCardRemoval? removal = AccessTools.FieldRefAccess<NMerchantInventory, NMerchantCardRemoval>(nInv, "_cardRemovalNode");
-			if (removal != null)
+			if (removal != null && GodotObject.IsInstanceValid(removal))
 			{
 				AccessTools.Method(typeof(NMerchantCardRemoval), "UpdateVisual")?.Invoke(removal, Array.Empty<object>());
 			}
