@@ -194,5 +194,11 @@
   "GEMINI_CORD_POWER.smartDescription": "Tethered to [gold]Contusion[/gold]. If Contusion dies first, [gold]{OwnerName}[/gold] severs the cord, gaining [blue]3[/blue] [gold]Strength[/gold], switching to a rapid 3-hit frenzy, and accelerating whenever struck by Attacks.",
   "GEMINI_SEVERED_RAGE_POWER.title": "Severed Frenzy",
   "GEMINI_SEVERED_RAGE_POWER.description": "Gains Strength whenever damaged by a player Attack.",
-  "GEMINI_SEVERED_RAGE_POWER.smartDescription": "Whenever damaged by a player [gold]Attack[/gold], [gold]{OwnerName}[/gold] gains [blue]{Amount}[/blue] [gold]Strength[/gold]."
+  "GEMINI_SEVERED_RAGE_POWER.smartDescription": "Whenever damaged by a player [gold]Attack[/gold], [gold]{OwnerName}[/gold] gains [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "SIREN_ESCORT_WARD_POWER.title": "Orbiting Escorts",
+  "SIREN_ESCORT_WARD_POWER.description": "Each living Siren Helper reduces damage taken by Siren by 15% (up to 45%) and grants 4 Block at end of enemy turn.",
+  "SIREN_ESCORT_WARD_POWER.smartDescription": "Each living [gold]Siren Helper[/gold] reduces damage taken by [gold]{OwnerName}[/gold] by [blue]{PercentPerHelper}%[/blue] ([blue]{Amount}[/blue] active) and grants [blue]{BlockPerHelper}[/blue] [gold]Block[/gold] at end of enemy turn.",
+  "SIREN_SUBMERGED_POWER.title": "Black Smoke Submerge",
+  "SIREN_SUBMERGED_POWER.description": "Lurking beneath the floor in black smoke. Reduces incoming attack damage by 50% until lunging out next turn.",
+  "SIREN_SUBMERGED_POWER.smartDescription": "Lurking in black smoke. Reduces incoming [gold]Attack[/gold] damage by [blue]{DamageReduction}%[/blue] until lunging out next turn."
 }

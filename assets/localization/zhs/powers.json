@@ -194,5 +194,11 @@
   "GEMINI_CORD_POWER.smartDescription": "与[gold]大双子·挫伤[/gold]脐带相连。若先击杀大双子，[gold]{OwnerName}[/gold]将断脐狂暴，立即获得[blue]3[/blue]点[gold]力量[/gold]、切换为高频三连冲撞且每次受攻击牌伤害额外加速。",
   "GEMINI_SEVERED_RAGE_POWER.title": "断脐狂暴",
   "GEMINI_SEVERED_RAGE_POWER.description": "每次受到玩家攻击牌伤害时，获得力量。",
-  "GEMINI_SEVERED_RAGE_POWER.smartDescription": "每次受到玩家[gold]攻击[/gold]牌伤害时，[gold]{OwnerName}[/gold]获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+  "GEMINI_SEVERED_RAGE_POWER.smartDescription": "每次受到玩家[gold]攻击[/gold]牌伤害时，[gold]{OwnerName}[/gold]获得[blue]{Amount}[/blue]点[gold]力量[/gold]。",
+  "SIREN_ESCORT_WARD_POWER.title": "环绕护主",
+  "SIREN_ESCORT_WARD_POWER.description": "场上每存活1只塞壬助手，塞壬受到的伤害降低15%（最高45%），并在敌人回合结束时获得4点格挡。",
+  "SIREN_ESCORT_WARD_POWER.smartDescription": "场上每存活[blue]1[/blue]只[gold]塞壬助手[/gold]，[gold]{OwnerName}[/gold]受到的伤害降低[blue]{PercentPerHelper}%[/blue]（当前[blue]{Amount}[/blue]只），并在敌人回合结束时每只提供[blue]{BlockPerHelper}[/blue]点[gold]格挡[/gold]。",
+  "SIREN_SUBMERGED_POWER.title": "黑烟潜伏",
+  "SIREN_SUBMERGED_POWER.description": "潜入地下黑烟中，本回合受到的攻击伤害减半，下回合破土突袭。",
+  "SIREN_SUBMERGED_POWER.smartDescription": "潜入地下黑烟中，受到的[gold]攻击[/gold]伤害降低[blue]{DamageReduction}%[/blue]，下回合破土突袭。"
 }

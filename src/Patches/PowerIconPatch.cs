@@ -89,7 +89,9 @@ internal static class PowerIconPatch
 		{ typeof(VenusCharmPower), Same("res://images/relics/venus.png") },
 		{ typeof(CamoStealthPower), Same("res://images/relics/camo_undies.png") },
 		{ typeof(ChampionEnemyPower), Same("res://images/relics/champion_belt.png") },
-		{ typeof(HemoptysisCursePower), Same("res://images/relics/hemoptysis.png") }
+		{ typeof(HemoptysisCursePower), Same("res://images/relics/hemoptysis.png") },
+		{ typeof(SirenEscortWardPower), Same("res://BindingOfTheSpire/map/placeholder/siren_boss_icon.png") },
+		{ typeof(SirenSubmergedPower), Same("res://images/relics/spirit_of_the_night.png") }
 	};
 
 	private static PowerIconSpec Same(string path) => new PowerIconSpec(path, path);

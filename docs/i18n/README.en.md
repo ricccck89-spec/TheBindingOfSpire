@@ -131,7 +131,7 @@ Built on STS2's native potion tray (`SharedPotionPool`), Isaac consumables repre
 | :--- | :---: | :---: | :--- |
 | **Baby Plum** (`baby_plum_boss`) | Act 1 | `234` / `250` | Reworked **Barrage Blockade** (attacking before Ricochet deals `4` retaliation & adds `+1` hit; holding back applies `1` Vulnerable to Baby Plum); peaceful 6-turn exit drops `PlumFlute` |
 | **Bumbino** (`bumbino_boss`) | Act 1 | `258` / `285` | Steals Gold to gain Strength; at `12` Gold stolen, refunds everything, drops a relic, and departs peacefully |
-| **Siren** (`siren_boss`) | Act 2 | `666` | Captures player familiars or summons `SirenHelper` escorts; note volleys, intangible sludge veil, and Banshee Wail |
+| **Siren** (`siren_boss`) | Act 2 | `420` / `460` | Wiki-faithful rework: charms up to 3 familiars (or recalls 3 orbiting `SirenHelper` escorts with `SirenEscortWardPower`), curving Music Notes, dynamic Cluster Swipe, Crimson Banshee Scream, Black-Smoke Submerge (`50%` DR) → Lunge Slash, and Skull bomb Easter egg |
 | **Heretic** (`heretic_boss`) | Act 2 | `420` / `460` | Summons 3 cultists with intangible phase-1 shield; phase 2 features 7-fireball volley, divebomb, chained purple Brimstone, and shadow charges |
 | **Dogma** (`dogma_boss`) | Act 3 | `320`→`480` / `360`→`540` | Two-phase TV/Fetus → Angel boss; cleanses all debuffs & grants `DogmaRelic` on transition |
 
@@ -157,6 +157,9 @@ Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 
 - **Active Relic Recharge Rebalance & Charge HoverTips**:
   - Rebalanced combat recharge by room type: **`+1` Normal, `+2` Elite, `+3` Boss** (with flash feedback on Elite/Boss recharge), and reduced former 5–6 charge relics (`D100`, `D20`, `MamaMega`, `SatanicBible`, `D6`) to **`4` charge**.
   - Fixed `YumHeart` missing post-combat recharge and added an automatic in-game **Charge** rule HoverTip to all combat-recharging active relics.
+- **Act 2 Boss The Siren Wiki-Faithful Rework**:
+  - Rebalanced to `420/460` HP with **Orbiting Escorts** (`SirenEscortWardPower`: `15%` DR & `4` Block per living helper) and **Black Smoke Submerge** (`SirenSubmergedPower`: 1-turn `50%` Attack DR replacing 2-turn Intangible stall).
+  - Added Repentance **Music Notes (`Attack2`)**, dynamic **Cluster Swipe** (scales with alive helpers & returns charmed familiars), **Crimson Banshee Scream**, **Submerge → Lunge 5-Hit Slash**, and **Siren's Skull** bomb Easter egg.
 - **Act 3 Boss Dogma Buff & Phase Transition Debuff Cleanse**:
   - Fixed Phase 1 → Phase 2 transition not cleansing debuffs (now purges all debuffs including negative Strength and temporary shackles) and granted `4` High-Speed Afterimage + `2` Artifact on Angel arrival.
   - Buffed Phase 1/2 HP (`320/360` → `480/540` with multiplayer scaling), Static cards (`3` self-loss / `6` shock shuffled into Draw pile), every-turn Commandments, escalating Static Beam, and Phase 2 Spin Dash, 3-hit Feather Barrage, and shockwave Holy Light Charge (`110/130` Block, `+55` per extra player).

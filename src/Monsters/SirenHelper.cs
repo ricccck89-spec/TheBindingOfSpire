@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Ascension;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
@@ -12,14 +14,14 @@ namespace BindingOfTheSpire.Monsters;
 
 public class SirenHelper : MonsterModel
 {
-	private const int BiteDamage = 6;
-	private const int SelfDestructDamage = 12;
-
 	public bool BlowNextTurn;
 
-	public override int MinInitialHp => 30;
+	private int BiteDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 7, 6);
+	private int SelfDestructDamage => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 12, 10);
 
-	public override int MaxInitialHp => 30;
+	public override int MinInitialHp => AscensionHelper.GetValueIfAscension(AscensionLevel.ToughEnemies, 30, 26);
+
+	public override int MaxInitialHp => MinInitialHp;
 
 	protected override string VisualsPath => "res://BindingOfTheSpire/monsters/siren_helper_procedural";
 
@@ -40,9 +42,10 @@ public class SirenHelper : MonsterModel
 		return new MonsterMoveStateMachine([biteState, boomState, branchState], biteState);
 	}
 
-	public override async Task AfterAddedToRoom()
+	public override Task AfterAddedToRoom()
 	{
-		await PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null);
+		TaskHelper.RunSafely(PowerCmd.Apply<MinionPower>(new ThrowingPlayerChoiceContext(), Creature, 1m, Creature, null));
+		return Task.CompletedTask;
 	}
 
 	private async Task AttackMove(IReadOnlyList<Creature> targets)
