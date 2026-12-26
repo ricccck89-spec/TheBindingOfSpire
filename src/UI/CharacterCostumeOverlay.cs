@@ -139,15 +139,22 @@ internal static class CharacterCostumeOverlay
 				if (guardTree != null)
 				{
 					Node2D capturedRoot = root;
+					bool visSubscribed = true;
 					Action? visTick = null;
+					void UnsubscribeVis()
+					{
+						if (!visSubscribed || visTick == null)
+						{
+							return;
+						}
+						visSubscribed = false;
+						try { guardTree.ProcessFrame -= visTick; } catch { }
+					}
 					visTick = () =>
 					{
 						if (!GodotObject.IsInstanceValid(capturedRoot) || !capturedRoot.IsInsideTree())
 						{
-							if (visTick != null)
-							{
-								try { guardTree.ProcessFrame -= visTick; } catch { }
-							}
+							UnsubscribeVis();
 							return;
 						}
 						bool inCombat = CombatManager.Instance?.IsInProgress == true;
@@ -155,13 +162,7 @@ internal static class CharacterCostumeOverlay
 						capturedRoot.Visible = inCombat && !mapOpen;
 					};
 					guardTree.ProcessFrame += visTick;
-					capturedRoot.TreeExiting += () =>
-					{
-						if (visTick != null)
-						{
-							try { guardTree.ProcessFrame -= visTick; } catch { }
-						}
-					};
+					capturedRoot.TreeExiting += UnsubscribeVis;
 				}
 			}
 
@@ -886,15 +887,22 @@ internal static class CharacterCostumeOverlay
 		}
 
 		float angle = startAngle;
+		bool orbitSubscribed = true;
 		Action? tick = null;
+		void UnsubscribeOrbit()
+		{
+			if (!orbitSubscribed || tick == null)
+			{
+				return;
+			}
+			orbitSubscribed = false;
+			try { tree.ProcessFrame -= tick; } catch { }
+		}
 		tick = () =>
 		{
 			if (!GodotObject.IsInstanceValid(pivot) || !pivot.IsInsideTree())
 			{
-				if (tick != null)
-				{
-					try { tree.ProcessFrame -= tick; } catch { }
-				}
+				UnsubscribeOrbit();
 				return;
 			}
 			float dt = (float)pivot.GetProcessDeltaTime();
@@ -907,13 +915,7 @@ internal static class CharacterCostumeOverlay
 			pivot.ZIndex = y < 0f ? -2 : 19;
 		};
 		tree.ProcessFrame += tick;
-		pivot.TreeExiting += () =>
-		{
-			if (tick != null)
-			{
-				try { tree.ProcessFrame -= tick; } catch { }
-			}
-		};
+		pivot.TreeExiting += UnsubscribeOrbit;
 	}
 
 	public static void EnsureSuccubusRoamer(Player? player)
@@ -991,15 +993,22 @@ internal static class CharacterCostumeOverlay
 			}
 
 			Vector2 velocity = new Vector2(185f, 128f);
+			bool roamerSubscribed = true;
 			Action? tick = null;
+			void UnsubscribeRoamer()
+			{
+				if (!roamerSubscribed || tick == null)
+				{
+					return;
+				}
+				roamerSubscribed = false;
+				try { tree.ProcessFrame -= tick; } catch { }
+			}
 			tick = () =>
 			{
 				if (!GodotObject.IsInstanceValid(roamer) || !roamer.IsInsideTree() || CombatManager.Instance?.IsInProgress != true)
 				{
-					if (tick != null)
-					{
-						try { tree.ProcessFrame -= tick; } catch { }
-					}
+					UnsubscribeRoamer();
 					if (GodotObject.IsInstanceValid(roamer))
 					{
 						roamer.QueueFree();
@@ -1041,13 +1050,7 @@ internal static class CharacterCostumeOverlay
 				roamer.Position = pos;
 			};
 			tree.ProcessFrame += tick;
-			roamer.TreeExiting += () =>
-			{
-				if (tick != null)
-				{
-					try { tree.ProcessFrame -= tick; } catch { }
-				}
-			};
+			roamer.TreeExiting += UnsubscribeRoamer;
 		}
 		catch (Exception ex)
 		{

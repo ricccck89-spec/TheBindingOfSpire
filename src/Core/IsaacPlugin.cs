@@ -997,13 +997,34 @@ public class IsaacPlugin
 			return;
 		}
 
+		bool preserveCombatLockstepState = _hasReceivedInitialSnapshot && CombatManager.Instance?.IsInProgress == true;
+		Dictionary<ulong, int>? prevBombs = preserveCombatLockstepState ? modSave.Bombs : null;
+		Dictionary<ulong, int>? prevSoulHearts = preserveCombatLockstepState ? modSave.SoulHeart : null;
+
 		modSave = message.ModSave;
 		modSave.EquippedTrinkets ??= new Dictionary<ulong, List<SerializableTrinketSlot>>();
 		modSave.SwallowedTrinkets ??= new Dictionary<ulong, List<SerializableTrinketSlot>>();
 		modSave.Bombs ??= new Dictionary<ulong, int>();
+		modSave.CollectedSuitPieces ??= new Dictionary<ulong, List<string>>();
+
+		if (preserveCombatLockstepState)
+		{
+			if (prevBombs != null)
+			{
+				modSave.Bombs = prevBombs;
+			}
+			if (prevSoulHearts != null)
+			{
+				modSave.SoulHeart = prevSoulHearts;
+			}
+		}
+
 		ConsumableManager.OnSaveLoaded();
-		Log.Info($"Received modSave snapshot from host. SoulHeartCount={modSave.SoulHeart.Count}, BombPlayers={modSave.Bombs.Count}");
-		TrinketManager.RestoreFromSave(RunManager.Instance?.DebugOnlyGetState(), forceRehydrate: true);
+		Log.Info($"Received modSave snapshot from host. SoulHeartCount={modSave.SoulHeart.Count}, BombPlayers={modSave.Bombs.Count}, InCombatPreserved={preserveCombatLockstepState}");
+		if (!preserveCombatLockstepState)
+		{
+			TrinketManager.RestoreFromSave(RunManager.Instance?.DebugOnlyGetState(), forceRehydrate: true);
+		}
 		_hasReceivedInitialSnapshot = true;
 		_initialSnapshotTcs.TrySetResult(true);
 		NTopBarDevilAngelPatch.Refresh(force: true);

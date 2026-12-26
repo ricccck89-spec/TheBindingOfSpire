@@ -36,7 +36,7 @@ internal static class SuitHoverTipPatch
 
 	private static Player? ResolveContextPlayer(RelicModel relic)
 	{
-		if (relic.Owner != null)
+		if (!relic.IsCanonical && relic.Owner != null)
 		{
 			return relic.Owner;
 		}
