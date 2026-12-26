@@ -151,6 +151,16 @@ Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 
 ## Changelog
 
 ### v1.1.0 (Latest)
+- **12 Classic Isaac Transformations Overhaul**:
+  - Reworked and expanded the original 4 sets (**Guppy, Bookworm, Seraphim, Leviathan**), adding full combat effects to Seraphim and Leviathan and replacing Bookworm's legacy patch with deterministic piercing follow-ups.
+  - Added 8 new classic transformations (**Conjoined, Beelzebub, Spider Baby, Fun Guy, Super Bum, Bob, Spun, Yes Mother?**) for **12 total sets** (3 pieces each).
+  - Every transformation piece relic now automatically displays a live Set HoverTip (showing progress such as `2/3` or `Active!` and full set bonus), triggers original transformation streak banners & audio on activation, and persists across save/load and multiplayer.
+- **Active Relic Recharge Rebalance & Charge HoverTips**:
+  - Rebalanced combat recharge by room type: **`+1` Normal, `+2` Elite, `+3` Boss** (with flash feedback on Elite/Boss recharge), and reduced former 5–6 charge relics (`D100`, `D20`, `MamaMega`, `SatanicBible`, `D6`) to **`4` charge**.
+  - Fixed `YumHeart` missing post-combat recharge and added an automatic in-game **Charge** rule HoverTip to all combat-recharging active relics.
+- **Act 3 Boss Dogma Buff & Phase Transition Debuff Cleanse**:
+  - Fixed Phase 1 → Phase 2 transition not cleansing debuffs (now purges all debuffs including negative Strength and temporary shackles) and granted `4` High-Speed Afterimage + `2` Artifact on Angel arrival.
+  - Buffed Phase 1/2 HP (`320/360` → `480/540` with multiplayer scaling), Static cards (`3` self-loss / `6` shock shuffled into Draw pile), every-turn Commandments, escalating Static Beam, and Phase 2 Spin Dash, 3-hit Feather Barrage, and shockwave Holy Light Charge (`110/130` Block, `+55` per extra player).
 - **3 New Act 1 Elites** (`Overgrowth` & `Underdocks` elite pool):
   - **Monstro** (`monstro_elite`): Small hop, blood volley, high leap with Airborne damage reduction, and tracking crush slam directly onto the player.
   - **The Duke of Flies** (`duke_of_flies_elite`): Summons Attack Flies, gains end-of-turn Block per living fly via Fly Shield, and dynamically coughs flies or blows the swarm.
