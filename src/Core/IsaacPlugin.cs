@@ -328,6 +328,7 @@ public class IsaacPlugin
 
 		TrinketRegistry.RegisterBuiltInTrinkets();
 		TrinketHookRegistrar.EnsureSubscribed();
+		SuitHookRegistrar.EnsureSubscribed();
 
 		RegisterRelicModels();
 		RegisterCardModels();
@@ -338,20 +339,7 @@ public class IsaacPlugin
 
 	private static void InitializeSuitsForRun(RunState state)
 	{
-		TransformationTracker.ResetAll();
-		foreach (Player player in state.Players)
-		{
-			TransformationTracker.AttachPlayer(player);
-			TransformationTracker.RegisterSuits(player, new FelineTransformation(), new CodexTransformation(), new SeraphimSuit(), new LeviathanSuit());
-			foreach (CardModel card in player.Deck.Cards)
-			{
-				TransformationTracker.HandleItemAcquired(card);
-			}
-			foreach (RelicModel relic in player.Relics)
-			{
-				TransformationTracker.HandleItemAcquired(relic);
-			}
-		}
+		TransformationTracker.InitializeRun(state);
 	}
 
 	private static void RegisterRelicModels()
@@ -850,6 +838,7 @@ public class IsaacPlugin
 		modSave.EquippedTrinkets ??= new Dictionary<ulong, List<SerializableTrinketSlot>>();
 		modSave.SwallowedTrinkets ??= new Dictionary<ulong, List<SerializableTrinketSlot>>();
 		modSave.Bombs ??= new Dictionary<ulong, int>();
+		modSave.CollectedSuitPieces ??= new Dictionary<ulong, List<string>>();
 		ConsumableManager.OnSaveLoaded();
 		_loadedFromSave = true;
 
@@ -857,6 +846,7 @@ public class IsaacPlugin
 		if (activeRun != null)
 		{
 			TrinketManager.RestoreFromSave(activeRun, forceRehydrate: true);
+			TransformationTracker.RestoreAllPlayersFromSave(activeRun);
 		}
 
 		NTopBarDevilAngelPatch.Refresh(force: true);

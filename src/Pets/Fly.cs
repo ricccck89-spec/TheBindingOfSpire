@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Random;
 using MegaCrit.Sts2.Core.TestSupport;
+using BindingOfTheSpire.Suits;
 using BindingOfTheSpire.Utils;
 
 namespace BindingOfTheSpire.Pets;
@@ -23,9 +24,13 @@ namespace BindingOfTheSpire.Pets;
 public class Fly : AbstractPet
 {
 	private const int DeathBlowDamage = 10;
+	private const int GuppyFlyBonusDamage = 2;
 	private const int RottenBabyBonusPoison = 2;
 	private const double OrbitRadius = 240.0;
 	private const double OrbitAngleStep = Math.PI / 10.0;
+
+	private int EffectiveDeathBlowDamage =>
+		DeathBlowDamage + (Creature?.PetOwner != null && TransformationTracker.IsActive(FelineTransformation.ID, Creature.PetOwner) ? GuppyFlyBonusDamage : 0);
 
 	private Vector2 _homePosition;
 	private bool _hasHomePosition;
@@ -141,7 +146,7 @@ public class Fly : AbstractPet
 
 	protected override MonsterMoveStateMachine GenerateMoveStateMachine()
 	{
-		MoveState deathBlowState = new MoveState("SWING_2", DeathBlowMove, new DeathBlowIntent(() => DeathBlowDamage));
+		MoveState deathBlowState = new MoveState("SWING_2", DeathBlowMove, new DeathBlowIntent(() => EffectiveDeathBlowDamage));
 		deathBlowState.FollowUpState = deathBlowState;
 		return new MonsterMoveStateMachine([deathBlowState], deathBlowState);
 	}
@@ -176,7 +181,7 @@ public class Fly : AbstractPet
 			return;
 		}
 
-		await ExecuteDashAttackAsync(victim, DeathBlowDamage, isDeathBlow: true);
+		await ExecuteDashAttackAsync(victim, EffectiveDeathBlowDamage, isDeathBlow: true);
 		await CreatureCmd.Kill(Creature);
 	}
 

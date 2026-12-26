@@ -21,5 +21,11 @@ public sealed class CodexTransformation : TransformationSet
 
 	public override string SuitId => ID;
 
+	public override string BannerText => "BOOKWORM!";
+
+	public override string LocKeyPrefix => "SUIT_BOOKWORM";
+
+	public override string IconPath => "res://images/relics/book_of_belial.png";
+
 	protected override IEnumerable<ModelId> SuitComponents => Volumes;
 }

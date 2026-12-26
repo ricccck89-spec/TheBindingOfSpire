@@ -19,5 +19,11 @@ public sealed class FelineTransformation : TransformationSet
 
 	public override string SuitId => ID;
 
+	public override string BannerText => "GUPPY!";
+
+	public override string LocKeyPrefix => "SUIT_GUPPY";
+
+	public override string IconPath => "res://images/relics/dead_cat.png";
+
 	protected override IEnumerable<ModelId> SuitComponents => Pieces;
 }

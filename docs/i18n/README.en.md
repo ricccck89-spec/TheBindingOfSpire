@@ -42,7 +42,7 @@
 | **Act 1 Isaac Elites** | **3** | **Monstro**, **Duke of Flies**, and **Gemini** — full `.anm2` animations, bespoke Powers (Airborne, Fly Swarm Shield, live Umbilical Cord), and authentic SFX |
 | **Burn & Ancient Cards** | **Burn + Dynamic Shaders** | `BurnPower` status with orange-gold HP bar preview; 8 signature cards with `598×842` artwork and real-time dynamic shaders |
 | **Native Assets** | **250+** | Original *Repentance* `.wav` audio, Giantbook overlays, ANM2 VFX, familiar and boss spritesheets |
-| **Transformations & Familiars** | **4 Sets + 9 Slots** | Guppy, Bookworm, Seraphim, and Leviathan sets; wings, Holy Mantle aura, orbiting familiars, `Pluto` shrink, and 9 non-overlapping familiar slots |
+| **Transformations & Familiars** | **12 Sets + 9 Slots** | 12 classic Isaac transformations (Guppy, Bookworm, Seraphim, Leviathan, Conjoined, Beelzebub, Spider Baby, Fun Guy, Super Bum, Bob, Spun, Yes Mother?) with live progress HoverTips, original streak banners, save persistence, wings/auras, `Pluto` shrink, and 9 familiar slots |
 | **Independent Trinket System** | **12** | Dedicated slot right of the top-bar potion tray, room-tier drop rates, in-place swapping, Golden Trinkets, `Gulp!` absorption, and deterministic multiplayer sync |
 | **Complete Consumables** | **125** | 44 Upright/Reversed Tarot cards + 11 Runes + 17 Soul Stones + 3 Special + 22 Playing/Special cards + 28 Pill appearances / 50 effects |
 | **Original Rooms & HUD** | **Devil / Angel / Planetarium / Special** | Devil/Angel Rooms with live probability HUD, 11-planet Planetarium, `Darv` ancient event, `Neow` optional Keeper's Gift, The Stairway, Member Card, Red Room, and Beggar events |

@@ -23,6 +23,7 @@ namespace BindingOfTheSpire.Utils;
 [JsonSerializable(typeof(SerializableTrinketSlot))]
 [JsonSerializable(typeof(List<SerializableTrinketSlot>))]
 [JsonSerializable(typeof(Dictionary<ulong, List<SerializableTrinketSlot>>))]
+[JsonSerializable(typeof(Dictionary<ulong, List<string>>))]
 [JsonSerializable(typeof(Dictionary<string, int>))]
 public partial class ModSerializationContext : JsonSerializerContext
 {

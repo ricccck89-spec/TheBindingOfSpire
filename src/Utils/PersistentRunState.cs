@@ -46,6 +46,9 @@ public class PersistentRunState : ISaveSchema, IPacketSerializable
 	[JsonPropertyName("bombs")]
 	public Dictionary<ulong, int> Bombs { get; set; } = new();
 
+	[JsonPropertyName("collected_suit_pieces")]
+	public Dictionary<ulong, List<string>> CollectedSuitPieces { get; set; } = new();
+
 	public void Serialize(PacketWriter writer)
 	{
 		writer.WriteInt(SchemaVersion);
@@ -82,6 +85,23 @@ public class PersistentRunState : ISaveSchema, IPacketSerializable
 			{
 				writer.WriteULong(playerNetId);
 				writer.WriteInt(bombCount);
+			}
+		}
+
+		writer.WriteInt(CollectedSuitPieces?.Count ?? 0);
+		if (CollectedSuitPieces != null)
+		{
+			foreach ((ulong playerNetId, List<string>? pieces) in CollectedSuitPieces)
+			{
+				writer.WriteULong(playerNetId);
+				writer.WriteInt(pieces?.Count ?? 0);
+				if (pieces != null)
+				{
+					foreach (string pieceId in pieces)
+					{
+						writer.WriteString(pieceId ?? string.Empty);
+					}
+				}
 			}
 		}
 	}
@@ -128,6 +148,24 @@ public class PersistentRunState : ISaveSchema, IPacketSerializable
 			ulong playerNetId = reader.ReadULong();
 			int bombCount = reader.ReadInt();
 			Bombs[playerNetId] = bombCount;
+		}
+
+		int suitEntryCount = reader.ReadInt();
+		CollectedSuitPieces = new Dictionary<ulong, List<string>>(suitEntryCount);
+		for (int index = 0; index < suitEntryCount; index++)
+		{
+			ulong playerNetId = reader.ReadULong();
+			int pieceCount = reader.ReadInt();
+			List<string> pieces = new(pieceCount);
+			for (int pIdx = 0; pIdx < pieceCount; pIdx++)
+			{
+				string pieceId = reader.ReadString();
+				if (!string.IsNullOrEmpty(pieceId))
+				{
+					pieces.Add(pieceId);
+				}
+			}
+			CollectedSuitPieces[playerNetId] = pieces;
 		}
 	}
 
