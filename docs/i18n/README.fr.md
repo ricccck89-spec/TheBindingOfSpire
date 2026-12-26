@@ -17,12 +17,13 @@
 
 [![Version](https://img.shields.io/badge/Version-v1.0.0-e63946?style=flat-square)](#overview)
 [![Game](https://img.shields.io/badge/Game-Slay%20the%20Spire%202-1d3557?style=flat-square)](#overview)
-[![Relics](https://img.shields.io/badge/Relics-385-f4a261?style=flat-square)](#relics)
+[![Relics](https://img.shields.io/badge/Relics-375-f4a261?style=flat-square)](#relics)
 [![Bosses](https://img.shields.io/badge/Bosses-5%20(Act%201%E2%80%933)-6d597a?style=flat-square)](#boss-and-events)
-[![Trinkets](https://img.shields.io/badge/Trinkets-14-2a9d8f?style=flat-square)](#trinkets)
+[![Elites](https://img.shields.io/badge/Elites-3%20(Act%201)-e76f51?style=flat-square)](#boss-and-events)
+[![Trinkets](https://img.shields.io/badge/Trinkets-12-2a9d8f?style=flat-square)](#trinkets)
 [![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
 
-[Aperçu](#overview) • [Galerie](#visual-gallery) • [Reliques (385)](#relics) • [Bibelots (14)](#trinkets) • [Consommables (125)](#consumables) • [Boss & Événements](#boss-and-events) • [Build & Installation](#build-and-install)
+[Aperçu](#overview) • [Galerie](#visual-gallery) • [Reliques (375)](#relics) • [Bibelots (12)](#trinkets) • [Consommables (125)](#consumables) • [Boss, Élites & Événements](#boss-and-events) • [Build & Installation](#build-and-install)
 
 </div>
 
@@ -35,12 +36,13 @@
 
 | Module | Échelle | Points clés |
 | :--- | :---: | :--- |
-| **Reliques d'Isaac** | **385** | Classiques, Diable (40), Ange (31), Planétarium (11), bombes (24), familiers (~100) |
-| **Boss (Actes 1–3)** | **5** | **Acte 1** : Baby Plum, Bumbino ｜ **Acte 2** : Siren, Heretic ｜ **Acte 3** : Dogma (2 phases) |
+| **Reliques d'Isaac** | **375** | Classiques (dont 73 refondues), Diable (40), Ange (31), Planétarium (11), bombes (24), familiers (100+) |
+| **Boss (Actes 1–3)** | **5** | **Acte 1** : Baby Plum (Blocus refondu), Bumbino ｜ **Acte 2** : Siren, Heretic ｜ **Acte 3** : Dogma (2 phases) |
+| **Élites d'Acte 1** | **3** | **Monstro**, **Duke of Flies**, **Gemini** — animations `.anm2`, pouvoirs dédiés et SFX d'origine |
 | **Brûlure & Cartes Anciennes** | **Burn + Shader** | `BurnPower` avec aperçu sur la barre de PV ; 8 cartes `598×842` avec shaders dynamiques |
 | **Ressources natives** | **250+** | Audio `.wav`, Giantbook, VFX ANM2, sprites de familiers et boss |
 | **Transformations & Familiers** | **4 + 9 emplacements** | Guppy, Bookworm, Seraphim, Leviathan et 9 emplacements de familiers |
-| **Système de bibelots** | **14** | Emplacement dédié, échange sur place, bibelots dorés, synchronisation multijoueur |
+| **Système de bibelots** | **12** | Emplacement dédié, échange sur place, bibelots dorés, synchronisation multijoueur |
 | **Consommables** | **125** | 44 Tarots + 11 Runes + 17 Pierres d'âme + 3 Spéciaux + 22 Cartes + 28 apparences / 50 effets de pilules |
 | **Salles & HUD** | **Diable/Ange/Planétarium** | HUD de probabilité, Planétarium (11 planètes), `Darv`, `Neow`, Salle rouge, Mendiant |
 
@@ -65,14 +67,14 @@
 ---
 
 <a id="relics"></a>
-## Reliques (385)
+## Reliques (375)
 
-Toutes les **385** reliques disposent d'icônes originales, de VFX `.anm2` et de SFX `.wav` (voir **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** et **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**).
+Toutes les **375** reliques (**57** actives / **318** passives) disposent d'icônes originales, de VFX `.anm2` et de SFX `.wav` (voir **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** et **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**).
 
 ---
 
 <a id="trinkets"></a>
-## Bibelots (14)
+## Bibelots (12)
 
 Taux d'apparition : Combat normal **5%** / Élite **10%** / Boss **20%** / Coffre **20%**. Échange sur place, versions dorées et absorption via `Gulp!`.
 
@@ -86,15 +88,25 @@ Représentent **25%** du pool de potions (`SharedPotionPool`). Voir **[ISAAC_CON
 ---
 
 <a id="boss-and-events"></a>
-## Boss (5) & Événements
+## Boss (5), Élites d'Acte 1 (3) & Événements
+
+### Boss (Actes 1–3)
 
 | Boss | Acte | PV (Normal / Haut) | Particularités |
 | :--- | :---: | :---: | :--- |
-| **Baby Plum** (`baby_plum_boss`) | Acte 1 | — | Animations `.anm2` et attaques fidèles |
+| **Baby Plum** (`baby_plum_boss`) | Acte 1 | `234` / `250` | **Blocus de barrage** refondu (attaquer avant le ricochet riposte `4` & `+1` coup ; s'abstenir lui inflige Vulnérable) ; départ pacifique après 6 tours avec `PlumFlute` |
 | **Bumbino** (`bumbino_boss`) | Acte 1 | `258` / `285` | Vole de l'or pour gagner en Force ; à 12 or, rembourse, donne une relique et part |
-| **Siren** (`siren_boss`) | Acte 2 | — | Invocations et attaques musicales |
+| **Siren** (`siren_boss`) | Acte 2 | `666` | Capture les familiers ou invoque des assistants, salves de notes, intangibilité et cri de banshee |
 | **Heretic** (`heretic_boss`) | Acte 2 | `420` / `460` | 3 cultistes protecteurs, boules de feu violettes et Soufre en chaîne |
 | **Dogma** (`dogma_boss`) | Acte 3 | `260`→`380` / `290`→`420` | Boss en 2 phases offrant `DogmaRelic` |
+
+### Élites d'Acte 1 (3)
+
+| Élite | Monstres & PV (Normal / Haut) | Mécaniques |
+| :--- | :--- | :--- |
+| **Monstro** (`monstro_elite`) | Monstro (`115` / `125`) | Bond → Crachat de sang ×4 → Grand saut (réduction 50% en l'air + Armure) → Écrasement |
+| **Duke of Flies** (`duke_of_flies_elite`) | Duke of Flies (`76` / `84`) + Attack Fly (`10` / `12`, max 2) | Bouclier d'essaim (`4 × mouches vivantes` d'Armure), invocations et salve d'essaim |
+| **Gemini** (`gemini_elite`) | Contusion (`82` / `90`) + Suture (`50` / `56`) | Cordon ombilical en direct ; Contusion s'essouffle après la charge, et sa mort rompt le cordon pour `+3` Force et frénésie ×3 sur Suture |
 
 ---
 
@@ -111,4 +123,4 @@ Représentent **25%** du pool de potions (`SharedPotionPool`). Voir **[ISAAC_CON
   ```powershell
   powershell -ExecutionPolicy Bypass -File tools\build_pck.ps1 -Output bin\Release\BindingOfTheSpire.pck
   ```
-- **Commandes de débogage** : `fight bumbino_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight baby_plum_boss`, `fight siren_boss`, `trinket ...`, `consumable ...`, `pill ...`.
+- **Commandes de débogage** : `fight baby_plum_boss`, `fight bumbino_boss`, `fight siren_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight monstro_elite`, `fight duke_of_flies_elite`, `fight gemini_elite`, `trinket ...`, `consumable ...`, `pill ...`.

@@ -178,7 +178,7 @@
 4. **音量设置尊重**：
    - [`EmbeddedAssetHelper`](src/Utils/EmbeddedAssetHelper.cs) 在音频总线回落至 `Master` 时乘以 `SaveManager.Instance?.SettingsSave?.VolumeSfx`，与 [`SoundManager`](src/Utils/SoundManager.cs) 保持一致。
 
-## 六、v2.5.1 新增 156 件遗物原版动画/音效/特殊访问方式全量补全
+## 六、扩充遗物原版动画/音效/特殊访问方式全量补全
 
 > 本次补全继续严格遵循零虚构、零 AI 生成原则，全部资源通过隔离临时沙盒运行本地游戏自带 `ResourceExtractor.exe` 无损提取（原游戏目录全程只读，零修改）。
 

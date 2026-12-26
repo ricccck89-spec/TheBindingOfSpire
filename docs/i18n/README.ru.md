@@ -17,12 +17,13 @@
 
 [![Version](https://img.shields.io/badge/Version-v1.0.0-e63946?style=flat-square)](#overview)
 [![Game](https://img.shields.io/badge/Game-Slay%20the%20Spire%202-1d3557?style=flat-square)](#overview)
-[![Relics](https://img.shields.io/badge/Relics-385-f4a261?style=flat-square)](#relics)
+[![Relics](https://img.shields.io/badge/Relics-375-f4a261?style=flat-square)](#relics)
 [![Bosses](https://img.shields.io/badge/Bosses-5%20(Act%201%E2%80%933)-6d597a?style=flat-square)](#boss-and-events)
-[![Trinkets](https://img.shields.io/badge/Trinkets-14-2a9d8f?style=flat-square)](#trinkets)
+[![Elites](https://img.shields.io/badge/Elites-3%20(Act%201)-e76f51?style=flat-square)](#boss-and-events)
+[![Trinkets](https://img.shields.io/badge/Trinkets-12-2a9d8f?style=flat-square)](#trinkets)
 [![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
 
-[Обзор](#overview) • [Галерея](#visual-gallery) • [Реликвии (385)](#relics) • [Брелоки (14)](#trinkets) • [Расходники (125)](#consumables) • [Боссы и события](#boss-and-events) • [Сборка и установка](#build-and-install)
+[Обзор](#overview) • [Галерея](#visual-gallery) • [Реликвии (375)](#relics) • [Брелоки (12)](#trinkets) • [Расходники (125)](#consumables) • [Боссы, элиты и события](#boss-and-events) • [Сборка и установка](#build-and-install)
 
 </div>
 
@@ -35,12 +36,13 @@
 
 | Модуль | Объём | Особенности |
 | :--- | :---: | :--- |
-| **Реликвии Исаака** | **385** | Классические предметы, пул Дьявола (40), Ангела (31), Планетарий (11), бомбы (24), спутники (~100) |
-| **Боссы (Акт 1–3)** | **5** | **Act 1**: Baby Plum, Bumbino ｜ **Act 2**: Siren, Heretic ｜ **Act 3**: Dogma (2 фазы) |
+| **Реликвии Исаака** | **375** | Классические предметы (включая 73 переработанных), пул Дьявола (40), Ангела (31), Планетарий (11), бомбы (24), спутники (100+) |
+| **Боссы (Акт 1–3)** | **5** | **Act 1**: Baby Plum (новая Блокада), Bumbino ｜ **Act 2**: Siren, Heretic ｜ **Act 3**: Dogma (2 фазы) |
+| **Элиты Акта 1** | **3** | **Monstro**, **Duke of Flies**, **Gemini** — `.anm2` анимации, уникальные эффекты и оригинальные SFX |
 | **Горение и древние карты** | **Burn + Shader** | `BurnPower` с предпросмотром на полосе HP; 8 карт с артами `598×842` и динамическими шейдерами |
 | **Ресурсы** | **250+** | Оригинальные `.wav`, Giantbook, ANM2 VFX, спрайты спутников и боссов |
 | **Трансформации и спутники** | **4 + 9 слотов** | Guppy, Bookworm, Seraphim, Leviathan; 9 слотов для спутников |
-| **Система брелоков** | **14** | Выделенный слот справа от зелий, выпадение по комнатам, обмен на месте, золотые брелоки, синк |
+| **Система брелоков** | **12** | Выделенный слот справа от зелий, выпадение по комнатам, обмен на месте, золотые брелоки, синк |
 | **Расходники** | **125** | 44 карты Таро + 11 рун + 17 камней душ + 3 особых + 22 игральных/специальных + 28 видов пилюль / 50 эффектов |
 | **Комнаты и HUD** | **Дьявол/Ангел/Планетарий** | Комнаты Дьявола/Ангела с HUD шансов, Планетарий (11 планет), `Darv`, `Neow`, Красная комната, Попрошайка |
 
@@ -65,14 +67,14 @@
 ---
 
 <a id="relics"></a>
-## Реликвии (385)
+## Реликвии (375)
 
-Все **385** реликвий включают оригинальные иконки, `.anm2` VFX и `.wav` SFX. См. **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** и **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**.
+Все **375** реликвий (**57** активных / **318** пассивных) включают оригинальные иконки, `.anm2` VFX и `.wav` SFX. См. **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** и **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**.
 
 ---
 
 <a id="trinkets"></a>
-## Брелоки (14)
+## Брелоки (12)
 
 Шанс выпадения: обычный бой **5%** / элита **10%** / босс **20%** / сокровищница **20%**. Поддерживается обмен на месте, золотые брелоки и поглощение через `Gulp!`.
 
@@ -86,15 +88,25 @@
 ---
 
 <a id="boss-and-events"></a>
-## Боссы (5) и события
+## Боссы (5), элиты Акта 1 (3) и события
+
+### Боссы (Акт 1–3)
 
 | Босс | Акт | HP (обычн. / высок.) | Особенности |
 | :--- | :---: | :---: | :--- |
-| **Baby Plum** (`baby_plum_boss`) | Act 1 | — | Оригинальная `.anm2` анимация и атаки |
+| **Baby Plum** (`baby_plum_boss`) | Act 1 | `234` / `250` | Переработанная **Блокада залпа** (атаки до рикошета дают `4` ответного урона и `+1` удар; воздержание накладывает Уязвимость на босса), мирный уход за 6 ходов с `PlumFlute` |
 | **Bumbino** (`bumbino_boss`) | Act 1 | `258` / `285` | Крадёт золото ради силы; на 12 золотых возвращает всё, даёт реликвию и уходит |
-| **Siren** (`siren_boss`) | Act 2 | — | Призыв и музыкальные механики |
+| **Siren** (`siren_boss`) | Act 2 | `666` | Перехват спутников и призыв помощников, нотные залпы, неосязаемость и крик банши |
 | **Heretic** (`heretic_boss`) | Act 2 | `420` / `460` | 3 культиста со щитом, фиолетовые фаерболы и цепная сера |
 | **Dogma** (`dogma_boss`) | Act 3 | `260`→`380` / `290`→`420` | Двухфазный босс, выдаёт `DogmaRelic` при переходе |
+
+### Элиты Акта 1 (3)
+
+| Элита | Монстры и HP (обычн. / высок.) | Механики |
+| :--- | :--- | :--- |
+| **Monstro** (`monstro_elite`) | Monstro (`115` / `125`) | Прыжок → 4-ударный плевок → высокий прыжок (50% снижение урона в воздухе + Блок) → удар сверху |
+| **Duke of Flies** (`duke_of_flies_elite`) | Duke of Flies (`76` / `84`) + Attack Fly (`10` / `12`, до 2) | Щит роя мух (`4 × живые мухи` Блока в конце хода), призыв и залп роя |
+| **Gemini** (`gemini_elite`) | Contusion (`82` / `90`) + Suture (`50` / `56`) | Связаны пуповиной; старший устаёт после рывка, а после его гибели пуповина рвётся и младший получает `+3` Силы и ярость 3 ударов |
 
 ---
 
@@ -111,4 +123,4 @@
   ```powershell
   powershell -ExecutionPolicy Bypass -File tools\build_pck.ps1 -Output bin\Release\BindingOfTheSpire.pck
   ```
-- **Команды отладки**: `fight bumbino_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight baby_plum_boss`, `fight siren_boss`, `trinket ...`, `consumable ...`, `pill ...`.
+- **Команды отладки**: `fight baby_plum_boss`, `fight bumbino_boss`, `fight siren_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight monstro_elite`, `fight duke_of_flies_elite`, `fight gemini_elite`, `trinket ...`, `consumable ...`, `pill ...`.

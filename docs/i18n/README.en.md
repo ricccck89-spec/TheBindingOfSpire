@@ -17,13 +17,14 @@
 
 [![Version](https://img.shields.io/badge/Version-v1.0.0-e63946?style=flat-square)](#overview)
 [![Game](https://img.shields.io/badge/Game-Slay%20the%20Spire%202-1d3557?style=flat-square)](#overview)
-[![Relics](https://img.shields.io/badge/Relics-385-f4a261?style=flat-square)](#relics)
+[![Relics](https://img.shields.io/badge/Relics-375-f4a261?style=flat-square)](#relics)
 [![Bosses](https://img.shields.io/badge/Bosses-5%20(Act%201%E2%80%933)-6d597a?style=flat-square)](#boss-and-events)
-[![Trinkets](https://img.shields.io/badge/Trinkets-14-2a9d8f?style=flat-square)](#trinkets)
+[![Elites](https://img.shields.io/badge/Elites-3%20(Act%201)-e76f51?style=flat-square)](#boss-and-events)
+[![Trinkets](https://img.shields.io/badge/Trinkets-12-2a9d8f?style=flat-square)](#trinkets)
 [![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
 [![Native Assets](https://img.shields.io/badge/Native%20Assets-250%2B-9b5de5?style=flat-square)](#visual-gallery)
 
-[Overview](#overview) • [Visual Gallery](#visual-gallery) • [Relics (385)](#relics) • [Trinkets (14)](#trinkets) • [Consumables (125)](#consumables) • [Bosses & Events](#boss-and-events) • [Build & Install](#build-and-install)
+[Overview](#overview) • [Visual Gallery](#visual-gallery) • [Relics (375)](#relics) • [Trinkets (12)](#trinkets) • [Consumables (125)](#consumables) • [Bosses, Elites & Events](#boss-and-events) • [Build & Install](#build-and-install)
 
 </div>
 
@@ -36,12 +37,13 @@
 
 | Module | Scale | Key Highlights |
 | :--- | :---: | :--- |
-| **Isaac Relics** | **385** | Classic items, Devil Pool (40), Angel Pool (31), Planetarium (11), 24 bomb-synergy relics, and ~100 familiar/baby relics |
-| **Bosses Across Acts 1–3** | **5** | **Act 1**: Baby Plum, Bumbino ｜ **Act 2**: Siren, Heretic ｜ **Act 3**: Dogma (2 phases) — faithful wiki mechanics, `.anm2` animations, and VFX/SFX |
+| **Isaac Relics** | **375** | Classic items (including 73 reworked relics), Devil Pool (40), Angel Pool (31), Planetarium (11), 24 bomb-synergy relics, and 100+ familiar/baby relics |
+| **Bosses Across Acts 1–3** | **5** | **Act 1**: Baby Plum (reworked Barrage Blockade), Bumbino ｜ **Act 2**: Siren, Heretic ｜ **Act 3**: Dogma (2 phases) — faithful wiki mechanics, `.anm2` animations, and VFX/SFX |
+| **Act 1 Isaac Elites** | **3** | **Monstro**, **Duke of Flies**, and **Gemini** — full `.anm2` animations, bespoke Powers (Airborne, Fly Swarm Shield, live Umbilical Cord), and authentic SFX |
 | **Burn & Ancient Cards** | **Burn + Dynamic Shaders** | `BurnPower` status with orange-gold HP bar preview; 8 signature cards with `598×842` artwork and real-time dynamic shaders |
 | **Native Assets** | **250+** | Original *Repentance* `.wav` audio, Giantbook overlays, ANM2 VFX, familiar and boss spritesheets |
 | **Transformations & Familiars** | **4 Sets + 9 Slots** | Guppy, Bookworm, Seraphim, and Leviathan sets; wings, Holy Mantle aura, orbiting familiars, `Pluto` shrink, and 9 non-overlapping familiar slots |
-| **Independent Trinket System** | **14** | Dedicated slot right of the top-bar potion tray, room-tier drop rates, in-place swapping, Golden Trinkets, `Gulp!` absorption, and deterministic multiplayer sync |
+| **Independent Trinket System** | **12** | Dedicated slot right of the top-bar potion tray, room-tier drop rates, in-place swapping, Golden Trinkets, `Gulp!` absorption, and deterministic multiplayer sync |
 | **Complete Consumables** | **125** | 44 Upright/Reversed Tarot cards + 11 Runes + 17 Soul Stones + 3 Special + 22 Playing/Special cards + 28 Pill appearances / 50 effects |
 | **Original Rooms & HUD** | **Devil / Angel / Planetarium / Special** | Devil/Angel Rooms with live probability HUD, 11-planet Planetarium, `Darv` ancient event, `Neow` optional Keeper's Gift, The Stairway, Member Card, Red Room, and Beggar events |
 
@@ -85,9 +87,9 @@
 ---
 
 <a id="relics"></a>
-## Relics (385 Total)
+## Relics (375 Total)
 
-All **385** *Repentance* items include authentic pixel icons, frame-accurate `.anm2` VFX, and original `.wav` SFX (see **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** and **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**).
+All **375** *Repentance* items (**57** Active / **318** Passive) include authentic pixel icons, frame-accurate `.anm2` VFX, and original `.wav` SFX (see **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** and **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**).
 
 - **Active Relics**: Implemented as full `IClickableRelic` / `IChargeableRelic` right-click active relics with native charge, sound, and animation support.
 - **Planetarium Pool (11 Planets)**: Automatically filters owned planets with `Circlet` fallback, including Uranus, Pluto (`0.72×` shrink), Mars, Jupiter, and Saturnus ring mechanics.
@@ -97,7 +99,7 @@ All **385** *Repentance* items include authentic pixel icons, frame-accurate `.a
 ---
 
 <a id="trinkets"></a>
-## Independent Trinket System (14)
+## Independent Trinket System (12)
 
 - **Dedicated Top-Bar Slot**: Right of the potion tray with hover tooltips, pulse feedback, save persistence, and multiplayer sync.
 - **Room-Tier Drop Rates**: Normal **5%** / Elite **10%** / Boss **20%** / Treasure **20%**.
@@ -121,15 +123,25 @@ Built on STS2's native potion tray (`SharedPotionPool`), Isaac consumables repre
 ---
 
 <a id="boss-and-events"></a>
-## Bosses (5) & Event Rooms
+## Bosses (5), Act 1 Elites (3) & Event Rooms
+
+### Bosses (Acts 1–3)
 
 | Boss | Act | HP (Normal / High) | Highlights |
 | :--- | :---: | :---: | :--- |
-| **Baby Plum** (`baby_plum_boss`) | Act 1 | — | Faithful `.anm2` animations and bubble/stomp attacks |
+| **Baby Plum** (`baby_plum_boss`) | Act 1 | `234` / `250` | Reworked **Barrage Blockade** (attacking before Ricochet deals `4` retaliation & adds `+1` hit; holding back applies `1` Vulnerable to Baby Plum); peaceful 6-turn exit drops `PlumFlute` |
 | **Bumbino** (`bumbino_boss`) | Act 1 | `258` / `285` | Steals Gold to gain Strength; at `12` Gold stolen, refunds everything, drops a relic, and departs peacefully |
-| **Siren** (`siren_boss`) | Act 2 | — | Faithful summon and song-based mechanics |
+| **Siren** (`siren_boss`) | Act 2 | `666` | Captures player familiars or summons `SirenHelper` escorts; note volleys, intangible sludge veil, and Banshee Wail |
 | **Heretic** (`heretic_boss`) | Act 2 | `420` / `460` | Summons 3 cultists with intangible phase-1 shield; phase 2 features 7-fireball volley, divebomb, chained purple Brimstone, and shadow charges |
 | **Dogma** (`dogma_boss`) | Act 3 | `260`→`380` / `290`→`420` | Two-phase TV/Fetus → Angel boss granting `DogmaRelic` on transition |
+
+### Act 1 Elites (3)
+
+| Elite Encounter | Monsters & HP (Normal / High) | Mechanics |
+| :--- | :--- | :--- |
+| **Monstro** (`monstro_elite`) | **Monstro** (`115` / `125`) | 4-beat loop: Hop (`12`/`14`) → Blood Spit (`3×4`/`4×4` + Frail) → **Big Jump Up** (`10` Block + `50%` Airborne damage reduction) → **High Slam** (`18`/`21` + Weak) |
+| **Duke of Flies** (`duke_of_flies_elite`) | **Duke of Flies** (`76` / `84`) + **Attack Flies** (`10` / `12`, up to 2) | **Fly Swarm Shield** grants `4 × living flies` Block at end of enemy turn; Cough Flies, Spawn Attack Fly, and multi-hit **Blow Swarm** scaling with fly count |
+| **Gemini** (`gemini_elite`) | **Contusion** (`82` / `90`) + **Suture** (`50` / `56`) | Connected by a live umbilical cord (`GeminiCordPower`): Contusion cycles Chase → Charge → **Pant (stun window)**; Suture shields Contusion until Contusion dies, snapping the cord for `+3` Strength & **Severed Frenzy** (`5×3`/`6×3`) |
 
 Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 relics), **Planetarium** (11 planets), **Red Room**, **Beggar**, `Darv`, and optional `Neow` Keeper's Gift.
 
@@ -148,7 +160,7 @@ Also includes **Devil Room** (40 relics, `Q0–Q4` weights), **Angel Room** (31 
   ```powershell
   powershell -ExecutionPolicy Bypass -File tools\build_pck.ps1 -Output bin\Release\BindingOfTheSpire.pck
   ```
-- **Debug Console Commands**: `fight bumbino_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight baby_plum_boss`, `fight siren_boss`, `trinket ...`, `consumable ...`, `pill ...`.
+- **Debug Console Commands**: `fight baby_plum_boss`, `fight bumbino_boss`, `fight siren_boss`, `fight heretic_boss`, `fight dogma_boss`, `fight monstro_elite`, `fight duke_of_flies_elite`, `fight gemini_elite`, `trinket ...`, `consumable ...`, `pill ...`.
 
 > [!IMPORTANT]
 > For multiplayer, share the entire `mods/BindingOfTheSpire/` folder so all players run identical files. Save files are `sts2_isaac_current_run.save` and `sts2_isaac_metadata.save`.

@@ -22,11 +22,14 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "CricketsHead": 4,
     "NumberOne": 6,
     "BloodOfTheMartyr": 7,
+    "BrotherBobby": 8,
+    "HaloOfFlies": 10,
     "OneUp": 11,
     "MagicMushroom": 12,
     "RawLiver": 16,
     "SkeletonKey": 17,
     "ADollar": 18,
+    "Boom": 19,
     "TheCompass": 21,
     "Lunch": 22,
     "Dinner": 23,
@@ -37,6 +40,7 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "TheBible": 33,
     "BookOfBelial": 34,
     "Necronomicon": 35,
+    "MrBoom": 37,
     "TammysHead": 38,
     "Kamikaze": 40,
     "BobsRottenHead": 42,
@@ -47,15 +51,18 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "Pentagram": 51,
     "DrFetus": 52,
     "TreasureMap": 54,
+    "DistantAdmiration": 57,
     "BookOfShadows": 58,
     "CharmOfTheVampire": 62,
     "TheBattery": 63,
     "SteamSale": 64,
     "AnarchistCookbook": 65,
+    "SisterMaggy": 67,
     "Technology": 68,
     "ChocolateMilk": 69,
     "GrowthHormones": 70,
     "Rosary": 72,
+    "CubeOfMeat": 73,
     "AQuarter": 74,
     "Phd": 75,
     "BookOfRevelations": 78,
@@ -64,46 +71,68 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "DeadCat": 81,
     "LordOfThePit": 82,
     "DeckOfCards": 85,
+    "LittleChubby": 88,
     "SpidersBite": 89,
     "SmallRock": 90,
+    "SackOfPennies": 94,
+    "RoboBaby": 95,
+    "LittleChad": 96,
     "TheRelic": 98,
+    "LittleGish": 99,
+    "LittleSteven": 100,
     "Halo": 101,
     "CommonCold": 103,
     "Parasite": 104,
     "D6": 105,
+    "MrMega": 106,
     "TheWafer": 108,
     "MoneyIsPower": 109,
     "TheBean": 111,
     "GuardianAngel": 112,
+    "DemonBaby": 113,
     "MomsKnife": 114,
     "NineVolt": 116,
     "BrimstoneRelic": 118,
     "OddMushroomThin": 120,
     "OddMushroomLarge": 121,
     "WhoreOfBabylon": 122,
+    "BobbyBomb": 125,
     "RazorBlade": 126,
+    "ForeverAlone": 128,
     "BucketOfLard": 129,
+    "BombBag": 131,
     "LumpOfCoal": 132,
     "GuppysPaw": 133,
     "BloodDonationBag": 135,
+    "RemoteDetonator": 137,
     "Stigmata": 138,
+    "BobsCurse": 140,
+    "BumFriend": 144,
     "GuppysHead": 145,
     "Ipecac": 149,
     "MutantSpider": 153,
     "ChemicalPeel": 154,
+    "ThePeeper": 155,
     "Habit": 156,
     "SpiritOfTheNight": 159,
     "CelticCross": 162,
+    "GhostBaby": 163,
     "D20": 166,
+    "HarlequinBaby": 167,
+    "EpicFetus": 168,
     "Polyphemus": 169,
+    "DaddyLonglegs": 170,
     "SacrificialDagger": 172,
     "Mitre": 173,
+    "RainbowBaby": 174,
     "DadsKey": 175,
+    "HolyWater": 178,
     "SacredHeart": 182,
     "ToothPicks": 183,
     "HolyGrail": 184,
     "DeadDove": 185,
     "GuppysHairball": 187,
+    "Abel": 188,
     "Pyro": 190,
     "Meat": 193,
     "Magic8Ball": 194,
@@ -113,13 +142,17 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "HumblingBundle": 203,
     "FannyPack": 204,
     "SharpPlug": 205,
+    "Guillotine": 206,
+    "BallOfBandages": 207,
     "ChampionBelt": 208,
+    "ButtBombs": 209,
     "GnawedLeaf": 210,
     "GuppysCollar": 212,
     "GoatHead": 215,
     "CeremonialRobes": 216,
     "Placenta": 218,
     "OldBandage": 219,
+    "SadBombs": 220,
     "Pyromaniac": 223,
     "CricketsBody": 224,
     "PiggyBank": 227,
@@ -133,6 +166,7 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "TwentyTwenty": 245,
     "BlueMap": 246,
     "TheresOptions": 249,
+    "BogoBombs": 250,
     "StarterDeck": 251,
     "LittleBaggy": 252,
     "BloodClot": 254,
@@ -141,9 +175,23 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "FireMind": 257,
     "DarkMatter": 259,
     "BlackCandle": 260,
+    "SmartFly": 264,
+    "DryBaby": 265,
+    "JuicySack": 266,
+    "RoboBaby20": 267,
     "RottenBaby": 268,
+    "HeadlessBaby": 269,
+    "Leech": 270,
     "MysterySack": 271,
+    "BBF": 272,
+    "BobsBrain": 273,
+    "BestBud": 274,
+    "LilBrimstone": 275,
+    "IsaacsHeart": 276,
+    "LilHaunt": 277,
     "DarkBum": 278,
+    "BigFan": 279,
+    "SissyLonglegs": 280,
     "PunchingBag": 281,
     "D100": 283,
     "D4": 284,
@@ -165,6 +213,10 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "MaggyBow": 312,
     "HolyMantle": 313,
     "Gemini": 318,
+    "CainsOtherEye": 319,
+    "BlueBabysOnlyFriend": 320,
+    "SamsonsChains": 321,
+    "MongoBaby": 322,
     "BreathOfLife": 326,
     "Godhead": 331,
     "TornPhoto": 341,
@@ -176,13 +228,28 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "Diplopia": 347,
     "WoodenNickel": 349,
     "ToxicShock": 350,
+    "BomberBoy": 353,
     "CarBattery": 356,
     "Incubus": 360,
+    "FatesReward": 361,
+    "LilChest": 362,
     "SwornProtector": 363,
+    "FriendZone": 364,
+    "LostFly": 365,
+    "ScatterBombs": 366,
+    "StickyBombs": 367,
     "MrDolly": 370,
+    "CurseOfTheTower": 371,
+    "ChargedBaby": 372,
     "DeadEye": 373,
+    "HostHat": 375,
+    "No2": 378,
     "EdensBlessing": 381,
+    "LilGurdy": 384,
+    "Bumbo": 385,
     "Censer": 387,
+    "KeyBum": 388,
+    "RuneBag": 389,
     "Seraphim": 390,
     "Zodiac": 392,
     "SerpentsKiss": 393,
@@ -190,45 +257,83 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "MawOfTheVoid": 399,
     "SpearOfDestiny": 400,
     "Chaos": 402,
+    "SpiderMod": 403,
+    "FartingBaby": 404,
+    "GBBug": 405,
     "MoreOptions": 414,
     "CrownOfLight": 415,
     "DeepPockets": 416,
     "Succubus": 417,
     "CircleOfProtection": 423,
     "SackHead": 424,
+    "ObsessedFan": 426,
     "PJs": 428,
     "HeadOfTheKeeper": 429,
+    "PapaFly": 430,
+    "MultidimensionalBaby": 431,
     "GlitterBombs": 432,
+    "MyShadow": 433,
+    "LilLoki": 435,
+    "Milk": 436,
     "Binky": 438,
     "MetalPlate": 449,
     "CompoundFracture": 453,
     "SinusInfection": 459,
     "Parasitoid": 461,
     "Contagion": 466,
+    "Finger": 467,
+    "Shade": 468,
+    "Depression": 469,
+    "Hushy": 470,
+    "LilMonstro": 471,
+    "KingBaby": 472,
+    "BigChubby": 473,
     "VoidRelic": 477,
+    "MamaMega": 483,
     "CrookedPenny": 485,
+    "AcidBaby": 491,
+    "YoListen": 492,
     "JacobsLadder": 494,
     "CamoUndies": 497,
     "Eucharist": 499,
+    "SackOfSacks": 500,
     "GreedsGullet": 501,
     "PokeGo": 505,
+    "MomsRazor": 508,
+    "BloodshotEye": 509,
+    "AngryFly": 511,
     "KeepersGift": 515,
     "FastBombs": 517,
+    "BuddyInABox": 518,
+    "LilDelirium": 519,
     "TechnologyZero": 524,
+    "Leprosy": 525,
+    "SevenSeals": 526,
+    "AngelicPrism": 528,
     "Haemolacria": 531,
     "Lachryphagy": 532,
     "Trisagion": 533,
     "Blanket": 535,
+    "LilSpewer": 537,
+    "MysteryEgg": 539,
+    "SlippedRib": 542,
+    "HallowedGround": 543,
+    "PointyRib": 544,
+    "JawBone": 548,
     "Mucormycosis": 553,
     "GoldenRazor": 555,
     "Sulfur": 556,
     "RockBottom": 562,
+    "NancyBombs": 563,
     "BloodPuppy": 565,
     "PaschalCandle": 567,
     "BloodOath": 569,
     "ImmaculateHeart": 573,
+    "TheIntruder": 575,
     "Damocles": 577,
     "SpiritSword": 579,
+    "PsyFly": 581,
+    "RocketInAJar": 583,
     "AlabasterBox": 585,
     "TheStairway": 586,
     "Sol": 588,
@@ -245,30 +350,47 @@ COLLECTIBLE_IDS: dict[str, int] = {
     "ActOfContrition": 601,
     "MemberCard": 602,
     "OcularRift": 606,
+    "BoiledBaby": 607,
+    "FreezerBaby": 608,
+    "BirdCage": 610,
+    "LostSoul": 612,
+    "BloodBombs": 614,
+    "LilDumpy": 615,
     "BarOfSoap": 620,
     "RedStew": 621,
     "Genesis": 622,
     "DeathCertificate": 628,
+    "BotFly": 629,
     "DogmaRelic": 633,
     "RKey": 636,
     "Eraser": 638,
     "UrnOfSouls": 640,
     "MagicSkin": 642,
     "Revelation": 643,
+    "Tinytoma": 645,
+    "BrimstoneBombs": 646,
     "FourPointFiveVolt": 647,
+    "FruityPlum": 649,
     "PlumFlute": 650,
     "StarOfBethlehem": 651,
+    "CubeBaby": 652,
     "FalsePhd": 654,
     "BingeEater": 664,
+    "Strawman": 667,
     "CSection": 678,
+    "LilAbaddon": 679,
+    "LilPortal": 681,
+    "WormFriend": 682,
     "SacredOrb": 691,
     "SanguineBond": 692,
+    "VanishingTwin": 697,
     "TwistedPair": 698,
     "EchoChamber": 700,
     "Vengeance": 702,
     "Abyss": 706,
     "Suplex": 709,
     "Hemoptysis": 726,
+    "GhostBombs": 727,
 }
 
 
@@ -293,6 +415,7 @@ def resolve_loc_key(cls_name: str, zhs: dict[str, str]) -> str:
         "OneUp": "ONE_UP",
         "Magic8Ball": "MAGIC8_BALL",
         "FourPointFiveVolt": "FOUR_POINT_FIVE_VOLT",
+        "RoboBaby20": "ROBO_BABY_2",
     }
     if cls_name in specials and f"{specials[cls_name]}.title" in zhs:
         return specials[cls_name]
@@ -308,40 +431,90 @@ def resolve_loc_key(cls_name: str, zhs: dict[str, str]) -> str:
     return cand
 
 
-def parse_dynamic_vars(cs_text: str) -> dict[str, str]:
+def load_global_consts() -> dict[str, str]:
+    consts: dict[str, str] = {}
+    for folder in (ROOT / "src" / "Powers", ROOT / "src" / "Pets", ROOT / "src" / "Relics"):
+        if not folder.exists():
+            continue
+        for cs_file in folder.glob("*.cs"):
+            txt = cs_file.read_text(encoding="utf-8")
+            cls = cs_file.stem
+            local: dict[str, str] = {}
+            for m in re.finditer(r"(?:const|static\s+readonly)\s+(?:int|decimal|float|double)\s+(\w+)\s*=\s*([0-9.]+)m?[fF]?\s*;", txt):
+                local[m.group(1)] = m.group(2)
+                consts[f"{cls}.{m.group(1)}"] = m.group(2)
+            for m in re.finditer(r"(?:const|static\s+readonly)\s+(?:int|decimal|float|double)\s+(\w+)\s*=\s*(\w+)\s*\+\s*(\w+)\s*;", txt):
+                a, b = local.get(m.group(2)), local.get(m.group(3))
+                if a and b:
+                    val = str(int(float(a) + float(b)))
+                    local[m.group(1)] = val
+                    consts[f"{cls}.{m.group(1)}"] = val
+    return consts
+
+
+def parse_dynamic_vars(cs_text: str, global_consts: dict[str, str]) -> dict[str, str]:
+    consts: dict[str, str] = {}
+    for m in re.finditer(r"(?:const|static\s+readonly)\s+(?:int|decimal|float|double)\s+(\w+)\s*=\s*([0-9.]+)m?[fF]?\s*;", cs_text):
+        consts[m.group(1)] = m.group(2)
+    for m in re.finditer(r"(?:const|static\s+readonly)\s+(?:int|decimal|float|double)\s+(\w+)\s*=\s*(\w+)\s*\+\s*(\w+)\s*;", cs_text):
+        a, b = consts.get(m.group(2)), consts.get(m.group(3))
+        if a and b:
+            consts[m.group(1)] = str(int(float(a) + float(b)))
+    for m in re.finditer(r"(?:public|private|protected)\s+(?:override\s+)?(?:int|decimal)\s+(\w+)\s*=>\s*([0-9.]+)m?\s*;", cs_text):
+        consts.setdefault(m.group(1), m.group(2))
+
+    def resolve(tok: str) -> str | None:
+        t = tok.strip().rstrip("mM")
+        if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", t):
+            return t
+        if t in consts:
+            return consts[t]
+        if t in global_consts:
+            return global_consts[t]
+        return None
+
     vals: dict[str, str] = {}
-    for m in re.finditer(r"new\s+DamageVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Damage"] = m.group(1)
-    for m in re.finditer(r"new\s+BlockVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Block"] = m.group(1)
-    for m in re.finditer(r"new\s+HealVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Heal"] = m.group(1)
-    for m in re.finditer(r"new\s+GoldVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Gold"] = m.group(1)
-    for m in re.finditer(r"new\s+MaxHpVar\(\s*([0-9.]+)m?", cs_text):
-        vals["MaxHp"] = m.group(1)
-    for m in re.finditer(r"new\s+CardsVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Cards"] = m.group(1)
-    for m in re.finditer(r"new\s+EnergyVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Energy"] = f"{m.group(1)} 点能量"
-    for m in re.finditer(r"new\s+ChargeVar\(\s*([0-9.]+)m?", cs_text):
-        vals["Charge"] = m.group(1)
-    for m in re.finditer(r"new\s+RepeatVar\(\s*([0-9.]+)", cs_text):
-        vals["Repeat"] = m.group(1)
-    for m in re.finditer(r"new\s+PowerVar<(\w+)>\(\s*([0-9.]+)m?", cs_text):
-        vals[m.group(1)] = m.group(2)
-        if m.group(1) == "StrengthPower":
-            vals.setdefault("Strength", m.group(2))
-        elif m.group(1) == "DexterityPower":
-            vals.setdefault("Dexterity", m.group(2))
-        elif m.group(1) == "PoisonPower":
-            vals.setdefault("Poison", m.group(2))
-        elif m.group(1) == "WeakPower":
-            vals.setdefault("Weak", m.group(2))
-        elif m.group(1) == "VulnerablePower":
-            vals.setdefault("Vulnerable", m.group(2))
-    for m in re.finditer(r'new\s+(?:IntVar|DecimalVar|DynamicVar)\(\s*"([^"]+)"\s*,\s*([0-9.]+)m?', cs_text):
-        vals[m.group(1)] = m.group(2)
+    simple_vars = {
+        "DamageVar": "Damage",
+        "BlockVar": "Block",
+        "HealVar": "Heal",
+        "GoldVar": "Gold",
+        "MaxHpVar": "MaxHp",
+        "CardsVar": "Cards",
+        "ChargeVar": "Charge",
+        "RelicChargeVar": "Charge",
+        "HpLossVar": "HpLoss",
+        "RepeatVar": "Repeat",
+    }
+    for ctor, key in simple_vars.items():
+        for m in re.finditer(rf"new\s+{ctor}\(\s*([A-Za-z0-9_.]+)", cs_text):
+            v = resolve(m.group(1))
+            if v is not None:
+                vals[key] = v
+    for m in re.finditer(r"new\s+EnergyVar\(\s*([A-Za-z0-9_.]+)", cs_text):
+        v = resolve(m.group(1))
+        if v is not None:
+            vals["Energy"] = v
+    for m in re.finditer(r"new\s+PowerVar<(\w+)>\(\s*([A-Za-z0-9_.]+)", cs_text):
+        v = resolve(m.group(2))
+        if v is not None:
+            vals[m.group(1)] = v
+            if m.group(1) == "StrengthPower":
+                vals.setdefault("Strength", v)
+            elif m.group(1) == "DexterityPower":
+                vals.setdefault("Dexterity", v)
+            elif m.group(1) == "PoisonPower":
+                vals.setdefault("Poison", v)
+            elif m.group(1) == "WeakPower":
+                vals.setdefault("Weak", v)
+            elif m.group(1) == "VulnerablePower":
+                vals.setdefault("Vulnerable", v)
+            elif m.group(1) == "BurnPower":
+                vals.setdefault("Burn", v)
+    for m in re.finditer(r'new\s+(?:IntVar|DecimalVar|DynamicVar|HealVar|DamageVar|BlockVar|GoldVar|MaxHpVar|CardsVar|PowerVar<\w+>)\(\s*"([^"]+)"\s*,\s*([A-Za-z0-9_.]+)', cs_text):
+        v = resolve(m.group(2))
+        if v is not None:
+            vals[m.group(1)] = v
     return vals
 
 
@@ -354,10 +527,11 @@ def format_desc(raw: str, var_vals: dict[str, str]) -> str:
         if inner == "energyPrefix:energyIcons(1)":
             return "1 点能量"
         key = inner.split(":")[0]
+        if inner.endswith(":energyIcons()"):
+            v = var_vals.get(key, "1")
+            return f"{v} 点能量"
         if key in var_vals:
             return var_vals[key]
-        if inner.endswith(":energyIcons()"):
-            return var_vals.get(key, "1 点能量")
         return m.group(0)
 
     s = re.sub(r"\{([^{}]+)\}", repl, s)
@@ -395,9 +569,9 @@ def main() -> int:
             seen.add(r)
             relic_classes.append(r)
 
-    m_devil = re.search(r"public static List<ModelId> getAllDevilRelics\(\)(.*?)public static List<ModelId> getAllAngelRelics\(\)", isaac_txt, re.S)
+    m_devil = re.search(r"public static List<ModelId> BuildDevilPoolSnapshot\(\)(.*?)public static List<ModelId> BuildAngelPoolSnapshot\(\)", isaac_txt, re.S)
     devil_set = set(re.findall(r"ModelDb\.GetId<(\w+)>\(\)", m_devil.group(1))) if m_devil else set()
-    m_angel = re.search(r"public static List<ModelId> getAllAngelRelics\(\)(.*?)^\t\}", isaac_txt, re.S | re.M)
+    m_angel = re.search(r"public static List<ModelId> BuildAngelPoolSnapshot\(\)(.*?)^\t\}", isaac_txt, re.S | re.M)
     angel_set = set(re.findall(r"ModelDb\.GetId<(\w+)>\(\)", m_angel.group(1))) if m_angel else set()
 
     m_planet = re.search(r"public static List<ModelId> GetAllPlanetariumRelics\(\)(.*?)protected override Task BeforeEventStarted", planet_txt, re.S)
@@ -410,6 +584,8 @@ def main() -> int:
             for c in re.findall(r"ModelDb\.GetId<(\w+)>\(\)", mq.group(1)):
                 qual_map[c] = q
 
+    global_consts = load_global_consts()
+
     rows = []
     active_count = 0
     passive_count = 0
@@ -421,7 +597,7 @@ def main() -> int:
         title_zh = zhs.get(f"{loc_key}.title", cls_name)
         title_en = eng.get(f"{loc_key}.title", cls_name)
         raw_desc = zhs.get(f"{loc_key}.description", "")
-        var_vals = parse_dynamic_vars(cs_text)
+        var_vals = parse_dynamic_vars(cs_text, global_consts)
         desc_zh = format_desc(raw_desc, var_vals)
 
         m_rar = re.search(r"RelicRarity\.(\w+)", cs_text)
@@ -493,7 +669,7 @@ def main() -> int:
         "",
         "**《以撒的结合：忏悔》（*The Binding of Isaac: Repentance*）全量遗物与 Collectible ID（`5.100.<ID>`）可视化对照图鉴**",
         "",
-        "![Version](https://img.shields.io/badge/Version-v2.6.0-e63946?style=flat-square)",
+        "![Version](https://img.shields.io/badge/Version-v1.0.0-e63946?style=flat-square)",
         f"[![Total Relics](https://img.shields.io/badge/Total%20Relics-{len(rows)}-f4a261?style=flat-square)](#全量统计与命名差异提示)",
         f"[![Devil Pool](https://img.shields.io/badge/Devil%20Pool-{len(devil_set)}-d62828?style=flat-square)](#全量统计与命名差异提示)",
         f"[![Angel Pool](https://img.shields.io/badge/Angel%20Pool-{len(angel_set)}-2a9d8f?style=flat-square)](#全量统计与命名差异提示)",

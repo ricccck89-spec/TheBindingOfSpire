@@ -17,13 +17,14 @@
 
 [![Version](https://img.shields.io/badge/Version-v1.0.0-e63946?style=flat-square)](#overview)
 [![Game](https://img.shields.io/badge/Game-Slay%20the%20Spire%202-1d3557?style=flat-square)](#overview)
-[![Relics](https://img.shields.io/badge/Relics-385-f4a261?style=flat-square)](#relics)
+[![Relics](https://img.shields.io/badge/Relics-375-f4a261?style=flat-square)](#relics)
 [![Bosses](https://img.shields.io/badge/Bosses-5%20(Act%201%E2%80%933)-6d597a?style=flat-square)](#boss-and-events)
-[![Trinkets](https://img.shields.io/badge/Trinkets-14-2a9d8f?style=flat-square)](#trinkets)
+[![Elites](https://img.shields.io/badge/Elites-3%20(Act%201)-e76f51?style=flat-square)](#boss-and-events)
+[![Trinkets](https://img.shields.io/badge/Trinkets-12-2a9d8f?style=flat-square)](#trinkets)
 [![Consumables](https://img.shields.io/badge/Consumables-125-457b9d?style=flat-square)](#consumables)
 [![Native Assets](https://img.shields.io/badge/Native%20Assets-250%2B-9b5de5?style=flat-square)](#visual-gallery)
 
-[内容总览](#overview) • [视觉图廊](#visual-gallery) • [遗物图鉴 (385)](#relics) • [独立饰品 (14)](#trinkets) • [消耗品系统 (125)](#consumables) • [Boss 与事件房间](#boss-and-events) • [构建与安装](#build-and-install)
+[内容总览](#overview) • [视觉图廊](#visual-gallery) • [遗物图鉴 (375)](#relics) • [独立饰品 (12)](#trinkets) • [消耗品系统 (125)](#consumables) • [Boss、精英与事件](#boss-and-events) • [构建与安装](#build-and-install)
 
 </div>
 
@@ -36,12 +37,13 @@
 
 | 模块 | 收录规模 | 核心特色 |
 | :--- | :---: | :--- |
-| **以撒遗物** | **385 件** | 涵盖经典道具、恶魔池（40 件）、天使池（31 件）、星象房（11 件）、24 件炸弹联动遗物与约 100 件跟班/宝宝遗物（射击、挡伤、经济、辅助全系列） |
-| **全三章原版 Boss** | **5 位** | **Act 1**：梅子宝宝、大乞丐宝 ｜ **Act 2**：塞壬、大异端 ｜ **Act 3**：教条（双阶段）——还原原版机制、`.anm2` 骨骼动画与 VFX/SFX |
+| **以撒遗物** | **375 件** | 涵盖经典道具（含 73 件全面重做遗物）、恶魔池（40 件）、天使池（31 件）、星象房（11 件）、24 件炸弹联动遗物与 100+ 件跟班/宝宝遗物（射击、挡伤、经济、辅助全系列） |
+| **全三章原版 Boss** | **5 位** | **Act 1**：梅子宝宝（新版弹幕封锁）、大乞丐宝 ｜ **Act 2**：塞壬、大异端 ｜ **Act 3**：教条（双阶段）——还原原版机制、`.anm2` 骨骼动画与 VFX/SFX |
+| **Act 1 原版精英怪** | **3 组** | **萌死戳（Monstro）**、**苍蝇公爵（Duke of Flies）**、**双子（Gemini）**——完整 `.anm2` 原版动作、专属 Power（高空减伤/蝇群护盾/实时脐带连结）与原版音效 |
 | **燃烧与远古卡面** | **燃烧系统 + 动态光效** | 内置 `BurnPower` 燃烧状态与血条橙金色伤害预览段；8 张招牌卡牌（硫磺火/妈刀/剖腹产/吐根/胎儿博士/科技/科技 X/魂之剑）配备 `598×842` 高清卡面与实时动态 Shader |
 | **原生音画资产** | **250+ 项** | 解包自《以撒的结合：忏悔》的原版 `.wav` 音效、Giantbook 巨书图、ANM2 特效、跟班与 Boss 精灵表 |
 | **外观套装与跟班** | **4 套装 + 9 槽位** | **猫套、书虫、炽天使、利维坦**四大套装；天使/恶魔翅膀、圣斗篷常驻护盾、巴比伦狂暴叠层、香炉/保护法阵/三位一体/土星光环、`Pluto` 缩小与 9 个不重叠跟班槽位 |
-| **独立饰品系统** | **14 件** | 顶栏药水栏右侧独立饰品槽、分级房间掉落、原地反复互换、金色饰品双倍数值、吞咽永久生效与联机确定性同步 |
+| **独立饰品系统** | **12 件** | 顶栏药水栏右侧独立饰品槽、分级房间掉落、原地反复互换、金色饰品双倍数值、吞咽永久生效与联机确定性同步 |
 | **全量消耗品系统** | **125 件** | 移植自《忏悔》v1.7.9b：44 张正/逆位塔罗牌 + 11 符文 + 17 灵魂石 + 3 特殊 + 22 扑克/特殊牌 + 28 胶囊外观 / 50 种药丸效果体系 |
 | **原版房间与 HUD** | **恶魔/天使/星象/特殊房** | 原版恶魔房/天使房与概率 HUD、11 星球星象房、`Darv` 古代事件（`RKey` / 死亡证明）、`Neow` 可选「店长的礼物盒」、阶梯天使店、会员卡地下 VIP 商店、红房间与乞丐事件 |
 
@@ -86,9 +88,9 @@
 ---
 
 <a id="relics"></a>
-## 收录遗物（共 385 件）
+## 收录遗物（共 375 件）
 
-> 全部 **385 件**《以撒的结合：忏悔》道具均配备原版像素图标、`.anm2` 帧精确特效（`IsaacAttackVfx.cs`）与原版 `.wav` 音效（详见 **[RelicPresentationCatalog.md](RelicPresentationCatalog.md)**）。
+> 全部 **375 件**《以撒的结合：忏悔》道具（主动 **57** 件 / 被动 **318** 件）均配备原版像素图标、`.anm2` 帧精确特效（`IsaacAttackVfx.cs`）与原版 `.wav` 音效（详见 **[RelicPresentationCatalog.md](RelicPresentationCatalog.md)**）。
 
 ### 主动遗物、星象房与特殊访问机制
 
@@ -112,7 +114,7 @@
 | <img src="assets/images/relics/spoon_bender.png" width="48" height="48" alt="弯勺魔术" /> | **弯勺魔术**<br/>`SpoonBender` | `Uncommon` | 每回合第一次打出的攻击牌额外造成 `4` 点伤害，并优先自动追踪生命值最低的敌人 |
 | <img src="assets/images/relics/kamikaze.png" width="48" height="48" alt="神风！" /> | **神风！**<br/>`Kamikaze` | `Uncommon` | **主动（0 充能）**：每场战斗可在己方回合右键使用，失去 `10` 点生命，对所有敌人造成 `20` 点伤害 |
 | <img src="assets/images/relics/teleport.png" width="48" height="48" alt="传送！" /> | **传送！**<br/>`Teleport` | `Uncommon` | **主动（2 充能）**：右键使用，伴随光柱动画将玩家传送至当前层的随机房间 |
-| <img src="assets/images/relics/void_relic.png" width="48" height="48" alt="虚空" /> | **虚空**<br/>`VoidRelic` | `Uncommon`<br/>（恶魔房·Q3） | **主动（4 充能）**：战外右键吞噬奖励/天使房/单人宝箱房全部遗物（商店扣金币、恶魔房扣最大生命时弹窗单选 1 件）；被动每件随机 +2 项永久属性（力+1 / 敏+1 / 最大HP+4 / 魂心+2 / 开局格挡+3），主动永久吸收效果并在战内右键同步发动 |
+| <img src="assets/images/relics/void_relic.png" width="48" height="48" alt="虚空" /> | **虚空**<br/>`VoidRelic` | `Uncommon`<br/>（恶魔房·Q3） | **主动（4 充能）**：战外右键免费吞噬奖励界面/单人宝箱房全部遗物（商店扣金币、恶魔房扣最大生命时弹窗单选 1 件）；被动每件随机 +2 项永久属性（力+1 / 敏+1 / 最大HP+5 / 魂心+3 / 开局格挡+4），主动永久吸收效果并在战内右键同步发动 |
 | <img src="assets/images/relics/the_inner_eye.png" width="48" height="48" alt="内眼" /> | **内眼**<br/>`TheInnerEye` | `Rare` | 你的攻击牌每次攻击同时发射 `3` 枚攻击单位（命中次数 ×3，联动硫磺火与妈刀），每次伤害降低 `50%` |
 | <img src="assets/images/relics/charm_of_the_vampire.png" width="48" height="48" alt="吸血鬼之魅" /> | **吸血鬼之魅**<br/>`CharmOfTheVampire` | `Uncommon` | 每累计击杀 `13` 名敌人，回复 `12` 点生命 |
 | <img src="assets/images/relics/dogma_relic.png" width="48" height="48" alt="教条" /> | **教条**<br/>`DogmaRelic` | `Event` | 第三章 Boss 教条专属赐予遗物：拾起回复 `12` 点生命；每场战斗开始（及战中拾起）获得 `2` 层飞行和 `1` 点力量 |
@@ -152,7 +154,7 @@
 ---
 
 <a id="trinkets"></a>
-## 独立饰品系统（14 件）
+## 独立饰品系统（12 件）
 
 - **顶栏独立槽位**：位于顶部栏药水栏正右侧，支持悬停提示、脉冲反馈、存档持久化与联机同步。
 - **房间级同步掉落率**：普通战斗 **5%** / 精英战斗 **10%** / Boss 战 **20%** / 宝箱房 **20%**（判定掉落时全队一同掉落，各人按确定性种子独立随机）。
@@ -194,13 +196,13 @@
 ---
 
 <a id="boss-and-events"></a>
-## 全三章原版 Boss（5 位）与事件房间
+## 全三章原版 Boss（5 位）、Act 1 精英怪（3 组）与事件房间
 
 <table>
   <tr>
     <td align="center" width="20%">
       <img src="assets/images/map/baby_plum_boss_icon.png" width="60" alt="Baby Plum" /><br/>
-      <b>梅子宝宝</b><br/><sub>Act 1 Boss</sub>
+      <b>梅子宝宝</b><br/><sub>Act 1 Boss · 234 HP</sub>
     </td>
     <td align="center" width="20%">
       <img src="assets/images/map/bumbino_boss_icon.png" width="64" alt="Bumbino" /><br/>
@@ -208,7 +210,7 @@
     </td>
     <td align="center" width="20%">
       <img src="assets/images/map/siren_boss_icon.png" width="60" alt="Siren" /><br/>
-      <b>塞壬</b><br/><sub>Act 2 Boss</sub>
+      <b>塞壬</b><br/><sub>Act 2 Boss · 666 HP</sub>
     </td>
     <td align="center" width="20%">
       <img src="assets/images/map/heretic_boss_icon.png" width="64" alt="Heretic" /><br/>
@@ -221,21 +223,36 @@
   </tr>
 </table>
 
-### 1. Act 1 Boss：大乞丐宝（Bumbino / `BUMBINO_BOSS`）
+### 1. Act 1 Boss：梅子宝宝（Baby Plum / `BABY_PLUM_BOSS`）
+
+<img src="assets/images/map/baby_plum_boss_icon.png" width="52" align="left" alt="Baby Plum Icon" />
+
+- **生命值**：`234` HP（高进阶 `250` HP），按「转圈圈（`3×5`）→ 下砸（`18` + `1` 层脆弱）→ 喷射弹跳（`3×4` 起）」循环行动。
+- **重做机制 — 弹幕封锁（`BarrageBlockadePower`）**：下砸后自动开启弹幕封锁；在次回合喷射弹跳前，玩家每打出一张攻击牌就会受到 `4` 点反伤并使喷射弹跳段数 `+1`；若玩家克制不出攻击牌，则弹跳结束后梅子宝宝自吃 `1` 层易伤。
+- **和平退场彩蛋 — 玩耍时间（`PlayTimePower`）**：连续 `6` 个回合不对其造成攻击伤害，梅子宝宝会挥手和平退场，并向全队额外掉落专属遗物 **唤梅笛（`PlumFlute`）**。
+
+### 2. Act 1 Boss：大乞丐宝（Bumbino / `BUMBINO_BOSS`）
 
 <img src="assets/images/map/bumbino_boss_icon.png" width="52" align="left" alt="Bumbino Icon" />
 
 - **生命值**：`258` HP（高进阶 `285` HP），配备完整 `.anm2` 骨骼动画（`916.000_bumbino.xml`）、12 条原版音效与碎石/弹坑/毒屁云/金币磁吸全套 VFX。
 - **专属机制 — 贪财成性（`BumbinoGreedPower`）**：偷取玩家金币强化自身力量；累计偷取满 `12` 枚金币后触发「心满意足」，全额返还被偷金币并从专属奖池随机掉落 1 件遗物后和平退场。击败它同样会全额返还全部被偷金币。
 
-### 2. Act 2 Boss：大异端（Heretic / `HERETIC_BOSS`）
+### 3. Act 2 Boss：塞壬（Siren / `SIREN_BOSS`）
+
+<img src="assets/images/map/siren_boss_icon.png" width="52" align="left" alt="Siren Icon" />
+
+- **生命值**：`666` HP，还原原版塞壬的歌谣附身与助手机制（击败后显现原版骷髅头骨演出）。
+- **核心机制**：通过歌声夺取玩家持有的跟班宠物或召唤 **塞壬助手（`SirenHelper`）** 协同作战；招式涵盖音符弹幕（`3×5`）、助手投掷（`12`）、化为泥淖（获得 `2` 层无实体）与女妖之嚎（`1×9` + 削弱力量 + `20` 格挡）。
+
+### 4. Act 2 Boss：大异端（Heretic / `HERETIC_BOSS`）
 
 <img src="assets/images/map/heretic_boss_icon.png" width="52" align="left" alt="Heretic Icon" />
 
 - **生命值**：`420` HP（高进阶 `460` HP），开场伴随五芒星法阵召唤 **3 名狂信徒（`HereticCultist`，`48` / 高进阶 `55` HP）**。
 - **双阶段破盾机制**：一阶段只要仍有狂信徒存活，大异端即保持半透明紫影并免疫一切伤害；消灭全部狂信徒后破盾显形进入二阶段，包含七连紫火球、俯冲裂焰、之字形紫火堆连线硫磺火与交替暗影冲锋。
 
-### 3. Act 3 双阶段 Boss：教条（Dogma / `DOGMA_BOSS`）
+### 5. Act 3 双阶段 Boss：教条（Dogma / `DOGMA_BOSS`）
 
 <img src="assets/embedded/dogma_icon.png" width="44" align="left" alt="Dogma Icon" />
 
@@ -243,7 +260,15 @@
 - **转阶段与赐予遗物**：击碎电视清除全队牌堆内的雪花噪点，向存活玩家赐予 **教条（`DogmaRelic`）** 遗物。
 - **二阶段（天使形态，`380` / 高进阶 `420` HP）**：包含高速旋冲、圣羽弹幕与圣光蓄力 / 圣光轰击（破盾打断并晕眩 1 回合）。
 
-### 4. 专属卡牌与事件房间
+### 6. Act 1 原版精英怪（3 组）
+
+| 精英遭遇 | 登场怪物与生命值（普通 / 高进阶） | 招牌行动与专属机制 |
+| :--- | :--- | :--- |
+| **萌死戳**<br/>`MONSTRO_ELITE` | **萌死戳**（`115` / `125` HP） | 四拍循环：小跳扑击（`12`/`14`）→ 血泪喷吐（`3×4`/`4×4` + `1` 脆弱）→ **腾空起跳**（跃至高空获得 `10` 格挡与 `MonstroAirbornePower` 攻击减伤 `50%`）→ **高空重砸**（跃至玩家头顶砸落造成 `18`/`21` + `1` 虚弱） |
+| **苍蝇公爵**<br/>`DUKE_OF_FLIES_ELITE` | **苍蝇公爵**（`76` / `84` HP）<br/>+ **攻击苍蝇**（`10` / `12` HP，上限 2 只） | 固有 **蝇群护盾（`FlySwarmShieldPower`）**：每回合结束按存活苍蝇数获得 `4 × 存活数` 点格挡；动态切换咳嗽吐蝇、召唤攻击蝇与 **吹散蝇群**（按 `存活苍蝇数 + 1` 进行多段打击并强化） |
+| **双子**<br/>`GEMINI_ELITE` | **大双子·挫伤**（`82` / `90` HP）<br/>+ **小双子·缝合**（`50` / `56` HP） | 双体实时动态脐带相连（`GeminiCordPower`）：大双子循环「步步紧逼 → 疯狂冲锋 → **原地气喘（眩晕窗口）**」；小双子在脐带相连时轮换「脐带血弹 / 盘旋掩护（为大双子加格挡）」，一旦大双子阵亡则脐带断裂，小双子立获 **`+3` 力量**并转入「**断脐狂暴冲撞**（`5×3`/`6×3`）」 |
+
+### 7. 专属卡牌与事件房间
 
 | 图标 / 预览 | 名称 | 说明 |
 | :---: | :--- | :--- |
@@ -271,10 +296,10 @@
   powershell -ExecutionPolicy Bypass -File tools\build_pck.ps1 -Output bin\Release\BindingOfTheSpire.pck
   ```
 - **内置调试控制台命令**：
-  - `fight bumbino_boss`：直接进入 Act 1 Boss 大乞丐宝（Bumbino）战斗
-  - `fight heretic_boss`：直接进入 Act 2 Boss 大异端（Heretic）战斗
-  - `fight dogma_boss`：直接进入 Act 3 双阶段 Boss 教条战斗
-  - `fight baby_plum_boss` / `fight siren_boss`：进入梅子宝宝 / 塞壬 Boss 战斗
+  - `fight baby_plum_boss` / `fight bumbino_boss`：进入 Act 1 Boss 梅子宝宝 / 大乞丐宝战斗
+  - `fight siren_boss` / `fight heretic_boss`：进入 Act 2 Boss 塞壬 / 大异端战斗
+  - `fight dogma_boss`：进入 Act 3 双阶段 Boss 教条战斗
+  - `fight monstro_elite` / `fight duke_of_flies_elite` / `fight gemini_elite`：进入 Act 1 精英怪萌死戳 / 苍蝇公爵 / 双子战斗
   - `trinket list | give <id> | remove | drop`：查看、发放、移除或生成饰品掉落
   - `consumable list | give <id> | verify`：列出、发放 125 件消耗品或运行完整注册自检
   - `pill ...`：查看本局 13 色药丸映射、识别或发放指定药丸
