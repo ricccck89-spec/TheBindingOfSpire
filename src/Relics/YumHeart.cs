@@ -85,7 +85,7 @@ public class YumHeart : IChargeableRelic, IClickableRelic
 		_nextAttackBonusThisTurn = 0;
 		_selfDamageTakenThisCombat = 0;
 		_selfDamageChargedThisCombat = false;
-		return Task.CompletedTask;
+		return base.AfterCombatEnd(room);
 	}
 
 	public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

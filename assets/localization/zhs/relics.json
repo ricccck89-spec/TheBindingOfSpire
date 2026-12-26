@@ -886,7 +886,7 @@
   "NO2.description": "每打出 [blue]4[/blue] 张牌，自动放下一颗臭屁炸弹，对所有敌人造成 [blue]{Damage}[/blue] 点伤害并施加 [blue]{Weak}[/blue] 层虚弱，同时触发炸弹联动。",
   "MAMA_MEGA.title": "妈咪炸弹！",
   "MAMA_MEGA.flavor": "清屏核爆。",
-  "MAMA_MEGA.description": "主动遗物（最大充能：6）。战斗中右键引发全屏超级爆炸，对所有敌人造成 [blue]{Damage}[/blue] 点伤害并触发所有炸弹联动。",
+  "MAMA_MEGA.description": "主动遗物（最大充能：[blue]{Charge}[/blue]）。战斗中右键引发全屏超级爆炸，对所有敌人造成 [blue]{Damage}[/blue] 点伤害并触发所有炸弹联动。",
   "NANCY_BOMBS.title": "魅彩炸弹",
   "NANCY_BOMBS.flavor": "随机惊喜。",
   "NANCY_BOMBS.description": "拾起时，获得 [blue]5[/blue] 颗炸弹。你的炸弹每次引爆时随机附加 [blue]2[/blue] 种额外炸弹效果。",
@@ -1171,5 +1171,7 @@
   "D4.previewTitle": "四面骰重铸预览",
   "D4.previewDesc": "下次发动将重骰以下遗物：\n[gold]{Targets}[/gold]",
   "D4.previewEmpty": "当前没有可重骰的目标遗物",
-  "ECHO_CHAMBER.historyTipTitle": "回声记忆队列"
+  "ECHO_CHAMBER.historyTipTitle": "回声记忆队列",
+  "ISAAC_CHARGE_RULE.hoverTipTitle": "充能",
+  "ISAAC_CHARGE_RULE.hoverTipDescription": "每场战斗结束后回复充能：普通战 [blue]+1[/blue]，精英战 [blue]+2[/blue]，Boss 战 [blue]+3[/blue]。\n充能满时右键点击遗物即可发动。"
 }

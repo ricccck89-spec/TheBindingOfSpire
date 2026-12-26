@@ -96,7 +96,7 @@
 
 | 类别 | 核心遗物 / 系统 | 效果与机制说明 |
 | :--- | :--- | :--- |
-| **右键主动遗物** | `BobsRottenHead`、`RazorBlade`、`WoodenNickel`、`DadsKey`、`BreathOfLife`、`UrnOfSouls`、`Abyss`、`SanguineBond` 等 | 实现为完整 `IClickableRelic` / `IChargeableRelic` 右键主动遗物，配备对应原生音效、动画与充能逻辑 |
+| **右键主动遗物** | `BobsRottenHead`、`RazorBlade`、`WoodenNickel`、`DadsKey`、`BreathOfLife`、`UrnOfSouls`、`Abyss`、`SanguineBond` 等 | 实现为完整 `IClickableRelic` / `IChargeableRelic` 右键主动遗物，配备原生音效、动画与游戏内「充能」规则悬停提示卡；按房间类型充能（普通战 `+1` / 精英战 `+2` / Boss 战 `+3`，高充能遗物上限压缩至 `4` 充） |
 | **11 星球星象房池** | `Uranus`、`Pluto`、`Mars`、`Jupiter`、`Saturnus` 及其余 6 星球（`RelicRarity.Event`） | 自动过滤已持有星球并提供 `Circlet` 兜底；完整实现天王星、冥王星（非叠加 `0.72×` 缩小）、火星、木星与土星光环专属机制 |
 | **死亡证明 & 创世纪** | `DeathCertificate`、`Genesis`、`RelicChooseOverlay` | `DeathCertificate` 注册进 `Darv` 古代事件；挑选面板提供搜索框与 6 池筛选按钮，开放完整未持有图鉴选择并播放传送动画/音效 |
 | **特殊房与掉落联动** | `TheStairway`、`MemberCard`、`ActOfContrition`、`SacredOrb`、`TheresOptions`、`MoreOptions`、`StarterDeck`、`LittleBaggy`、`BingeEater` | 阶梯天使店/会员卡地下 VIP 商店（单人 3 选 1 叠加层 + 联机确定性兜底）、悔罪书恶魔/天使联动、神圣宝珠品质过滤、更多选项奖励、`StarterDeck`/`LittleBaggy` 消耗品转换、`BingeEater` 食物联动 |
@@ -129,7 +129,7 @@
 | <img src="assets/images/relics/goat_head.png" width="48" height="48" alt="羊头" /> | **羊头**<br/>`GoatHead` | `Event`<br/>（恶魔房·Q3） | Boss 战受伤不再降低开启概率且必定开启恶魔/天使房；恶魔房购买遗物的最大生命消耗降低 `25%`（最低 `5` 点）；每场战斗开始给予所有敌人 `1` 层易伤 |
 | <img src="assets/images/relics/the_pact.png" width="48" height="48" alt="恶魔契约" /> | **恶魔契约**<br/>`ThePact` | `Event`<br/>（恶魔房·Q3） | 拾起获得 `15` 点魂心；每场战斗开始获得 `1` 点力量，并在第 `1` 回合额外抽 `2` 张牌 |
 | <img src="assets/images/relics/deaths_touch.png" width="48" height="48" alt="死神之触" /> | **死神之触**<br/>`DeathsTouch` | `Event`<br/>（恶魔房·Q3） | 你的攻击牌基础伤害提高 `3` 点；每当你用单体攻击牌对敌人造成伤害时，镰刀横扫所有其他存活敌人，造成总伤害 `35%` 的无视格挡穿透伤害 |
-| <img src="assets/images/relics/satanic_bible.png" width="48" height="48" alt="撒旦圣经" /> | **撒旦圣经**<br/>`SatanicBible` | `Event`<br/>（恶魔房·Q3） | **主动（6 充能，计入书虫套装）**：右键使用获得 `8` 点魂心；若在战斗中使用，同时对所有敌人造成 `10` 点伤害 |
+| <img src="assets/images/relics/satanic_bible.png" width="48" height="48" alt="撒旦圣经" /> | **撒旦圣经**<br/>`SatanicBible` | `Event`<br/>（恶魔房·Q3） | **主动（4 充能，计入书虫套装）**：右键使用获得 `8` 点魂心；若在战斗中使用，同时对所有敌人造成 `10` 点伤害 |
 | <img src="assets/images/relics/lump_of_coal.png" width="48" height="48" alt="煤炭" /> | **煤炭**<br/>`LumpOfCoal` | `Event`<br/>（恶魔房·Q3） | 在你的回合中，本回合每已打出 `1` 张牌，你的攻击牌伤害便提高 `2` 点（最高 `+16` 点，回合结束重置） |
 | <img src="assets/images/relics/whore_of_babylon.png" width="48" height="48" alt="巴比伦荡妇" /> | **巴比伦荡妇**<br/>`WhoreOfBabylon` | `Event`<br/>（恶魔房·Q2） | 战斗中生命值不高于最大生命 `50%`（或仅剩 `1` 血）时进入狂暴，获得 `4` 点力量（回血高于阈值时解除）；狂暴状态下回合开始额外获得 `1` 点能量 |
 

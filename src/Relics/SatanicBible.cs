@@ -36,7 +36,7 @@ public class SatanicBible : IChargeableRelic, IClickableRelic
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
 	{
-		new RelicChargeVar(6m),
+		new RelicChargeVar(4m),
 		new IntVar("SoulHeart", 8m),
 		new DamageVar(10m, ValueProp.Unpowered)
 	};
@@ -59,7 +59,7 @@ public class SatanicBible : IChargeableRelic, IClickableRelic
 
 	public SatanicBible()
 	{
-		_currentCharge = 6;
+		_currentCharge = 4;
 	}
 
 	public Task OnLeftClick(PlayerChoiceContext playerChoiceContext, InputEventMouseButton eventMouseButton)

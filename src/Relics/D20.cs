@@ -31,7 +31,7 @@ public class D20 : IChargeableRelic, IClickableRelic
 
 	public override int DisplayAmount => _currentCharge;
 
-	protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new RelicChargeVar(6m) };
+	protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[] { new RelicChargeVar(4m) };
 
 	public bool Activated => (decimal)_currentCharge >= base.DynamicVars["Charge"].BaseValue;
 
@@ -49,7 +49,7 @@ public class D20 : IChargeableRelic, IClickableRelic
 
 	public D20()
 	{
-		_currentCharge = 6;
+		_currentCharge = 4;
 	}
 
 	public async Task OnLeftClick(PlayerChoiceContext playerChoiceContext, InputEventMouseButton eventMouseButton)

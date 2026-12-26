@@ -28,7 +28,18 @@ public abstract class IChargeableRelic : RelicModel
 
 	public override Task AfterCombatEnd(CombatRoom room)
 	{
-		IncreaseCharge(1);
+		int chargeGain = room?.RoomType switch
+		{
+			RoomType.Boss => 3,
+			RoomType.Elite => 2,
+			_ => 1
+		};
+		int before = _currentCharge;
+		IncreaseCharge(chargeGain);
+		if (chargeGain > 1 && _currentCharge > before)
+		{
+			Flash();
+		}
 		return Task.CompletedTask;
 	}
 

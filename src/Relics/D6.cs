@@ -48,7 +48,7 @@ public sealed class D6 : IChargeableRelic, IClickableRelic
 
 	protected override IEnumerable<DynamicVar> CanonicalVars =>
 	[
-		new RelicChargeVar(5m),
+		new RelicChargeVar(4m),
 		new IntVar("CardRefund", 2m)
 	];
 
@@ -67,7 +67,7 @@ public sealed class D6 : IChargeableRelic, IClickableRelic
 
 	public D6()
 	{
-		_currentCharge = 5;
+		_currentCharge = 4;
 	}
 
 	public override Task AfterRoomEntered(AbstractRoom room)

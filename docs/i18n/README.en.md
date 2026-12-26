@@ -91,7 +91,7 @@
 
 All **375** *Repentance* items (**57** Active / **318** Passive) include authentic pixel icons, frame-accurate `.anm2` VFX, and original `.wav` SFX (see **[RelicPresentationCatalog.md](../../RelicPresentationCatalog.md)** and **[ISAAC_ITEMS_PROGRESS.md](../../ISAAC_ITEMS_PROGRESS.md)**).
 
-- **Active Relics**: Implemented as full `IClickableRelic` / `IChargeableRelic` right-click active relics with native charge, sound, and animation support.
+- **Active Relics**: Implemented as full `IClickableRelic` / `IChargeableRelic` right-click active relics with native sound, animation, and in-game Charge rule hover tips (`+1` Normal, `+2` Elite, `+3` Boss; max charge capped at `4` for former 5–6 charge relics).
 - **Planetarium Pool (11 Planets)**: Automatically filters owned planets with `Circlet` fallback, including Uranus, Pluto (`0.72×` shrink), Mars, Jupiter, and Saturnus ring mechanics.
 - **Death Certificate & Genesis**: Searchable 6-pool selection overlay (`RelicChooseOverlay`) across all unowned relics.
 - **Special Rooms & Pool Synergies**: `TheStairway`, `MemberCard`, `ActOfContrition`, `SacredOrb`, `TheresOptions`, `MoreOptions`, `StarterDeck`, `LittleBaggy`, and `BingeEater`.

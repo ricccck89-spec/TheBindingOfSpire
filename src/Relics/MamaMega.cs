@@ -31,7 +31,7 @@ public class MamaMega : IChargeableRelic, IClickableRelic
 
 	protected override IEnumerable<DynamicVar> CanonicalVars => new DynamicVar[]
 	{
-		new RelicChargeVar(6m),
+		new RelicChargeVar(4m),
 		new DamageVar(40m, ValueProp.Unpowered)
 	};
 
@@ -49,7 +49,7 @@ public class MamaMega : IChargeableRelic, IClickableRelic
 
 	public MamaMega()
 	{
-		_currentCharge = 6;
+		_currentCharge = 4;
 	}
 
 	public Task OnLeftClick(PlayerChoiceContext playerChoiceContext, InputEventMouseButton eventMouseButton) => Task.CompletedTask;

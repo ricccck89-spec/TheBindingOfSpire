@@ -886,7 +886,7 @@
   "NO2.description": "Every [blue]4[/blue] cards played, drop a fart bomb dealing [blue]{Damage}[/blue] damage and applying [blue]{Weak}[/blue] Weak to all enemies, triggering bomb synergies.",
   "MAMA_MEGA.title": "Mama Mega!",
   "MAMA_MEGA.flavor": "Room wiper.",
-  "MAMA_MEGA.description": "Active Relic (Max Charge: 6). Right-click in combat to unleash a massive blast dealing [blue]{Damage}[/blue] damage to all enemies and triggering bomb synergies.",
+  "MAMA_MEGA.description": "Active Relic (Max Charge: [blue]{Charge}[/blue]). Right-click in combat to unleash a massive blast dealing [blue]{Damage}[/blue] damage to all enemies and triggering bomb synergies.",
   "NANCY_BOMBS.title": "Nancy Bombs",
   "NANCY_BOMBS.flavor": "Random effects!",
   "NANCY_BOMBS.description": "Upon pickup, gain [blue]5[/blue] Bombs. Each bomb triggers [blue]2[/blue] random extra bomb modifiers.",
@@ -1171,5 +1171,7 @@
   "D4.previewTitle": "D4 Reforge Preview",
   "D4.previewDesc": "Next activation will reroll:\n[gold]{Targets}[/gold]",
   "D4.previewEmpty": "No eligible relics to reroll",
-  "ECHO_CHAMBER.historyTipTitle": "Echo Queue"
+  "ECHO_CHAMBER.historyTipTitle": "Echo Queue",
+  "ISAAC_CHARGE_RULE.hoverTipTitle": "Charge",
+  "ISAAC_CHARGE_RULE.hoverTipDescription": "Recharges after combat: [blue]+1[/blue] Normal, [blue]+2[/blue] Elite, [blue]+3[/blue] Boss.\nRight-click when full to activate."
 }
