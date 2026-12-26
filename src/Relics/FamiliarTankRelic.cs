@@ -60,7 +60,6 @@ public abstract class FamiliarTankRelic : RelicModel
 		pet.TurnAttackUnblockable = TurnAttackUnblockable;
 		pet.ThornsAmount = ThornsAmount;
 		pet.DeathAoeDamage = DeathAoeDamage;
-		pet.RunRng = base.Owner.RunState.Rng;
 
 		Creature petCreature = base.Owner.Creature.CombatState.CreateCreature(pet, CombatSide.Player, null);
 		petCreature.SetMaxHpInternal(totalHp);
